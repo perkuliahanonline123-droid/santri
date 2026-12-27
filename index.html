@@ -199,7 +199,7 @@
     const p = String(iso).slice(0, 10).split('-');
     if (p.length !== 3) return iso;
     const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-    return `${Number(p[2])} ${bln[Number(p[1]) - 1] \vert{}\vert{} p[1]}${p[0]}`;
+    return `${Number(p[2])} ${bln[Number(p[1]) - 1] || p[1]} ${p[0]}`;
   };
   const formatWa = raw => {
     let d = String(raw || '').replace(/\D/g, '');
@@ -222,7 +222,81 @@
       info: 'bg-slate-800 text-white'
     };
     const el = document.createElement('div');
-    el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg anim-up ${colors[type] \vert{}\vert{} colors.info}`; el.textContent = msg; $('toastWrap').appendChild(el); setTimeout(() => { el.remove(); }, 3200); }  function setLoadingBtn(btn, loading, text) { if (!btn) return; if (loading) { btn.dataset.origText = btn.textContent; btn.disabled = true; btn.classList.add('opacity-70'); btn.textContent = text \vert{}\vert{} 'Memproses...'; } else { btn.disabled = false; btn.classList.remove('opacity-70'); btn.textContent = btn.dataset.origText \vert{}\vert{} text \vert{}\vert{} 'Simpan'; } }  async function api(action, payload = {}) { if (!CONFIG.API_URL \vert{}\vert{} CONFIG.API_URL.includes('PASTE_URL_WEB_APP')) { toast('Isi CONFIG.API_URL di index.html terlebih dahulu.', 'error'); return { ok: false, error: 'API_URL belum diatur.' }; } try { const res = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: state.token, payload }) }); const json = await res.json(); if (!json.ok && json.code === 'UNAUTHORIZED') { clearSession(); showLogin(); toast('Sesi berakhir, silakan login ulang.', 'error'); } return json; } catch (err) { return { ok: false, error: 'Koneksi gagal: ' + (err.message \vert{}\vert{} err) }; } }  function compressImage(file) { return new Promise((resolve, reject) => { if (!file) return resolve(null); if (!file.type.startsWith('image/')) { if (file.size > 2 * 1024 * 1024) return reject(new Error('Ukuran file maksimal 2 MB.')); const r = new FileReader(); r.onload = () => resolve({ name: file.name, mimeType: file.type, base64: String(r.result).split(',')[1] }); r.onerror = () => reject(new Error('Gagal membaca file.')); return r.readAsDataURL(file); } const reader = new FileReader(); reader.onload = ev => { const img = new Image(); img.onload = () => { const maxW = 1200; const scale = img.width > maxW ? maxW / img.width : 1; const canvas = document.createElement('canvas'); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale); canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); const dataUrl = canvas.toDataURL('image/jpeg', 0.72); resolve({ name: file.name.replace(/\.[^.]+$/, '.jpg'), mimeType: 'image/jpeg', base64: dataUrl.split(',')[1] }); }; img.onerror = () => reject(new Error('Gagal memproses gambar.')); img.src = ev.target.result; }; reader.readAsDataURL(file); }); }  function exportCSV(filename, headers, rows) { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg anim-up ${colors[type] || colors.info}`;
+    el.textContent = msg;
+    $('toastWrap').appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  }
+
+  function setLoadingBtn(btn, loading, text) {
+    if (!btn) return;
+    if (loading) {
+      btn.dataset.origText = btn.textContent;
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      btn.textContent = text || 'Memproses...';
+    } else {
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+      btn.textContent = btn.dataset.origText || text || 'Simpan';
+    }
+  }
+
+  async function api(action, payload = {}) {
+    if (!CONFIG.API_URL || CONFIG.API_URL.includes('PASTE_URL_WEB_APP')) {
+      toast('Isi CONFIG.API_URL di index.html terlebih dahulu.', 'error');
+      return { ok: false, error: 'API_URL belum diatur.' };
+    }
+    try {
+      const res = await fetch(CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: state.token, payload })
+      });
+      const json = await res.json();
+      if (!json.ok && json.code === 'UNAUTHORIZED') {
+        clearSession();
+        showLogin();
+        toast('Sesi berakhir, silakan login ulang.', 'error');
+      }
+      return json;
+    } catch (err) {
+      return { ok: false, error: 'Koneksi gagal: ' + (err.message || err) };
+    }
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve(null);
+      if (!file.type.startsWith('image/')) {
+        if (file.size > 2 * 1024 * 1024) return reject(new Error('Ukuran file maksimal 2 MB.'));
+        const r = new FileReader();
+        r.onload = () => resolve({ name: file.name, mimeType: file.type, base64: String(r.result).split(',')[1] });
+        r.onerror = () => reject(new Error('Gagal membaca file.'));
+        return r.readAsDataURL(file);
+      }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1200;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          resolve({ name: file.name.replace(/\.[^.]+$/, '.jpg'), mimeType: 'image/jpeg', base64: dataUrl.split(',')[1] });
+        };
+        img.onerror = () => reject(new Error('Gagal memproses gambar.'));
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function exportCSV(filename, headers, rows) {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csv = '\uFEFF' + [headers.map(q).join(','), ...rows.map(r => r.map(q).join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -338,7 +412,7 @@
   function renderNav() {
     const namePes = state.config.nama_pesantren || 'SIM Musyrif';
     $('sideTitle').textContent = namePes;
-    $('sideUser').textContent = `${state.user.nama} •${state.user.role}`;
+    $('sideUser').textContent = `${state.user.nama} • ${state.user.role}`;
     $('drawerName').textContent = state.user.nama;
     $('drawerMeta').textContent = `${state.user.role.toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
     $('roleBadge').textContent = state.user.role;
@@ -354,7 +428,9 @@
 
     const mobItems = NAV_ITEMS.filter(x => x.mobile);
     $('mobileBottomNav').innerHTML = mobItems.map(item => `
-      <button data-nav="${item.id}" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold transition ${ state.view === item.id ? 'text-brand-800' : 'text-slate-400' }">${ICONS[item.id]}<span class="mt-0.5">${esc(item.label)}</span></button>
+      <button data-nav="${item.id}" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold transition ${
+        state.view === item.id ? 'text-brand-800' : 'text-slate-400'
+      }">${ICONS[item.id]}<span class="mt-0.5">${esc(item.label)}</span></button>
     `).join('') + `
       <button id="mobMoreBtn" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-slate-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
@@ -461,4 +537,1246 @@
           <span class="text-slate-600 font-semibold">${r.pct_hadir === null ? 'Belum absen' : r.pct_hadir + '% hadir'} • ${r.izin} izin • ${r.sakit} sakit</span>
         </div>
         <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${r.pct_hadir === null ? 'bg-slate-200' : r.pct_hadir >= 90 ? 'bg-emerald-500' : r.pct_hadir >= 75 ? 'bg-amber-500' : 'bg-rose-
+          <div class="h-full rounded-full ${r.pct_hadir === null ? 'bg-slate-200' : r.pct_hadir >= 90 ? 'bg-emerald-500' : r.pct_hadir >= 75 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${r.pct_hadir === null ? 0 : r.pct_hadir}%"></div>
+        </div>
+      </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada data kamar.</p>';
+
+    main.innerHTML = `<div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold text-slate-500">${formatDateID(tgl)}</p>
+          <h3 class="text-lg font-extrabold text-slate-900">Ahlan, ${esc(state.user.nama)}</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-goto="absensi" class="px-3.5 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Input Absensi</button>
+          <button data-goto="perizinan" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50">+ Catat Izin</button>
+        </div>
+      </div>
+
+      ${overdueHtml}
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        ${kpiCard('Santri Aktif', k.total_santri, `${state.rooms.length} kamar`, 'slate')}
+        ${kpiCard('Kehadiran Hari Ini', k.pct_hadir + '%', `${k.hadir}/${k.total_absensi} rec`, k.pct_hadir >= 90 ? 'emerald' : 'amber')}
+        ${kpiCard('Izin Aktif', k.izin_aktif, `${k.terlambat} terlambat`, k.terlambat > 0 ? 'rose' : 'sky')}
+        ${kpiCard('UKS / Sakit Aktif', k.sakit_aktif, `${k.kasus_terbuka} kasus terbuka`, k.sakit_aktif > 0 ? 'amber' : 'emerald')}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-slate-900">Rekap Kamar Hari Ini</h3>
+            <span class="text-[11px] font-semibold text-slate-400">Mutaba'ah: ${k.mutabaah_hari_ini}</span>
+          </div>
+          <div class="space-y-3">${roomsHtml}</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-slate-900">Santri Dalam Perawatan UKS</h3>
+            <button data-goto="kesehatan" class="text-xs font-bold text-brand-700">Kelola</button>
+          </div>
+          ${res.sakit_list.length ? `<div class="space-y-2">${res.sakit_list.map(s => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <div class="text-sm font-bold text-slate-900">${esc(s.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(s.kamar)})</span></div>
+                <div class="text-xs text-slate-600">${esc(s.keluhan)} ${s.suhu ? '• ' + esc(s.suhu) + '°C' : ''}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(s.status)}">${esc(s.status)}</span>
+            </div>`).join('')}</div>` : '<p class="text-xs text-slate-400 py-4 text-center">Tidak ada santri sakit aktif.</p>'}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        ${['pelanggaran','kesehatan','mutabaah','rekap'].map(id => {
+          const nav = NAV_ITEMS.find(n => n.id === id);
+          return `<button data-goto="${id}" class="bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl p-3.5 flex items-center gap-2.5 text-sm font-bold text-slate-800 transition">
+            <span class="text-brand-700">${ICONS[id]}</span><span>${esc(nav.label)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+    main.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => navigate(b.dataset.goto));
+    main.querySelectorAll('[data-quick-return]').forEach(b => {
+      b.onclick = async () => {
+        setLoadingBtn(b, true, '...');
+        const r = await api('updatePerizinan', { id_izin: b.dataset.quickReturn, status: 'Kembali' });
+        if (r.ok) { toast('Status diperbarui: Kembali.', 'success'); renderDashboard(); }
+        else { toast(r.error, 'error'); setLoadingBtn(b, false); }
+      };
+    });
+  }
+
+  /* ==================== VIEW: ABSENSI ==================== */
+  async function renderAbsensi() {
+    const main = $('mainContent');
+    const kegList = getKegiatanList();
+    main.innerHTML = `<div class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Tanggal</label>
+          <input id="absTgl" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kegiatan</label>
+          <select id="absKeg" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            ${kegList.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kamar</label>
+          <select id="absKamar" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${roomOptions(true)}</select>
+        </div>
+        <button id="absLoadBtn" class="py-2 px-4 rounded-xl bg-brand-800 text-white text-sm font-bold hover:bg-brand-900">Tampilkan</button>
+      </div>
+      <div id="absListWrap">${loadingCard('Memuat daftar santri...')}</div>
+    </div>`;
+
+    const loadList = async () => {
+      const wrap = $('absListWrap');
+      wrap.innerHTML = loadingCard('Memuat absensi...');
+      const res = await api('getAbsensi', {
+        tanggal: $('absTgl').value,
+        kegiatan: $('absKeg').value,
+        kamar: $('absKamar').value
+      });
+      if (!res.ok) { wrap.innerHTML = emptyState(res.error); return; }
+      state.cache.absensi = res.data || [];
+      if (!state.cache.absensi.length) {
+        wrap.innerHTML = emptyState('Belum ada santri aktif pada filter kamar ini.');
+        return;
+      }
+
+      const drawRows = () => {
+        const count = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+        state.cache.absensi.forEach(s => { if (count[s.status] !== undefined) count[s.status]++; });
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Hadir: ${count.Hadir}</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">Izin: ${count.Izin}</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Sakit: ${count.Sakit}</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">Alpa: ${count.Alpa}</span>
+            </div>
+            <button id="absAllHadir" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Tandai Semua Hadir</button>
+          </div>
+          <div class="space-y-2.5">
+            ${state.cache.absensi.map((s, idx) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sm text-slate-900">${esc(s.nama)}</div>
+                    <div class="text-xs text-slate-500">${esc(s.kamar)} ${s.kelas ? '• ' + esc(s.kelas) : ''} ${s.sudah_tersimpan ? '<span class="text-emerald-600 font-semibold">• Tersimpan</span>' : ''}</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${['Hadir','Izin','Sakit','Alpa'].map(st => {
+                    const active = s.status === st;
+                    const activeCls = st === 'Hadir' ? 'bg-emerald-600 text-white' : st === 'Izin' ? 'bg-sky-600 text-white' : st === 'Sakit' ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white';
+                    return `<button data-abs-idx="${idx}" data-abs-st="${st}" class="py-2 rounded-xl text-xs font-bold border transition ${active ? activeCls + ' border-transparent shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">${st}</button>`;
+                  }).join('')}
+                </div>
+                <input data-abs-ket="${idx}" type="text" value="${esc(s.keterangan)}" placeholder="Keterangan (opsional)"
+                  class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none focus:border-brand-600">
+              </div>`).join('')}
+          </div>
+          <div class="sticky bottom-16 md:bottom-4 mt-4">
+            <button id="absSaveBtn" class="w-full py-3.5 rounded-2xl bg-brand-800 hover:bg-brand-900 text-white font-extrabold text-sm shadow-xl shadow-brand-900/25">
+              Simpan Absensi (${state.cache.absensi.length} Santri)
+            </button>
+          </div>`;
+
+        $('absAllHadir').onclick = () => {
+          state.cache.absensi.forEach(s => { s.status = 'Hadir'; });
+          drawRows();
+        };
+        wrap.querySelectorAll('[data-abs-idx]').forEach(btn => {
+          btn.onclick = () => {
+            state.cache.absensi[Number(btn.dataset.absIdx)].status = btn.dataset.absSt;
+            drawRows();
+          };
+        });
+        wrap.querySelectorAll('[data-abs-ket]').forEach(inp => {
+          inp.oninput = () => { state.cache.absensi[Number(inp.dataset.absKet)].keterangan = inp.value; };
+        });
+        $('absSaveBtn').onclick = async () => {
+          const btn = $('absSaveBtn');
+          setLoadingBtn(btn, true, 'Menyimpan absensi...');
+          const out = await api('saveAbsensiBatch', {
+            tanggal: $('absTgl').value,
+            kegiatan: $('absKeg').value,
+            items: state.cache.absensi.map(s => ({ id_santri: s.id_santri, status: s.status, keterangan: s.keterangan }))
+          });
+          setLoadingBtn(btn, false);
+          if (out.ok) {
+            toast(`Absensi disimpan (+${out.saved} baru, ${out.updated} diperbarui).`, 'success');
+            state.cache.absensi.forEach(s => { s.sudah_tersimpan = true; });
+            drawRows();
+          } else toast(out.error, 'error');
+        };
+      };
+      drawRows();
+    };
+
+    $('absLoadBtn').onclick = loadList;
+    $('absKeg').onchange = loadList;
+    $('absKamar').onchange = loadList;
+    $('absTgl').onchange = loadList;
+    loadList();
+  }
+
+  /* ==================== VIEW: PERIZINAN ==================== */
+  async function renderPerizinan() {
+    const main = $('mainContent');
+    let curStatus = '';
+    main.innerHTML = `<div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="izinChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${['','Keluar','Terlambat','Menunggu','Kembali','Ditolak'].map(s => `<button data-izin-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+        </div>
+        <button id="btnAddIzin" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Catat Izin</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2">
+        <input id="izinSearch" placeholder="Cari nama santri atau alasan..." class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm">
+        <select id="izinKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      </div>
+      <div id="izinList">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      $('izinList').innerHTML = loadingCard();
+      const res = await api('getPerizinan', {
+        status: curStatus, kamar: $('izinKamar').value, q: $('izinSearch').value.trim()
+      });
+      if (!res.ok) { $('izinList').innerHTML = emptyState(res.error); return; }
+      state.cache.perizinan = res.data || [];
+      if (!state.cache.perizinan.length) { $('izinList').innerHTML = emptyState('Belum ada data perizinan.'); return; }
+
+      $('izinList').innerHTML = `<div class="space-y-3">${state.cache.perizinan.map(p => {
+        const displayStatus = p.is_terlambat ? 'Terlambat' : p.status;
+        const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, wali dari ${p.nama_santri} (${p.kamar}). Status izin ${p.jenis_izin}: ${displayStatus}. Jadwal kembali: ${formatDateID(p.tgl_kembali_rencana)}.`);
+        return `<div class="bg-white rounded-2xl border ${p.is_terlambat ? 'border-rose-300' : 'border-slate-200'} p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
+              <div class="text-xs text-slate-600 mt-0.5"><span class="font-semibold">${esc(p.jenis_izin)}</span>: ${esc(p.alasan || '-')}</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(displayStatus)}">${esc(displayStatus)}</span>
+          </div>
+          <div class="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+            <span>Keluar: <strong class="text-slate-700">${formatDateID(p.tgl_keluar)}</strong></span>
+            <span>Rencana kembali: <strong class="text-slate-700">${formatDateID(p.tgl_kembali_rencana)}</strong></span>
+            ${p.tgl_kembali_aktual ? `<span>Aktual: <strong class="text-emerald-700">${formatDateID(p.tgl_kembali_aktual)}</strong></span>` : ''}
+            ${p.penjemput ? `<span>Penjemput: ${esc(p.penjemput)}</span>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${p.status === 'Keluar' ? `<button data-izin-act="Kembali" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Tandai Kembali</button>` : ''}
+            ${p.status === 'Menunggu' ? `
+              <button data-izin-act="Keluar" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold">Setujui Keluar</button>
+              <button data-izin-act="Ditolak" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Tolak</button>` : ''}
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Lihat Bukti</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+
+      $('izinList').querySelectorAll('[data-izin-act]').forEach(btn => {
+        btn.onclick = async () => {
+          setLoadingBtn(btn, true, '...');
+          const r = await api('updatePerizinan', { id_izin: btn.dataset.id, status: btn.dataset.izinAct });
+          if (r.ok) { toast('Status izin diperbarui.', 'success'); load(); }
+          else { toast(r.error, 'error'); setLoadingBtn(btn, false); }
+        };
+      });
+    };
+
+    $('izinChips').querySelectorAll('[data-izin-st]').forEach(b => {
+      b.onclick = () => {
+        curStatus = b.dataset.izinSt;
+        $('izinChips').querySelectorAll('button').forEach(x => {
+          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+        });
+        load();
+      };
+    });
+    let stTimer;
+    $('izinSearch').oninput = () => { clearTimeout(stTimer); stTimer = setTimeout(load, 250); };
+    $('izinKamar').onchange = load;
+    $('btnAddIzin').onclick = () => openPerizinanModal(load);
+    load();
+  }
+
+  function openPerizinanModal(onSaved) {
+    openModal('Catat Perizinan Santri', `
+      <form id="fIzin" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
+          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Izin</label>
+            <select name="jenis_izin" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+              <option>Izin Keluar</option><option>Pulang</option><option>Sakit/Berobat</option><option>Tugas Pesantren</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status Awal</label>
+            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+              <option>Keluar</option><option>Menunggu</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tgl Keluar</label>
+            <input name="tgl_keluar" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Rencana Kembali</label>
+            <input name="tgl_kembali_rencana" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Alasan / Keperluan *</label>
+          <textarea name="alasan" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Penjemput</label>
+          <input name="penjemput" type="text" placeholder="Nama wali / penjemput" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Lampiran / Surat (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Perizinan</button>
+      </form>`, {
+      onMount: body => {
+        const form = body.querySelector('#fIzin');
+        form.onsubmit = async e => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          try {
+            const fd = new FormData(form);
+            const fInput = form.querySelector('input[type="file"]');
+            const file = fInput.files[0] ? await compressImage(fInput.files[0]) : null;
+            const res = await api('savePerizinan', {
+              id_santri: fd.get('id_santri'), jenis_izin: fd.get('jenis_izin'), status: fd.get('status'),
+              tgl_keluar: fd.get('tgl_keluar'), tgl_kembali_rencana: fd.get('tgl_kembali_rencana'),
+              alasan: fd.get('alasan'), penjemput: fd.get('penjemput'), file
+            });
+            if (res.ok) { closeModal(); toast('Perizinan tersimpan.', 'success'); onSaved(); }
+            else toast(res.error, 'error');
+          } catch (err) { toast(err.message, 'error'); }
+          finally { setLoadingBtn(btn, false); }
+        };
+      }
+    });
+  }
+
+  /* ==================== VIEW: PELANGGARAN ==================== */
+  async function renderPelanggaran() {
+    const main = $('mainContent');
+    let curStatus = '';
+    main.innerHTML = `<div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="plgChips" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          ${['','Terbuka','Dibina','Selesai'].map(s => `<button data-plg-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+        </div>
+        <button id="btnAddPlg" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold hover:bg-rose-800">+ Catat Pelanggaran</button>
+      </div>
+      <select id="plgKamar" class="w-full sm:w-56 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div id="plgList">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      $('plgList').innerHTML = loadingCard();
+      const res = await api('getPelanggaran', { status: curStatus, kamar: $('plgKamar').value });
+      if (!res.ok) { $('plgList').innerHTML = emptyState(res.error); return; }
+      state.cache.pelanggaran = res.data || [];
+      if (!state.cache.pelanggaran.length) { $('plgList').innerHTML = emptyState('Belum ada catatan pelanggaran.'); return; }
+
+      $('plgList').innerHTML = `<div class="space-y-3">${state.cache.pelanggaran.map(p => {
+        const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, wali dari ${p.nama_santri} (${p.kamar}). Menginformasikan catatan kedisiplinan tanggal ${formatDateID(p.tanggal)}: ${p.deskripsi} (${p.poin} poin). Tindak lanjut: ${p.tindak_lanjut || 'dalam pembinaan'}.`);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
+              <div class="text-xs text-slate-500">${formatDateID(p.tanggal)} • Kategori: <strong>${esc(p.kategori)}</strong></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">${esc(p.poin)} poin</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(p.status)}">${esc(p.status)}</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700">${esc(p.deskripsi)}</p>
+          ${p.tindak_lanjut ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2"><strong>Tindak lanjut:</strong> ${esc(p.tindak_lanjut)}</p>` : ''}
+          <div class="flex flex-wrap gap-2">
+            <button data-plg-edit="${esc(p.id_kasus)}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Update Status</button>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Bukti</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+
+      $('plgList').querySelectorAll('[data-plg-edit]').forEach(btn => {
+        btn.onclick = () => {
+          const item = state.cache.pelanggaran.find(x => x.id_kasus === btn.dataset.plgEdit);
+          if (!item) return;
+          openModal('Update Tindak Lanjut', `
+            <form id="fPlgUpd" class="space-y-3">
+              <div class="text-xs text-slate-500 font-semibold">${esc(item.nama_santri)} • ${esc(item.deskripsi)}</div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
+                <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                  ${['Terbuka','Dibina','Selesai'].map(s => `<option ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Poin</label>
+                <input name="poin" type="number" value="${esc(item.poin)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tindak Lanjut / Ta'zir</label>
+                <textarea name="tindak_lanjut" rows="3" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(item.tindak_lanjut)}</textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Perubahan</button>
+            </form>`, {
+            onMount: body => {
+              const f = body.querySelector('#fPlgUpd');
+              f.onsubmit = async e => {
+                e.preventDefault();
+                const fd = new FormData(f);
+                const r = await api('updatePelanggaran', { id_kasus: item.id_kasus, status: fd.get('status'), poin: fd.get('poin'), tindak_lanjut: fd.get('tindak_lanjut') });
+                if (r.ok) { closeModal(); toast('Pelanggaran diperbarui.', 'success'); load(); }
+                else toast(r.error, 'error');
+              };
+            }
+          });
+        };
+      });
+    };
+
+    $('plgChips').querySelectorAll('[data-plg-st]').forEach(b => {
+      b.onclick = () => {
+        curStatus = b.dataset.plgSt;
+        $('plgChips').querySelectorAll('button').forEach(x => {
+          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+        });
+        load();
+      };
+    });
+    $('plgKamar').onchange = load;
+    $('btnAddPlg').onclick = () => openModal('Catat Pelanggaran', `
+      <form id="fPlg" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
+          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
+            <select name="kategori" id="plgKatInp" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+              <option>Ringan</option><option>Sedang</option><option>Berat</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Poin</label>
+            <input name="poin" id="plgPoinInp" type="number" value="5" min="0" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Deskripsi Kejadian *</label>
+          <textarea name="deskripsi" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Tindak Lanjut / Ta'zir</label>
+          <input name="tindak_lanjut" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Bukti Foto (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-rose-700 text-white font-bold text-sm">Simpan Pelanggaran</button>
+      </form>`, {
+      onMount: body => {
+        const kat = body.querySelector('#plgKatInp');
+        const poin = body.querySelector('#plgPoinInp');
+        kat.onchange = () => { poin.value = kat.value === 'Berat' ? 30 : kat.value === 'Sedang' ? 15 : 5; };
+        const form = body.querySelector('#fPlg');
+        form.onsubmit = async e => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          try {
+            const fd = new FormData(form);
+            const fileEl = form.querySelector('input[type="file"]');
+            const file = fileEl.files[0] ? await compressImage(fileEl.files[0]) : null;
+            const r = await api('savePelanggaran', {
+              id_santri: fd.get('id_santri'), tanggal: fd.get('tanggal'), kategori: fd.get('kategori'),
+              poin: fd.get('poin'), deskripsi: fd.get('deskripsi'), tindak_lanjut: fd.get('tindak_lanjut'), file
+            });
+            if (r.ok) { closeModal(); toast('Pelanggaran tercatat.', 'success'); load(); }
+            else toast(r.error, 'error');
+          } catch (err) { toast(err.message, 'error'); }
+          finally { setLoadingBtn(btn, false); }
+        };
+      }
+    });
+    load();
+  }
+
+  /* ==================== VIEW: KESEHATAN / UKS ==================== */
+  async function renderKesehatan() {
+    const main = $('mainContent');
+    let curStatus = '';
+    main.innerHTML = `<div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="uksChips" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          ${['','Dirawat','Observasi','Rujuk RS','Sembuh'].map(s => `<button data-uks-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+        </div>
+        <button id="btnAddUks" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">+ Catat UKS</button>
+      </div>
+      <select id="uksKamar" class="w-full sm:w-56 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div id="uksList">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      $('uksList').innerHTML = loadingCard();
+      const res = await api('getKesehatan', { status: curStatus, kamar: $('uksKamar').value });
+      if (!res.ok) { $('uksList').innerHTML = emptyState(res.error); return; }
+      state.cache.kesehatan = res.data || [];
+      if (!state.cache.kesehatan.length) { $('uksList').innerHTML = emptyState('Tidak ada rekam UKS.'); return; }
+
+      $('uksList').innerHTML = `<div class="space-y-3">${state.cache.kesehatan.map(k => {
+        const wa = waLink(k.no_wa_wali, `Assalamu'alaikum, wali dari ${k.nama_santri} (${k.kamar}). Menginformasikan kondisi kesehatan tanggal ${formatDateID(k.tanggal)}: keluhan ${k.keluhan}. Penanganan: ${k.tindakan || '-'}, status: ${k.status}.`);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-slate-900">${esc(k.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(k.kamar)})</span></div>
+              <div class="text-xs text-slate-500">${formatDateID(k.tanggal)} ${k.suhu ? '• Suhu: ' + esc(k.suhu) + '°C' : ''}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(k.status)}">${esc(k.status)}</span>
+          </div>
+          <div class="text-sm text-slate-800"><strong>Keluhan:</strong> ${esc(k.keluhan)}</div>
+          <div class="text-xs text-slate-600"><strong>Tindakan:</strong> ${esc(k.tindakan || '-')} • <strong>Obat:</strong> ${esc(k.obat || '-')}</div>
+          ${k.perlu_hubungi_wali === 'Ya' ? '<div class="text-[11px] font-bold text-rose-700">⚠ Perlu konfirmasi orang tua</div>' : ''}
+          <div class="flex flex-wrap gap-2">
+            ${k.status !== 'Sembuh' ? `<button data-uks-sembuh="${esc(k.id_uks)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Tandai Sembuh</button>` : ''}
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${k.bukti_url ? `<a href="${esc(k.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Lampiran</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+
+      $('uksList').querySelectorAll('[data-uks-sembuh]').forEach(btn => {
+        btn.onclick = async () => {
+          setLoadingBtn(btn, true, '...');
+          const r = await api('updateKesehatan', { id_uks: btn.dataset.uksSembuh, status: 'Sembuh' });
+          if (r.ok) { toast('Status diubah: Sembuh.', 'success'); load(); }
+          else { toast(r.error, 'error'); setLoadingBtn(btn, false); }
+        };
+      });
+    };
+
+    $('uksChips').querySelectorAll('[data-uks-st]').forEach(b => {
+      b.onclick = () => {
+        curStatus = b.dataset.uksSt;
+        $('uksChips').querySelectorAll('button').forEach(x => {
+          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+        });
+        load();
+      };
+    });
+    $('uksKamar').onchange = load;
+    $('btnAddUks').onclick = () => openModal('Catat Kesehatan / UKS', `
+      <form id="fUks" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
+          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Suhu (°C)</label>
+            <input name="suhu" type="text" placeholder="37.5" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
+            <select name="status" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+              <option>Dirawat</option><option>Observasi</option><option>Rujuk RS</option><option>Sembuh</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Keluhan *</label>
+          <textarea name="keluhan" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tindakan</label>
+            <input name="tindakan" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Obat</label>
+            <input name="obat" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+          <input name="perlu_hubungi_wali" type="checkbox" class="rounded"> Perlu hubungi orang tua/wali
+        </label>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Surat Dokter / Foto (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 text-white font-bold text-sm">Simpan Rekam UKS</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fUks');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          try {
+            const fd = new FormData(f);
+            const fileEl = f.querySelector('input[type="file"]');
+            const file = fileEl.files[0] ? await compressImage(fileEl.files[0]) : null;
+            const r = await api('saveKesehatan', {
+              id_santri: fd.get('id_santri'), tanggal: fd.get('tanggal'), suhu: fd.get('suhu'),
+              status: fd.get('status'), keluhan: fd.get('keluhan'), tindakan: fd.get('tindakan'),
+              obat: fd.get('obat'), perlu_hubungi_wali: f.querySelector('[name="perlu_hubungi_wali"]').checked, file
+            });
+            if (r.ok) { closeModal(); toast('Rekam UKS tersimpan.', 'success'); load(); }
+            else toast(r.error, 'error');
+          } catch (err) { toast(err.message, 'error'); }
+          finally { setLoadingBtn(btn, false); }
+        };
+      }
+    });
+    load();
+  }
+
+  /* ==================== VIEW: MUTABAAH ==================== */
+  async function renderMutabaah() {
+    const main = $('mainContent');
+    main.innerHTML = `<div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <input id="mutTgl" type="date" value="${todayISO()}" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+          <select id="mutJenis" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+            <option value="">Semua Jenis</option>
+            <option>Tahfidz</option><option>Murajaah</option><option>Tilawah</option>
+            <option>Shalat Rawatib</option><option>Shalat Dhuha</option><option>Shalat Tahajud</option><option>Puasa Sunnah</option><option>Adab/Bahasa</option>
+          </select>
+          <select id="mutKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+        </div>
+        <button id="btnAddMut" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Input Mutaba'ah</button>
+      </div>
+      <div id="mutList">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      $('mutList').innerHTML = loadingCard();
+      const res = await api('getMutabaah', { tanggal: $('mutTgl').value, jenis: $('mutJenis').value, kamar: $('mutKamar').value });
+      if (!res.ok) { $('mutList').innerHTML = emptyState(res.error); return; }
+      const list = res.data || [];
+      if (!list.length) { $('mutList').innerHTML = emptyState('Belum ada catatan mutaba\'ah pada tanggal ini.'); return; }
+
+      $('mutList').innerHTML = `<div class="space-y-2.5">${list.map(m => {
+        const wa = waLink(m.no_wa_wali, `Assalamu'alaikum, laporan mutaba'ah ${m.nama_santri} (${formatDateID(m.tanggal)}): ${m.jenis} - capaian: ${m.capaian || '-'}${m.nilai ? ' (Nilai: ' + m.nilai + ')' : ''}.`);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1">
+            <div class="font-bold text-sm text-slate-900">${esc(m.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(m.kamar)})</span></div>
+            <div class="text-xs text-slate-600"><span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-800 font-bold mr-1">${esc(m.jenis)}</span> Target: ${esc(m.target || '-')} • Capaian: <strong>${esc(m.capaian || '-')}</strong></div>
+            ${m.catatan ? `<div class="text-xs text-slate-500">${esc(m.catatan)}</div>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            ${m.nilai ? `<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-xs">${esc(m.nilai)}</span>` : ''}
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="p-2 rounded-lg bg-emerald-50 text-emerald-700">${ICONS.wa}</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    };
+
+    $('mutTgl').onchange = load;
+    $('mutJenis').onchange = load;
+    $('mutKamar').onchange = load;
+    $('btnAddMut').onclick = () => openModal("Input Mutaba'ah / Tahfidz", `
+      <form id="fMut" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
+          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input name="tanggal" type="date" value="${$('mutTgl').value || todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Jenis</label>
+            <select name="jenis" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option>Tahfidz</option><option>Murajaah</option><option>Tilawah</option>
+              <option>Shalat Rawatib</option><option>Shalat Dhuha</option><option>Shalat Tahajud</option><option>Puasa Sunnah</option><option>Adab/Bahasa</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Target</label>
+            <input name="target" type="text" placeholder="Contoh: Al-Mulk 1-10" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nilai / Predikat</label>
+            <input name="nilai" type="text" placeholder="Contoh: Mumtaz / 90" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Capaian *</label>
+          <input name="capaian" required type="text" placeholder="Contoh: Lancar sampai ayat 10" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Catatan</label>
+          <textarea name="catatan" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Mutaba'ah</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fMut');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          const fd = new FormData(f);
+          const r = await api('saveMutabaah', Object.fromEntries(fd.entries()));
+          setLoadingBtn(btn, false);
+          if (r.ok) { closeModal(); toast("Mutaba'ah tersimpan.", 'success'); load(); }
+          else toast(r.error, 'error');
+        };
+      }
+    });
+    load();
+  }
+
+  /* ==================== VIEW: SANTRI & PROFIL 360 ==================== */
+  function renderSantri() {
+    const main = $('mainContent');
+    main.innerHTML = `<div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 min-w-[260px]">
+          <input id="sSearch" placeholder="Cari nama, NIS, wali..." class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm">
+          <select id="sKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+          <select id="sStatus" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+            <option value="Aktif">Aktif</option><option value="">Semua Status</option><option value="Boyong">Boyong</option><option value="Alumni">Alumni</option>
+          </select>
+        </div>
+        <button id="btnAddSantri" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Tambah Santri</button>
+      </div>
+      <div id="santriGrid"></div>
+    </div>`;
+
+    const draw = () => {
+      const q = $('sSearch').value.trim().toLowerCase();
+      const km = $('sKamar').value;
+      const st = $('sStatus').value;
+      const filtered = state.santri.filter(s => {
+        if (km && s.kamar !== km) return false;
+        if (st && s.status !== st) return false;
+        if (q && !`${s.nama} ${s.nis} ${s.kamar} ${s.nama_wali}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) { $('santriGrid').innerHTML = emptyState('Data santri tidak ditemukan.'); return; }
+
+      $('santriGrid').innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${filtered.map(s => {
+        const wa = waLink(s.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu ${s.nama_wali || 'wali santri'} dari ${s.nama}.`);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 hover:border-brand-300 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-900 truncate">${esc(s.nama)}</div>
+              <div class="text-xs text-slate-500">NIS: ${esc(s.nis || '-')} • ${esc(s.kamar)} ${s.kelas ? '• ' + esc(s.kelas) : ''}</div>
+              <div class="text-xs text-slate-500 mt-1 truncate">Wali: ${esc(s.nama_wali || '-')}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(s.status)}">${esc(s.status)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100">
+            <button data-s-profile="${esc(s.id_santri)}" class="flex-1 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold">Profil 360°</button>
+            <button data-s-edit="${esc(s.id_santri)}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Edit</button>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-emerald-600 text-white" title="WhatsApp Wali">${ICONS.wa}</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+
+      $('santriGrid').querySelectorAll('[data-s-profile]').forEach(b => b.onclick = () => openSantriProfile(b.dataset.sProfile));
+      $('santriGrid').querySelectorAll('[data-s-edit]').forEach(b => {
+        b.onclick = () => {
+          const item = state.santri.find(x => x.id_santri === b.dataset.sEdit);
+          if (item) openSantriForm(item, draw);
+        };
+      });
+    };
+
+    $('sSearch').oninput = draw;
+    $('sKamar').onchange = draw;
+    $('sStatus').onchange = draw;
+    $('btnAddSantri').onclick = () => openSantriForm(null, draw);
+    draw();
+  }
+
+  function openSantriForm(existing, onDone) {
+    const canDelete = existing && ['admin', 'pengasuh'].includes(state.user.role);
+    openModal(existing ? 'Edit Data Santri' : 'Tambah Santri Baru', `
+      <form id="fSantri" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">NIS</label>
+            <input name="nis" value="${esc(existing?.nis || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
+            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              ${['Aktif','Boyong','Alumni'].map(st => `<option ${(existing?.status || 'Aktif') === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap *</label>
+          <input name="nama" required value="${esc(existing?.nama || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Kamar *</label>
+            <input name="kamar" required list="kamarDatalist" value="${esc(existing?.kamar || (state.user.role === 'musyrif' ? (state.rooms[0] || '') : ''))}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <datalist id="kamarDatalist">${state.rooms.map(r => `<option value="${esc(r)}">`).join('')}</datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Kelas</label>
+            <input name="kelas" value="${esc(existing?.kelas || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Wali</label>
+            <input name="nama_wali" value="${esc(existing?.nama_wali || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">No. WA Wali</label>
+            <input name="no_wa_wali" placeholder="0812..." value="${esc(existing?.no_wa_wali || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Alamat</label>
+          <textarea name="alamat" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(existing?.alamat || '')}</textarea>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan</button>
+          ${canDelete ? `<button type="button" id="btnBoyong" class="px-4 py-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Boyongkan</button>` : ''}
+        </div>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fSantri');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          const fd = new FormData(f);
+          const payload = Object.fromEntries(fd.entries());
+          if (existing) payload.id_santri = existing.id_santri;
+          const r = await api('saveSantri', payload);
+          setLoadingBtn(btn, false);
+          if (r.ok) {
+            await syncSantri(true);
+            closeModal();
+            toast('Data santri disimpan.', 'success');
+            onDone();
+          } else toast(r.error, 'error');
+        };
+        const btnBoyong = body.querySelector('#btnBoyong');
+        if (btnBoyong) {
+          btnBoyong.onclick = async () => {
+            if (!confirm(`Ubah status ${existing.nama} menjadi Boyong?`)) return;
+            const r = await api('deleteSantri', { id_santri: existing.id_santri, mode: 'boyong' });
+            if (r.ok) {
+              await syncSantri(true);
+              closeModal();
+              toast('Santri dipindah ke status Boyong.', 'success');
+              onDone();
+            } else toast(r.error, 'error');
+          };
+        }
+      }
+    });
+  }
+
+  async function openSantriProfile(idSantri) {
+    openModal('Profil 360° Santri', loadingCard('Mengambil riwayat lengkap...'), { wide: true });
+    const res = await api('getSantriProfile', { id_santri: idSantri });
+    if (!res.ok) { $('modalBody').innerHTML = emptyState(res.error); return; }
+    const s = res.santri;
+    const sum = res.summary;
+    const wa = waLink(s.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${s.nama} (${s.kamar}). Ringkasan sementara: Kehadiran ${sum.pct_hadir}%, Total Poin Pelanggaran ${sum.total_poin} (${sum.sp_status}), Izin ${sum.total_izin}x.`);
+
+    const drawTabs = activeTab => {
+      let content = '';
+      if (activeTab === 'absensi') {
+        content = res.absensi.length ? res.absensi.map(a => `<div class="flex justify-between items-center py-2 border-b border-slate-100 text-xs">
+          <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)} ${a.keterangan ? '<span class="text-slate-400">(' + esc(a.keterangan) + ')</span>' : ''}</div>
+          <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(a.status)}">${esc(a.status)}</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada absensi.</p>';
+      } else if (activeTab === 'perizinan') {
+        content = res.perizinan.length ? res.perizinan.map(p => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+          <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="text-slate-500">${esc(p.alasan)}</div></div>
+          <span class="self-start px-2 py-0.5 rounded-full font-bold border ${badgeClass(p.is_terlambat ? 'Terlambat' : p.status)}">${esc(p.is_terlambat ? 'Terlambat' : p.status)}</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada perizinan.</p>';
+      } else if (activeTab === 'pelanggaran') {
+        content = res.pelanggaran.length ? res.pelanggaran.map(p => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}</div>
+          <span class="shrink-0 font-bold text-rose-700">${esc(p.poin)} poin</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Bersih tanpa pelanggaran.</p>';
+      } else if (activeTab === 'kesehatan') {
+        content = res.kesehatan.length ? res.kesehatan.map(k => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+          <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-slate-400">(${esc(k.obat || '-')})</span></div>
+          <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(k.status)}">${esc(k.status)}</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada riwayat UKS.</p>';
+      } else {
+        content = res.mutabaah.length ? res.mutabaah.map(m => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+          <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)}: ${esc(m.capaian)}</div>
+          <span class="font-bold text-brand-800">${esc(m.nilai || '-')}</span>
+        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada mutaba\'ah.</p>';
+      }
+
+      $('modalBody').innerHTML = `<div class="space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 bg-slate-50 rounded-2xl p-4">
+          <div>
+            <h4 class="font-extrabold text-base text-slate-900">${esc(s.nama)}</h4>
+            <p class="text-xs text-slate-600">NIS: ${esc(s.nis || '-')} • Kamar ${esc(s.kamar)} • Kelas ${esc(s.kelas || '-')}</p>
+            <p class="text-xs text-slate-500 mt-0.5">Wali: ${esc(s.nama_wali || '-')} • ${esc(s.no_wa_wali || '-')}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${badgeClass(sum.sp_status)}">${esc(sum.sp_status)}</span>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>Kirim Ringkasan</span></a>` : ''}
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="p-3 rounded-xl bg-emerald-50"><div class="text-lg font-extrabold text-emerald-800">${sum.pct_hadir}%</div><div class="text-[10px] font-bold text-emerald-700">KEHADIRAN</div></div>
+          <div class="p-3 rounded-xl bg-sky-50"><div class="text-lg font-extrabold text-sky-800">${sum.total_izin}</div><div class="text-[10px] font-bold text-sky-700">IZIN (${sum.total_terlambat} telat)</div></div>
+          <div class="p-3 rounded-xl bg-rose-50"><div class="text-lg font-extrabold text-rose-800">${sum.total_poin}</div><div class="text-[10px] font-bold text-rose-700">POIN (${sum.total_pelanggaran} kasus)</div></div>
+          <div class="p-3 rounded-xl bg-amber-50"><div class="text-lg font-extrabold text-amber-800">${sum.total_sakit}</div><div class="text-[10px] font-bold text-amber-700">REKAM UKS</div></div>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 pb-2">
+          ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id,lbl]) =>
+            `<button data-ptab="${id}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${activeTab === id ? 'bg-brand-800 text-white' : 'bg-slate-100 text-slate-600'}">${lbl}</button>`
+          ).join('')}
+        </div>
+        <div>${content}</div>
+      </div>`;
+
+      $('modalBody').querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => drawTabs(b.dataset.ptab));
+    };
+    drawTabs('absensi');
+  }
+
+  /* ==================== VIEW: REKAP & EXPORT ==================== */
+  async function renderRekap() {
+    const main = $('mainContent');
+    main.innerHTML = `<div class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
+          <input id="rkMulai" type="date" value="${monthStartISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
+          <input id="rkSelesai" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kamar</label>
+          <select id="rkKamar" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${roomOptions(true)}</select>
+        </div>
+        <div class="flex gap-2">
+          <button id="rkLoad" class="flex-1 py-2 rounded-xl bg-brand-800 text-white text-sm font-bold">Muat</button>
+          <button id="rkCsv" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">CSV</button>
+        </div>
+      </div>
+      <div id="rkTableWrap">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      $('rkTableWrap').innerHTML = loadingCard('Menghitung rekap...');
+      const res = await api('getRekap', {
+        tgl_mulai: $('rkMulai').value, tgl_selesai: $('rkSelesai').value, kamar: $('rkKamar').value
+      });
+      if (!res.ok) { $('rkTableWrap').innerHTML = emptyState(res.error); return; }
+      state.cache.rekap = res.data || [];
+      if (!state.cache.rekap.length) { $('rkTableWrap').innerHTML = emptyState('Belum ada data pada rentang ini.'); return; }
+
+      $('rkTableWrap').innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-xs text-left whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="px-3 py-3 font-bold">Santri</th>
+              <th class="px-3 py-3 font-bold">Kamar</th>
+              <th class="px-2 py-3 font-bold text-center">H</th>
+              <th class="px-2 py-3 font-bold text-center">I</th>
+              <th class="px-2 py-3 font-bold text-center">S</th>
+              <th class="px-2 py-3 font-bold text-center">A</th>
+              <th class="px-2 py-3 font-bold text-center">%</th>
+              <th class="px-2 py-3 font-bold text-center">Izin(Telat)</th>
+              <th class="px-2 py-3 font-bold text-center">Poin</th>
+              <th class="px-2 py-3 font-bold text-center">SP</th>
+              <th class="px-2 py-3 font-bold text-center">UKS</th>
+              <th class="px-2 py-3 font-bold text-center">Mtb</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${state.cache.rekap.map(r => `<tr class="hover:bg-slate-50">
+              <td class="px-3 py-2.5 font-bold text-slate-900">${esc(r.nama)}</td>
+              <td class="px-3 py-2.5 text-slate-600">${esc(r.kamar)}</td>
+              <td class="px-2 py-2.5 text-center text-emerald-700 font-semibold">${r.hadir}</td>
+              <td class="px-2 py-2.5 text-center text-sky-700">${r.izin_abs}</td>
+              <td class="px-2 py-2.5 text-center text-amber-700">${r.sakit_abs}</td>
+              <td class="px-2 py-2.5 text-center text-rose-700 font-semibold">${r.alpa_abs}</td>
+              <td class="px-2 py-2.5 text-center font-bold">${r.pct_hadir}%</td>
+              <td class="px-2 py-2.5 text-center">${r.total_izin} (${r.total_terlambat})</td>
+              <td class="px-2 py-2.5 text-center font-bold ${r.total_poin > 0 ? 'text-rose-700' : 'text-slate-500'}">${r.total_poin}</td>
+              <td class="px-2 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(r.sp_status)}">${esc(r.sp_status)}</span></td>
+              <td class="px-2 py-2.5 text-center">${r.total_sakit}</td>
+              <td class="px-2 py-2.5 text-center">${r.total_mutabaah}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    };
+
+    $('rkLoad').onclick = load;
+    $('rkCsv').onclick = () => {
+      if (!state.cache.rekap.length) return toast('Tidak ada data untuk diekspor.', 'info');
+      exportCSV(
+        `rekap_musyrif_${$('rkMulai').value}_${$('rkSelesai').value}.csv`,
+        ['NIS','Nama','Kamar','Kelas','Hadir','Izin','Sakit','Alpa','Persen Hadir','Total Izin','Terlambat','Kasus Pelanggaran','Total Poin','Status SP','UKS','Mutabaah'],
+        state.cache.rekap.map(r => [r.nis,r.nama,r.kamar,r.kelas,r.hadir,r.izin_abs,r.sakit_abs,r.alpa_abs,r.pct_hadir+'%',r.total_izin,r.total_terlambat,r.total_pelanggaran,r.total_poin,r.sp_status,r.total_sakit,r.total_mutabaah])
+      );
+      toast('File CSV diunduh.', 'success');
+    };
+    load();
+  }
+
+  /* ==================== VIEW: PENGATURAN ==================== */
+  async function renderPengaturan() {
+    const main = $('mainContent');
+    const isAdmin = state.user.role === 'admin';
+    const isMgr = ['admin', 'pengasuh'].includes(state.user.role);
+
+    main.innerHTML = `<div class="space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 max-w-xl">
+        <h3 class="font-extrabold text-sm text-slate-900 mb-3">Ganti Password Akun</h3>
+        <form id="fChPass" class="space-y-3">
+          <input name="old_password" type="password" required placeholder="Password lama" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <input name="new_password" type="password" required minlength="6" placeholder="Password baru (min. 6 karakter)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-800 text-white text-xs font-bold">Simpan Password Baru</button>
+        </form>
+      </div>
+
+      ${isAdmin ? `
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 max-w-2xl">
+        <h3 class="font-extrabold text-sm text-slate-900 mb-3">Konfigurasi Sistem</h3>
+        <form id="fCfg" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Pesantren</label>
+            <input name="nama_pesantren" value="${esc(state.config.nama_pesantren || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Daftar Kegiatan Absensi (pisahkan koma)</label>
+            <textarea name="kegiatan_list" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(state.config.kegiatan_list || '')}</textarea>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 1</label><input name="poin_sp1" type="number" value="${esc(state.config.poin_sp1 || 25)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 2</label><input name="poin_sp2" type="number" value="${esc(state.config.poin_sp2 || 50)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 3</label><input name="poin_sp3" type="number" value="${esc(state.config.poin_sp3 || 100)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-xs font-bold text-slate-600 mb-1">TTL Sesi Login (jam)</label><input name="token_ttl_hours" type="number" value="${esc(state.config.token_ttl_hours || 24)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+            <div><label class="block text-xs font-bold text-slate-600 mb-1">Folder ID Google Drive</label><input name="drive_folder_id" value="${esc(state.config.drive_folder_id || '')}" placeholder="Otomatis jika kosong" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-800 text-white text-xs font-bold">Simpan Konfigurasi</button>
+        </form>
+      </div>` : ''}
+
+      ${isMgr ? `
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-sm text-slate-900">Manajemen Pengguna</h3>
+          ${isAdmin ? `<button id="btnAddUser" class="px-3 py-1.5 rounded-xl bg-brand-800 text-white text-xs font-bold">+ Tambah User</button>` : ''}
+        </div>
+        <div id="userListWrap">${loadingCard()}</div>
+      </div>` : ''}
+    </div>`;
+
+    $('fChPass').onsubmit = async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await api('changePassword', Object.fromEntries(fd.entries()));
+      if (r.ok) {
+        state.token = r.token;
+        saveSession();
+        e.target.reset();
+        toast('Password berhasil diubah.', 'success');
+      } else toast(r.error, 'error');
+    };
+
+    if (isAdmin) {
+      $('fCfg').onsubmit = async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const r = await api('saveConfig', Object.fromEntries(fd.entries()));
+        if (r.ok) {
+          state.config = r.config;
+          saveSession();
+          renderNav();
+          toast('Konfigurasi tersimpan.', 'success');
+        } else toast(r.error, 'error');
+      };
+    }
+
+    if (isMgr) {
+      const loadUsers = async () => {
+        const res = await api('getUsers');
+        if (!res.ok) { $('userListWrap').innerHTML = emptyState(res.error); return; }
+        state.cache.users = res.data || [];
+        $('userListWrap').innerHTML = `<div class="divide-y divide-slate-100">${state.cache.users.map(u => `
+          <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-slate-900">${esc(u.nama)} <span class="font-normal text-slate-500">(@${esc(u.username)})</span></div>
+              <div class="text-slate-500 capitalize">${esc(u.role)} • Kamar: ${esc(u.kamar_binaan || '*')} • Login terakhir: ${esc(u.last_login || '-')}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(u.status)}">${esc(u.status)}</span>
+              ${isAdmin ? `<button data-u-edit="${esc(u.id_user)}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>` : ''}
+            </div>
+          </div>`).join('')}</div>`;
+        if (isAdmin) {
+          $('userListWrap').querySelectorAll('[data-u-edit]').forEach(b => {
+            b.onclick = () => {
+              const u = state.cache.users.find(x => x.id_user === b.dataset.uEdit);
+              if (u) openUserModal(u, loadUsers);
+            };
+          });
+        }
+      };
+      if (isAdmin) $('btnAddUser').onclick = () => openUserModal(null, loadUsers);
+      loadUsers();
+    }
+  }
+
+  function openUserModal(existing, onDone) {
+    openModal(existing ? 'Edit Pengguna' : 'Tambah Pengguna Baru', `
+      <form id="fUsr" class="space-y-3">
+        <div><label class="block text-xs font-bold text-slate-600 mb-1">Nama *</label><input name="nama" required value="${esc(existing?.nama || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">Username *</label><input name="username" required value="${esc(existing?.username || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">Role</label>
+            <select name="role" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              ${['musyrif','pengasuh','admin'].map(r => `<option ${(existing?.role || 'musyrif') === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div><label class="block text-xs font-bold text-slate-600 mb-1">Kamar Binaan (pisah koma, atau * untuk semua)</label><input name="kamar_binaan" value="${esc(existing?.kamar_binaan || '')}" placeholder="Al-Farabi, Ibnu Sina" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">${existing ? 'Reset Password (opsional)' : 'Password Awal *'}</label><input name="password" type="password" ${existing ? '' : 'required minlength="6"'} class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
+            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option ${(existing?.status || 'Aktif') === 'Aktif' ? 'selected' : ''}>Aktif</option>
+              <option ${existing?.status === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan User</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fUsr');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const fd = new FormData(f);
+          const payload = Object.fromEntries(fd.entries());
+          if (existing) payload.id_user = existing.id_user;
+          const r = await api('saveUser', payload);
+          if (r.ok) { closeModal(); toast('Pengguna tersimpan.', 'success'); onDone(); }
+          else toast(r.error, 'error');
+        };
+      }
+    });
+  }
+
+  /* ==================== BOOT ==================== */
+  document.addEventListener('DOMContentLoaded', async () => {
+    $('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      const btn = $('loginBtn');
+      setLoadingBtn(btn, true, 'Masuk...');
+      const res = await api('login', { username: $('loginUser').value.trim(), password: $('loginPass').value });
+      setLoadingBtn(btn, false);
+      if (!res.ok) { toast(res.error || 'Login gagal.', 'error'); return; }
+      state.token = res.token;
+      state.user = res.user;
+      state.config = res.config || {};
+      state.rooms = res.rooms || [];
+      state.view = 'dashboard';
+      saveSession();
+      await syncSantri(true);
+      showApp();
+    };
+
+    document.querySelectorAll('[data-close-modal]').forEach(el => { el.onclick = closeModal; });
+    document.querySelectorAll('[data-close-drawer]').forEach(el => { el.onclick = () => $('moreDrawer').classList.add('hidden'); });
+    $('menuDrawerBtn').onclick = () => $('moreDrawer').classList.remove('hidden');
+
+    document.querySelectorAll('[data-global="sync"]').forEach(el => {
+      el.onclick = async () => {
+        $('moreDrawer').classList.add('hidden');
+        await syncSantri(false);
+        if (state.view === 'santri') renderSantri();
+      };
+    });
+    document.querySelectorAll('[data-global="logout"]').forEach(el => {
+      el.onclick = async () => {
+        $('moreDrawer').classList.add('hidden');
+        await api('logout');
+        clearSession();
+        showLogin();
+      };
+    });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+      if (saved && saved.token && saved.user) {
+        state.token = saved.token;
+        state.user = saved.user;
+        state.config = saved.config || {};
+        state.rooms = saved.rooms || [];
+        loadSantriCache();
+        showApp();
+        api('me').then(me => {
+          if (me.ok) {
+            state.user = me.user;
+            state.config = me.config;
+            state.rooms = me.rooms;
+            saveSession();
+            renderNav();
+            syncSantri(true);
+          }
+        });
+        return;
+      }
+    } catch (e) {}
+    showLogin();
+  });
+  </script>
+</body>
+</html>
