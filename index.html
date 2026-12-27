@@ -1424,6 +1424,7 @@
     rooms: [],
     santri: [],
     view: 'dashboard',
+    navId: 0,
     cache: { perizinan: [], pelanggaran: [], kesehatan: [], mutabaah: [], rekap: [], absensi: [], users: [] }
   };
 
@@ -1740,6 +1741,7 @@
 
   function navigate(view) {
     state.view = view;
+    state.navId = (state.navId || 0) + 1;
     const item = NAV_ITEMS.find(x => x.id === view) || NAV_ITEMS[0];
     $('pageTitle').textContent = item.label;
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[item.id] || '';
@@ -1763,8 +1765,10 @@
   async function renderDashboard() {
     const main = $('mainContent');
     const tgl = todayISO();
+    const navId = state.navId;
     main.innerHTML = loadingCard('Memuat ringkasan asrama...');
     const res = await api('getDashboard', { tanggal: tgl });
+    if (navId !== state.navId) return;
     if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat dashboard.'); return; }
     const k = res.kpi || {};
     const terlambatList = res.terlambat_list || [];
@@ -1902,7 +1906,7 @@
       b.onclick = async () => {
         setLoadingBtn(b, true, '...');
         const r = await api('updatePerizinan', { id_izin: b.dataset.quickReturn, status: 'Kembali' });
-        if (r.ok) { toast('Status diperbarui: Kembali.', 'success'); renderDashboard(); }
+        if (r.ok) { toast('Status diperbarui: Kembali.', 'success'); if (state.view === 'dashboard') renderDashboard(); }
         else { toast(r.error, 'error'); setLoadingBtn(b, false); }
       };
     });
@@ -1934,13 +1938,17 @@
     </div>`;
 
     const loadList = async () => {
+      if (state.view !== 'absensi') return;
       const wrap = $('absListWrap');
+      if (!wrap) return;
+      const navId = state.navId;
       wrap.innerHTML = loadingCard('Memuat absensi...');
       const res = await api('getAbsensi', {
         tanggal: $('absTgl').value,
         kegiatan: $('absKeg').value,
         kamar: $('absKamar').value
       });
+      if (navId !== state.navId) return;
       if (!res.ok) { wrap.innerHTML = emptyState(res.error); return; }
       state.cache.absensi = res.data || [];
       if (!state.cache.absensi.length) {
@@ -2006,6 +2014,7 @@
             items: state.cache.absensi.map(s => ({ id_santri: s.id_santri, status: s.status, keterangan: s.keterangan }))
           });
           setLoadingBtn(btn, false);
+          if (state.view !== 'absensi') return;
           if (out.ok) {
             toast(`Absensi disimpan (+${out.saved} baru, ${out.updated} diperbarui).`, 'success');
             state.cache.absensi.forEach(s => { s.sudah_tersimpan = true; });
@@ -2045,10 +2054,13 @@
     </div>`;
 
     const load = async () => {
+      if (state.view !== 'perizinan' || !$('izinList')) return;
+      const navId = state.navId;
       $('izinList').innerHTML = loadingCard();
       const res = await api('getPerizinan', {
         status: curStatus, kamar: $('izinKamar').value, q: $('izinSearch').value.trim()
       });
+      if (navId !== state.navId) return;
       if (!res.ok) { $('izinList').innerHTML = emptyState(res.error); return; }
       state.cache.perizinan = res.data || [];
       if (!state.cache.perizinan.length) { $('izinList').innerHTML = emptyState('Belum ada data perizinan.'); return; }
@@ -2197,8 +2209,11 @@
     </div>`;
 
     const load = async () => {
+      if (state.view !== 'pelanggaran' || !$('plgList')) return;
+      const navId = state.navId;
       $('plgList').innerHTML = loadingCard();
       const res = await api('getPelanggaran', { status: curStatus, kamar: $('plgKamar').value });
+      if (navId !== state.navId) return;
       if (!res.ok) { $('plgList').innerHTML = emptyState(res.error); return; }
       state.cache.pelanggaran = res.data || [];
       if (!state.cache.pelanggaran.length) { $('plgList').innerHTML = emptyState('Belum ada catatan pelanggaran.'); return; }
@@ -2358,8 +2373,11 @@
     </div>`;
 
     const load = async () => {
+      if (state.view !== 'kesehatan' || !$('uksList')) return;
+      const navId = state.navId;
       $('uksList').innerHTML = loadingCard();
       const res = await api('getKesehatan', { status: curStatus, kamar: $('uksKamar').value });
+      if (navId !== state.navId) return;
       if (!res.ok) { $('uksList').innerHTML = emptyState(res.error); return; }
       state.cache.kesehatan = res.data || [];
       if (!state.cache.kesehatan.length) { $('uksList').innerHTML = emptyState('Tidak ada rekam UKS.'); return; }
@@ -2510,8 +2528,11 @@
     </div>`;
 
     const load = async () => {
+      if (state.view !== 'mutabaah' || !$('mutList')) return;
+      const navId = state.navId;
       $('mutList').innerHTML = loadingCard();
       const res = await api('getMutabaah', { tanggal: $('mutTgl').value, jenis: $('mutJenis').value, kamar: $('mutKamar').value });
+      if (navId !== state.navId) return;
       if (!res.ok) { $('mutList').innerHTML = emptyState(res.error); return; }
       const list = res.data || [];
       if (!list.length) { $('mutList').innerHTML = emptyState('Belum ada catatan mutaba\'ah pada tanggal ini.'); return; }
@@ -2754,6 +2775,7 @@
   async function openSantriProfile(idSantri) {
     openModal('Profil 360° Santri', loadingCard('Mengambil riwayat lengkap...'), { wide: true });
     const res = await api('getSantriProfile', { id_santri: idSantri });
+    if ($('modalWrap').classList.contains('hidden')) return;
     if (!res.ok) { $('modalBody').innerHTML = emptyState(res.error); return; }
     const s = res.santri || {};
     const sum = res.summary || {};
@@ -2856,10 +2878,13 @@
     </div>`;
 
     const load = async () => {
+      if (state.view !== 'rekap' || !$('rkTableWrap')) return;
+      const navId = state.navId;
       $('rkTableWrap').innerHTML = loadingCard('Menghitung rekap...');
       const res = await api('getRekap', {
         tgl_mulai: $('rkMulai').value, tgl_selesai: $('rkSelesai').value, kamar: $('rkKamar').value
       });
+      if (navId !== state.navId) return;
       if (!res.ok) { $('rkTableWrap').innerHTML = emptyState(res.error); return; }
       state.cache.rekap = res.data || [];
       if (!state.cache.rekap.length) { $('rkTableWrap').innerHTML = emptyState('Belum ada data pada rentang ini.'); return; }
@@ -3030,7 +3055,10 @@
 
     if (isMgr) {
       const loadUsers = async () => {
+        if (state.view !== 'pengaturan' || !$('userListWrap')) return;
+        const navId = state.navId;
         const res = await api('getUsers');
+        if (navId !== state.navId) return;
         if (!res.ok) { $('userListWrap').innerHTML = emptyState(res.error); return; }
         state.cache.users = res.data || [];
         $('userListWrap').innerHTML = `<div>${state.cache.users.map(u => `
