@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#065f46">
+  <title>SIM Musyrif Pesantren</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 50:'#ecfdf5', 100:'#d1fae5', 600:'#059669', 700:'#047857', 800:'#065f46', 900:'#064e3b' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { background: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .anim-up { animation: slideUp .2s ease-out; }
+    .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl overflow-hidden anim-up">
+      <div class="px-6 pt-8 pb-5 text-center">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center shadow-inner">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h1 class="text-xl font-extrabold text-slate-900">SIM Musyrif Terpadu</h1>
+        <p class="text-xs text-slate-500 mt-1">Panel Operasional Kepengasuhan Pesantren</p>
+      </div>
+      <form id="loginForm" class="px-6 pb-8 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Username</label>
+          <input id="loginUser" type="text" required autocomplete="username" placeholder="Masukkan username"
+            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
+          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password"
+            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+        </div>
+        <button id="loginBtn" type="submit"
+          class="w-full py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm transition active:scale-[.99] shadow-lg shadow-brand-900/20">
+          Masuk ke Sistem
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="hidden min-h-screen md:flex">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-brand-900 text-white z-30">
+      <div class="px-5 py-5 border-b border-white/10">
+        <div id="sideTitle" class="font-extrabold text-base leading-tight">SIM Musyrif</div>
+        <div id="sideUser" class="text-xs text-emerald-200 mt-1 truncate"></div>
+      </div>
+      <nav id="desktopNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
+      <div class="p-3 border-t border-white/10 space-y-1">
+        <button data-global="sync" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition">
+          <span class="w-4 h-4" id="icoSyncSide"></span> Sinkron Data Santri
+        </button>
+        <button data-global="logout" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition">
+          <span class="w-4 h-4" id="icoLogoutSide"></span> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 md:px-6 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h2 id="pageTitle" class="font-extrabold text-slate-900 text-base md:text-lg truncate">Dashboard</h2>
+          <span id="roleBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800 capitalize"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-global="sync" title="Sinkron Data" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 md:hidden"></button>
+          <button id="menuDrawerBtn" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 md:hidden" aria-label="Menu lainnya">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto"></main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 pb-safe"></nav>
+  </div>
+
+  <!-- Mobile More Drawer -->
+  <div id="moreDrawer" class="hidden fixed inset-0 z-40">
+    <div class="absolute inset-0 bg-slate-900/50" data-close-drawer></div>
+    <div class="absolute right-0 inset-y-0 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col anim-up">
+      <div class="p-4 bg-brand-900 text-white flex items-center justify-between">
+        <div class="min-w-0">
+          <div id="drawerName" class="font-bold text-sm truncate"></div>
+          <div id="drawerMeta" class="text-[11px] text-emerald-200 truncate"></div>
+        </div>
+        <button data-close-drawer class="p-1.5 rounded-lg hover:bg-white/10">✕</button>
+      </div>
+      <div id="drawerLinks" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
+      <div class="p-3 border-t border-slate-100 space-y-1.5">
+        <button data-global="sync" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-brand-800 bg-brand-50">Sinkron Data Santri</button>
+        <button data-global="logout" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-rose-700 bg-rose-50">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modalWrap" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50" data-close-modal></div>
+    <div id="modalBox" class="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col anim-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="modalTitle" class="font-extrabold text-slate-900 text-base truncate"></h3>
+        <button data-close-modal class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">✕</button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="fixed top-16 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+  'use strict';
+
+  /* ==================== KONFIGURASI ==================== */
+  const CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbx1WYp_kTpaaPxc8eMs2eHXT7ZlPoee1HjX6vHHjzf-A1yu456Cd5srABwzHRiyJvFK/exec'
+  };
+
+  /* ==================== ICONS ==================== */
+  const ICONS = {
+    dashboard: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    absensi: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>',
+    perizinan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>',
+    pelanggaran: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>',
+    kesehatan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>',
+    mutabaah: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>',
+    santri: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
+    rekap: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+    pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
+    sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
+    logout: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>',
+    wa: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>'
+  };
+
+  const NAV_ITEMS = [
+    { id: 'dashboard', label: 'Dashboard', mobile: true },
+    { id: 'absensi', label: 'Absensi', mobile: true },
+    { id: 'perizinan', label: 'Perizinan', mobile: true },
+    { id: 'santri', label: 'Santri', mobile: true },
+    { id: 'pelanggaran', label: 'Pelanggaran', mobile: false },
+    { id: 'kesehatan', label: 'Kesehatan', mobile: false },
+    { id: 'mutabaah', label: "Mutaba'ah", mobile: false },
+    { id: 'rekap', label: 'Rekap', mobile: false },
+    { id: 'pengaturan', label: 'Pengaturan', mobile: false }
+  ];
+
+  /* ==================== STATE ==================== */
+  const state = {
+    token: '',
+    user: null,
+    config: {},
+    rooms: [],
+    santri: [],
+    view: 'dashboard',
+    cache: { perizinan: [], pelanggaran: [], kesehatan: [], mutabaah: [], rekap: [], absensi: [], users: [] }
+  };
+
+  const LS_SESSION = 'musyrif_session_v1';
+  const LS_SANTRI = 'musyrif_santri_v1';
+
+  /* ==================== HELPERS ==================== */
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const todayISO = () => {
+    const d = new Date();
+    const tzOff = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - tzOff).toISOString().slice(0, 10);
+  };
+  const monthStartISO = () => todayISO().slice(0, 8) + '01';
+  const formatDateID = iso => {
+    if (!iso) return '-';
+    const p = String(iso).slice(0, 10).split('-');
+    if (p.length !== 3) return iso;
+    const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return `${Number(p[2])} ${bln[Number(p[1]) - 1] \vert{}\vert{} p[1]}${p[0]}`;
+  };
+  const formatWa = raw => {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('0')) d = '62' + d.slice(1);
+    else if (d.startsWith('8')) d = '62' + d;
+    return d;
+  };
+  const waLink = (phone, text) => {
+    const n = formatWa(phone);
+    return n ? `https://wa.me/${n}?text=${encodeURIComponent(text || '')}` : '';
+  };
+  const getKegiatanList = () => String(state.config.kegiatan_list || 'Shalat Subuh,Apel Pagi,Pengajian')
+    .split(',').map(x => x.trim()).filter(Boolean);
+
+  function toast(msg, type = 'info') {
+    const colors = {
+      success: 'bg-brand-800 text-white',
+      error: 'bg-rose-700 text-white',
+      info: 'bg-slate-800 text-white'
+    };
+    const el = document.createElement('div');
+    el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg anim-up ${colors[type] \vert{}\vert{} colors.info}`; el.textContent = msg; $('toastWrap').appendChild(el); setTimeout(() => { el.remove(); }, 3200); }  function setLoadingBtn(btn, loading, text) { if (!btn) return; if (loading) { btn.dataset.origText = btn.textContent; btn.disabled = true; btn.classList.add('opacity-70'); btn.textContent = text \vert{}\vert{} 'Memproses...'; } else { btn.disabled = false; btn.classList.remove('opacity-70'); btn.textContent = btn.dataset.origText \vert{}\vert{} text \vert{}\vert{} 'Simpan'; } }  async function api(action, payload = {}) { if (!CONFIG.API_URL \vert{}\vert{} CONFIG.API_URL.includes('PASTE_URL_WEB_APP')) { toast('Isi CONFIG.API_URL di index.html terlebih dahulu.', 'error'); return { ok: false, error: 'API_URL belum diatur.' }; } try { const res = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: state.token, payload }) }); const json = await res.json(); if (!json.ok && json.code === 'UNAUTHORIZED') { clearSession(); showLogin(); toast('Sesi berakhir, silakan login ulang.', 'error'); } return json; } catch (err) { return { ok: false, error: 'Koneksi gagal: ' + (err.message \vert{}\vert{} err) }; } }  function compressImage(file) { return new Promise((resolve, reject) => { if (!file) return resolve(null); if (!file.type.startsWith('image/')) { if (file.size > 2 * 1024 * 1024) return reject(new Error('Ukuran file maksimal 2 MB.')); const r = new FileReader(); r.onload = () => resolve({ name: file.name, mimeType: file.type, base64: String(r.result).split(',')[1] }); r.onerror = () => reject(new Error('Gagal membaca file.')); return r.readAsDataURL(file); } const reader = new FileReader(); reader.onload = ev => { const img = new Image(); img.onload = () => { const maxW = 1200; const scale = img.width > maxW ? maxW / img.width : 1; const canvas = document.createElement('canvas'); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale); canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); const dataUrl = canvas.toDataURL('image/jpeg', 0.72); resolve({ name: file.name.replace(/\.[^.]+$/, '.jpg'), mimeType: 'image/jpeg', base64: dataUrl.split(',')[1] }); }; img.onerror = () => reject(new Error('Gagal memproses gambar.')); img.src = ev.target.result; }; reader.readAsDataURL(file); }); }  function exportCSV(filename, headers, rows) { const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '\uFEFF' + [headers.map(q).join(','), ...rows.map(r => r.map(q).join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function badgeClass(status) {
+    const map = {
+      Hadir: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Izin: 'bg-sky-50 text-sky-700 border-sky-200',
+      Sakit: 'bg-amber-50 text-amber-700 border-amber-200',
+      Alpa: 'bg-rose-50 text-rose-700 border-rose-200',
+      Aktif: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Boyong: 'bg-slate-100 text-slate-600 border-slate-200',
+      Alumni: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      Keluar: 'bg-sky-50 text-sky-700 border-sky-200',
+      Menunggu: 'bg-amber-50 text-amber-700 border-amber-200',
+      Kembali: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Terlambat: 'bg-rose-50 text-rose-700 border-rose-200',
+      Ditolak: 'bg-slate-100 text-slate-600 border-slate-200',
+      Terbuka: 'bg-rose-50 text-rose-700 border-rose-200',
+      Dibina: 'bg-amber-50 text-amber-700 border-amber-200',
+      Selesai: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Dirawat: 'bg-rose-50 text-rose-700 border-rose-200',
+      Observasi: 'bg-amber-50 text-amber-700 border-amber-200',
+      'Rujuk RS': 'bg-purple-50 text-purple-700 border-purple-200',
+      Sembuh: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      Aman: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'SP 1': 'bg-amber-50 text-amber-700 border-amber-200',
+      'SP 2': 'bg-orange-50 text-orange-700 border-orange-200',
+      'SP 3': 'bg-rose-50 text-rose-700 border-rose-200'
+    };
+    return map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+  }
+
+  function roomOptions(includeAll = true, selected = '') {
+    const opts = [];
+    if (includeAll) opts.push(`<option value="">Semua Kamar</option>`);
+    state.rooms.forEach(r => opts.push(`<option value="${esc(r)}" ${r === selected ? 'selected' : ''}>${esc(r)}</option>`));
+    return opts.join('');
+  }
+
+  function santriOptions(selected = '', onlyActive = true) {
+    const list = onlyActive ? state.santri.filter(s => s.status === 'Aktif') : state.santri;
+    return `<option value="">Pilih Santri...</option>` +
+      list.map(s => `<option value="${esc(s.id_santri)}" ${s.id_santri === selected ? 'selected' : ''}>${esc(s.nama)} (${esc(s.kamar)})</option>`).join('');
+  }
+
+  function loadingCard(text = 'Memuat data...') {
+    return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+      <div class="w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>${esc(text)}
+    </div>`;
+  }
+
+  function emptyState(text) {
+    return `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">${esc(text)}</div>`;
+  }
+
+  /* ==================== MODAL & DRAWER ==================== */
+  function openModal(title, bodyHtml, { wide = false, onMount = null } = {}) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHtml;
+    $('modalBox').className = `relative w-full ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'} bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col anim-up`;
+    $('modalWrap').classList.remove('hidden');
+    if (onMount) onMount($('modalBody'));
+  }
+  function closeModal() {
+    $('modalWrap').classList.add('hidden');
+    $('modalBody').innerHTML = '';
+  }
+
+  /* ==================== SESSION ==================== */
+  function saveSession() {
+    localStorage.setItem(LS_SESSION, JSON.stringify({
+      token: state.token, user: state.user, config: state.config, rooms: state.rooms
+    }));
+  }
+  function clearSession() {
+    state.token = '';
+    state.user = null;
+    localStorage.removeItem(LS_SESSION);
+  }
+  function saveSantriCache() {
+    localStorage.setItem(LS_SANTRI, JSON.stringify({ ts: Date.now(), data: state.santri }));
+  }
+  function loadSantriCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(LS_SANTRI) || 'null');
+      if (c && Array.isArray(c.data)) state.santri = c.data;
+    } catch (e) {}
+  }
+
+  async function syncSantri(silent = false) {
+    const res = await api('getSantri', {});
+    if (res.ok) {
+      state.santri = res.data || [];
+      if (res.rooms) state.rooms = res.rooms;
+      saveSantriCache();
+      saveSession();
+      if (!silent) toast(`Data santri tersinkron (${state.santri.length} data).`, 'success');
+    } else if (!silent) {
+      toast(res.error || 'Gagal sinkron santri.', 'error');
+    }
+  }
+
+  /* ==================== NAVIGATION ==================== */
+  function renderNav() {
+    const namePes = state.config.nama_pesantren || 'SIM Musyrif';
+    $('sideTitle').textContent = namePes;
+    $('sideUser').textContent = `${state.user.nama} •${state.user.role}`;
+    $('drawerName').textContent = state.user.nama;
+    $('drawerMeta').textContent = `${state.user.role.toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
+    $('roleBadge').textContent = state.user.role;
+    $('icoSyncSide').innerHTML = ICONS.sync;
+    $('icoLogoutSide').innerHTML = ICONS.logout;
+    document.querySelector('header button[data-global="sync"]').innerHTML = ICONS.sync;
+
+    $('desktopNav').innerHTML = NAV_ITEMS.map(item => `
+      <button data-nav="${item.id}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
+        state.view === item.id ? 'bg-white text-brand-900 shadow-sm' : 'text-emerald-100 hover:bg-white/10'
+      }">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
+    `).join('');
+
+    const mobItems = NAV_ITEMS.filter(x => x.mobile);
+    $('mobileBottomNav').innerHTML = mobItems.map(item => `
+      <button data-nav="${item.id}" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold transition ${ state.view === item.id ? 'text-brand-800' : 'text-slate-400' }">${ICONS[item.id]}<span class="mt-0.5">${esc(item.label)}</span></button>
+    `).join('') + `
+      <button id="mobMoreBtn" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+        <span class="mt-0.5">Lainnya</span>
+      </button>`;
+
+    $('drawerLinks').innerHTML = NAV_ITEMS.map(item => `
+      <button data-nav="${item.id}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${
+        state.view === item.id ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-50'
+      }">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
+    `).join('');
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.onclick = () => {
+        $('moreDrawer').classList.add('hidden');
+        navigate(btn.dataset.nav);
+      };
+    });
+    const mm = $('mobMoreBtn');
+    if (mm) mm.onclick = () => $('moreDrawer').classList.remove('hidden');
+  }
+
+  function showLogin() {
+    $('loginView').classList.remove('hidden');
+    $('appShell').classList.add('hidden');
+  }
+  function showApp() {
+    $('loginView').classList.add('hidden');
+    $('appShell').classList.remove('hidden');
+    renderNav();
+    navigate(state.view || 'dashboard');
+  }
+
+  function navigate(view) {
+    state.view = view;
+    const item = NAV_ITEMS.find(x => x.id === view) || NAV_ITEMS[0];
+    $('pageTitle').textContent = item.label;
+    renderNav();
+    const handlers = {
+      dashboard: renderDashboard,
+      absensi: renderAbsensi,
+      perizinan: renderPerizinan,
+      pelanggaran: renderPelanggaran,
+      kesehatan: renderKesehatan,
+      mutabaah: renderMutabaah,
+      santri: renderSantri,
+      rekap: renderRekap,
+      pengaturan: renderPengaturan
+    };
+    (handlers[view] || renderDashboard)();
+  }
+
+  /* ==================== VIEW: DASHBOARD ==================== */
+  async function renderDashboard() {
+    const main = $('mainContent');
+    const tgl = todayISO();
+    main.innerHTML = loadingCard('Memuat ringkasan asrama...');
+    const res = await api('getDashboard', { tanggal: tgl });
+    if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat dashboard.'); return; }
+    const k = res.kpi;
+
+    const kpiCard = (label, val, sub, tone = 'slate') => {
+      const tones = {
+        emerald: 'text-emerald-700 bg-emerald-50',
+        rose: 'text-rose-700 bg-rose-50',
+        amber: 'text-amber-700 bg-amber-50',
+        sky: 'text-sky-700 bg-sky-50',
+        slate: 'text-slate-800 bg-slate-100'
+      };
+      return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${esc(label)}</div>
+        <div class="mt-2 flex items-baseline justify-between gap-2">
+          <div class="text-2xl font-extrabold text-slate-900">${esc(val)}</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tones[tone]}">${esc(sub)}</span>
+        </div>
+      </div>`;
+    };
+
+    const overdueHtml = res.terlambat_list.length ? `
+      <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-rose-800 text-sm">Peringatan Terlambat Kembali (${res.terlambat_list.length})</h3>
+          <button data-goto="perizinan" class="text-xs font-bold text-rose-700 underline">Lihat semua</button>
+        </div>
+        ${res.terlambat_list.map(p => {
+          const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${p.nama_santri} (${p.kamar}). Menginformasikan jadwal kembali izin tanggal ${formatDateID(p.tgl_kembali_rencana)} telah terlewati. Mohon konfirmasinya.`);
+          return `<div class="bg-white rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 border border-rose-100">
+            <div>
+              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
+              <div class="text-xs text-rose-600">Jadwal kembali: ${formatDateID(p.tgl_kembali_rencana)} • ${esc(p.jenis_izin)}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA</span></a>` : ''}
+              <button data-quick-return="${esc(p.id_izin)}" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Sudah Kembali</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : '';
+
+    const roomsHtml = res.room_summary.length ? res.room_summary.map(r => `
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-800">${esc(r.kamar)} <span class="font-normal text-slate-400">(${r.total_santri} santri)</span></span>
+          <span class="text-slate-600 font-semibold">${r.pct_hadir === null ? 'Belum absen' : r.pct_hadir + '% hadir'} • ${r.izin} izin • ${r.sakit} sakit</span>
+        </div>
+        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full ${r.pct_hadir === null ? 'bg-slate-200' : r.pct_hadir >= 90 ? 'bg-emerald-500' : r.pct_hadir >= 75 ? 'bg-amber-500' : 'bg-rose-
