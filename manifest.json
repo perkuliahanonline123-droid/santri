@@ -1,6 +1,6 @@
 {
-  "name": "SIM Musyrif Terpadu",
-  "short_name": "SIM Musyrif",
+  "name": "Pondok Pesantren Islam El-Baar",
+  "short_name": "El-Baar",
   "description": "Panel Operasional Kepengasuhan Pesantren",
   "start_url": "./index.html",
   "display": "standalone",
