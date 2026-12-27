@@ -1177,6 +1177,7 @@
     .stat-clickable { appearance: none; cursor: pointer; font-family: inherit; width: 100%; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
     .stat-clickable:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(6, 46, 35, .45); filter: brightness(.99); }
     .stat-hint { margin-top: 5px; font-size: 9px; font-weight: 700; opacity: .72; letter-spacing: .02em; }
+    .stat-tile.is-open { outline: 2px solid rgba(11, 110, 82, .35); outline-offset: 1px; box-shadow: 0 10px 20px -14px rgba(6, 46, 35, .45); }
     .att-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (min-width: 520px) { .att-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .att-item { padding: 11px 8px; border-radius: 13px; text-align: center; border: 1px solid transparent; }
@@ -3289,13 +3290,25 @@
             ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>Kirim Ringkasan</span></a>` : ''}
           </div>
         </div>
-        <div class="stat-grid">
-          <button type="button" class="stat-tile st-emerald stat-clickable" id="profHadirCard" title="Klik untuk melihat detail kehadiran">
-            <div class="val">${esc(sum.pct_hadir)}%</div><div class="lbl">Kehadiran</div><div class="stat-hint">Lihat detail ▾</div>
+        <div class="stat-grid stat-grid-6">
+          <button type="button" class="stat-tile st-emerald stat-clickable ${activeTab === 'absensi' ? 'is-open' : ''}" id="profHadirCard" data-ptab-go="absensi" title="Klik untuk melihat detail absensi">
+            <div class="val">${esc(sum.pct_hadir ?? 0)}%</div><div class="lbl">Kehadiran</div><div class="stat-hint">Lihat detail</div>
           </button>
-          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_izin)}</div><div class="lbl">Izin (${esc(sum.total_terlambat)} telat)</div></div>
-          <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran)} kasus)</div></div>
-          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit)}</div><div class="lbl">Rekam UKS</div></div>
+          <button type="button" class="stat-tile st-sky stat-clickable ${activeTab === 'perizinan' ? 'is-open' : ''}" data-ptab-go="perizinan" title="Klik untuk melihat detail perizinan">
+            <div class="val">${esc(sum.total_izin ?? 0)}</div><div class="lbl">Izin (${esc(sum.total_terlambat ?? 0)} telat)</div><div class="stat-hint">Lihat detail</div>
+          </button>
+          <button type="button" class="stat-tile st-rose stat-clickable ${activeTab === 'pelanggaran' ? 'is-open' : ''}" data-ptab-go="pelanggaran" title="Klik untuk melihat detail pelanggaran">
+            <div class="val">${esc(sum.total_poin ?? 0)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran ?? 0)} kasus)</div><div class="stat-hint">Lihat detail</div>
+          </button>
+          <button type="button" class="stat-tile st-amber stat-clickable ${activeTab === 'penghargaan' ? 'is-open' : ''}" data-ptab-go="penghargaan" title="Klik untuk melihat detail penghargaan">
+            <div class="val">${esc(sum.total_penghargaan ?? rPenghargaan.length)}</div><div class="lbl">Penghargaan</div><div class="stat-hint">Lihat detail</div>
+          </button>
+          <button type="button" class="stat-tile st-amber stat-clickable ${activeTab === 'kesehatan' ? 'is-open' : ''}" data-ptab-go="kesehatan" title="Klik untuk melihat detail UKS">
+            <div class="val">${esc(sum.total_sakit ?? rKesehatan.length)}</div><div class="lbl">Rekam UKS</div><div class="stat-hint">Lihat detail</div>
+          </button>
+          <button type="button" class="stat-tile st-sky stat-clickable ${activeTab === 'mutabaah' ? 'is-open' : ''}" data-ptab-go="mutabaah" title="Klik untuk melihat detail mutaba'ah">
+            <div class="val">${esc(sum.total_mutabaah ?? rMutabaah.length)}</div><div class="lbl">Mutaba'ah</div><div class="stat-hint">Lihat detail</div>
+          </button>
         </div>
         <div class="tabs">
           ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['penghargaan','Penghargaan'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id, lbl]) =>
@@ -3306,8 +3319,7 @@
       </div>`;
 
       $('modalBody').querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => drawTabs(b.dataset.ptab));
-      const profHadir = $('modalBody').querySelector('#profHadirCard');
-      if (profHadir) profHadir.onclick = () => drawTabs('absensi');
+      $('modalBody').querySelectorAll('[data-ptab-go]').forEach(b => b.onclick = () => drawTabs(b.dataset.ptabGo));
     };
     drawTabs('absensi');
   }
@@ -3357,44 +3369,66 @@
     const tabs = [['absensi', 'Absensi'], ['perizinan', 'Perizinan'], ['pelanggaran', 'Pelanggaran'], ['penghargaan', 'Penghargaan'], ['kesehatan', 'UKS'], ['mutabaah', "Mutaba'ah"]];
     let activeTab = state.waliTab && tabs.some(t => t[0] === state.waliTab) ? state.waliTab : 'absensi';
     const keh = hitungKehadiran(sum, rAbsensi);
+
     const absensiListHtml = () => rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
           <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)}${a.keterangan ? ' <span class="text-muted">(' + esc(a.keterangan) + ')</span>' : ''}</div>
           <span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span>
         </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan absensi.</p>';
 
-    const draw = () => {
-      let content = '';
-      if (activeTab === 'absensi') {
-        content = absensiListHtml();
-      } else if (activeTab === 'perizinan') {
-        content = rPerizinan.length ? `<div class="timeline">${rPerizinan.map(p => {
-          const st = p.is_terlambat ? 'Terlambat' : p.status;
-          return `<div class="timeline-item">
-            <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="item-sub">${esc(p.alasan)}</div></div>
-            <span class="badge ${badgeClass(st)}">${esc(st)}</span>
-          </div>`;
-        }).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan perizinan.</p>';
-      } else if (activeTab === 'pelanggaran') {
-        content = rPelanggaran.length ? `<div class="timeline">${rPelanggaran.map(p => `<div class="timeline-item">
+    const listRenderers = {
+      absensi: () => absensiListHtml(),
+      perizinan: () => rPerizinan.length ? `<div class="timeline">${rPerizinan.map(p => {
+        const st = p.is_terlambat ? 'Terlambat' : p.status;
+        return `<div class="timeline-item">
+          <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="item-sub">${esc(p.alasan)}</div></div>
+          <span class="badge ${badgeClass(st)}">${esc(st)}</span>
+        </div>`;
+      }).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan perizinan.</p>',
+      pelanggaran: () => rPelanggaran.length ? `<div class="timeline">${rPelanggaran.map(p => `<div class="timeline-item">
           <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}</div>
           <span class="poin-text">${esc(p.poin)} poin</span>
-        </div>`).join('')}</div>` : '<p class="timeline-empty">Tidak ada catatan pelanggaran. Alhamdulillah.</p>';
-      } else if (activeTab === 'penghargaan') {
-        content = rPenghargaan.length ? `<div class="timeline">${rPenghargaan.map(p => `<div class="timeline-item">
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Tidak ada catatan pelanggaran. Alhamdulillah.</p>',
+      penghargaan: () => rPenghargaan.length ? `<div class="timeline">${rPenghargaan.map(p => `<div class="timeline-item">
           <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}${p.tingkat ? ' (' + esc(p.tingkat) + ')' : ''}: ${esc(p.deskripsi)}</div>
           <span class="reward-pill">+${esc(p.poin)} poin</span>
-        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan penghargaan.</p>';
-      } else if (activeTab === 'kesehatan') {
-        content = rKesehatan.length ? `<div class="timeline">${rKesehatan.map(k => `<div class="timeline-item">
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan penghargaan.</p>',
+      kesehatan: () => rKesehatan.length ? `<div class="timeline">${rKesehatan.map(k => `<div class="timeline-item">
           <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-muted">(${esc(k.tindakan || '')}${k.obat ? ' • ' + esc(k.obat) : ''})</span></div>
           <span class="badge ${badgeClass(k.status)}">${esc(k.status)}</span>
-        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada rekam kesehatan UKS.</p>';
-      } else {
-        content = rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada rekam kesehatan UKS.</p>',
+      mutabaah: () => rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
           <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)}: ${esc(m.capaian)}${m.catatan ? ' <span class="text-muted">(' + esc(m.catatan) + ')</span>' : ''}</div>
           <span class="font-bold text-brand">${esc(m.nilai || '-')}</span>
-        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan mutaba\'ah.</p>';
-      }
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan mutaba\'ah.</p>'
+    };
+
+    const cards = [
+      { key: 'kehadiran', tab: 'absensi', cls: 'st-emerald', val: `${sum.pct_hadir ?? 0}%`, lbl: 'Kehadiran', title: 'Detail Kehadiran', desc: `${keh.total} catatan absensi`, badge: `${sum.pct_hadir ?? 0}% hadir`, extra: attGridHtml(keh) },
+      { key: 'izin', tab: 'perizinan', cls: 'st-sky', val: sum.total_izin ?? 0, lbl: `Izin (${sum.total_terlambat ?? 0} telat)`, title: 'Detail Perizinan', desc: `${rPerizinan.length} catatan izin`, badge: `${sum.total_terlambat ?? 0} terlambat` },
+      { key: 'poin', tab: 'pelanggaran', cls: 'st-rose', val: sum.total_poin ?? 0, lbl: `Poin (${sum.total_pelanggaran ?? 0} kasus)`, title: 'Detail Pelanggaran', desc: `${rPelanggaran.length} catatan kasus`, badge: sum.sp_status || 'Aman' },
+      { key: 'penghargaan', tab: 'penghargaan', cls: 'st-amber', val: sum.total_penghargaan ?? rPenghargaan.length, lbl: 'Penghargaan', title: 'Detail Penghargaan', desc: `${rPenghargaan.length} prestasi tercatat`, badge: 'Prestasi' },
+      { key: 'uks', tab: 'kesehatan', cls: 'st-amber', val: sum.total_sakit ?? rKesehatan.length, lbl: 'Rekam UKS', title: 'Detail Kesehatan (UKS)', desc: `${rKesehatan.length} rekam UKS`, badge: 'UKS' },
+      { key: 'mutabaah', tab: 'mutabaah', cls: 'st-sky', val: sum.total_mutabaah ?? rMutabaah.length, lbl: "Mutaba'ah", title: "Detail Mutaba'ah", desc: `${rMutabaah.length} catatan`, badge: "Mutaba'ah" }
+    ];
+
+    const draw = () => {
+      const openCard = cards.find(c => c.key === state.waliStatOpen);
+      const cardHtml = cards.map(c => `<button type="button" class="stat-tile ${c.cls} stat-clickable ${state.waliStatOpen === c.key ? 'is-open' : ''}"${c.key === 'kehadiran' ? ' id="waliHadirCard"' : ''} data-stat-card="${c.key}" aria-expanded="${state.waliStatOpen === c.key ? 'true' : 'false'}" title="Klik untuk melihat ${esc(c.title.toLowerCase())}">
+            <div class="val">${esc(c.val)}</div>
+            <div class="lbl">${esc(c.lbl)}</div>
+            <div class="stat-hint">${state.waliStatOpen === c.key ? 'Tutup detail ▴' : 'Lihat detail ▾'}</div>
+          </button>`).join('');
+      const detailHtml = openCard ? `<div class="card card-pad" id="waliStatDetail">
+          <div class="flex items-center justify-between gap-2" style="margin-bottom:12px">
+            <div>
+              <h3 class="card-title">${esc(openCard.title)}</h3>
+              <p class="card-desc">${esc(openCard.desc)}</p>
+            </div>
+            <span class="badge bd-emerald">${esc(openCard.badge)}</span>
+          </div>
+          ${openCard.extra ? openCard.extra + '<div style="height:14px"></div>' : ''}
+          ${listRenderers[openCard.tab]()}
+        </div>` : '';
 
       main.innerHTML = `<div class="space-y-4">
         <div class="profile-hero">
@@ -3412,50 +3446,36 @@
             <span class="badge ${badgeClass(s.status || 'Aktif')}">${esc(s.status || 'Aktif')}</span>
           </div>
         </div>
-        <div class="stat-grid stat-grid-6">
-          <button type="button" class="stat-tile st-emerald stat-clickable" id="waliHadirCard" aria-expanded="${state.waliKehadiranOpen ? 'true' : 'false'}" title="Klik untuk melihat detail kehadiran">
-            <div class="val">${esc(sum.pct_hadir ?? 0)}%</div>
-            <div class="lbl">Kehadiran</div>
-            <div class="stat-hint">${state.waliKehadiranOpen ? 'Tutup detail ▴' : 'Lihat detail ▾'}</div>
-          </button>
-          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_izin ?? 0)}</div><div class="lbl">Izin (${esc(sum.total_terlambat ?? 0)} telat)</div></div>
-          <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin ?? 0)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran ?? 0)} kasus)</div></div>
-          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_penghargaan ?? rPenghargaan.length)}</div><div class="lbl">Penghargaan</div></div>
-          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit ?? 0)}</div><div class="lbl">Rekam UKS</div></div>
-          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_mutabaah ?? 0)}</div><div class="lbl">Mutaba'ah</div></div>
-        </div>
-        ${state.waliKehadiranOpen ? `<div class="card card-pad" id="waliKehadiranDetail">
-          <div class="flex items-center justify-between gap-2" style="margin-bottom:12px">
-            <div>
-              <h3 class="card-title">Detail Kehadiran</h3>
-              <p class="card-desc">Rekap ${keh.total} catatan absensi</p>
-            </div>
-            <span class="badge bd-emerald">${esc(sum.pct_hadir ?? 0)}% hadir</span>
-          </div>
-          ${attGridHtml(keh)}
-          <div style="margin-top:14px">${absensiListHtml()}</div>
-        </div>` : ''}
+        <div class="stat-grid stat-grid-6">${cardHtml}</div>
+        ${detailHtml}
         <div class="card card-pad">
           <div class="tabs" style="margin-bottom:14px">
             ${tabs.map(([id, lbl]) => `<button data-wtab="${id}" class="tab ${activeTab === id ? 'active' : ''}">${lbl}</button>`).join('')}
           </div>
-          ${content}
+          ${listRenderers[activeTab]()}
         </div>
         <p class="muted-note" style="text-align:center">Data ini hanya menampilkan catatan anak Anda dan diperbarui otomatis.</p>
       </div>`;
 
       main.querySelectorAll('[data-wtab]').forEach(b => {
-        b.onclick = () => { state.waliTab = b.dataset.wtab; activeTab = state.waliTab; draw(); };
+        b.onclick = () => {
+          state.waliTab = b.dataset.wtab;
+          activeTab = state.waliTab;
+          state.waliStatOpen = null;
+          draw();
+        };
       });
-      const waliHadir = main.querySelector('#waliHadirCard');
-      if (waliHadir) waliHadir.onclick = () => {
-        state.waliKehadiranOpen = !state.waliKehadiranOpen;
-        draw();
-        const det = $('waliKehadiranDetail');
-        if (state.waliKehadiranOpen && det && det.scrollIntoView) {
-          try { det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
-        }
-      };
+      main.querySelectorAll('[data-stat-card]').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.statCard;
+          state.waliStatOpen = state.waliStatOpen === key ? null : key;
+          draw();
+          const det = $('waliStatDetail');
+          if (state.waliStatOpen && det && det.scrollIntoView) {
+            try { det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+          }
+        };
+      });
     };
     draw();
   }
