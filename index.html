@@ -276,6 +276,15 @@
       color: #fff;
       box-shadow: 0 8px 18px -10px rgba(8, 74, 56, .75);
     }
+    .reward-pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 999px;
+      background: #fdf3df; color: #b45309;
+      font-size: 11px; font-weight: 800;
+      border: 1px solid #f7e0b5; white-space: nowrap;
+    }
+    .avatar-gold { background: linear-gradient(135deg, #fbbf24, #c2740a); }
+    .item-card.accent-gold { border-left: 4px solid #f59e0b; }
     .poin-pill {
       display: inline-flex; align-items: center;
       padding: 4px 10px; border-radius: 999px;
@@ -1372,6 +1381,7 @@
     santri: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
     rekap: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
     pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
+    penghargaan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 6H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3"/></svg>',
     sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
     logout: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>',
     wa: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>',
@@ -1392,6 +1402,7 @@
     { id: 'perizinan', label: 'Perizinan', mobile: true },
     { id: 'santri', label: 'Santri', mobile: true },
     { id: 'pelanggaran', label: 'Pelanggaran', mobile: false },
+    { id: 'penghargaan', label: 'Penghargaan', mobile: false },
     { id: 'kesehatan', label: 'Kesehatan', mobile: false },
     { id: 'mutabaah', label: "Mutaba'ah", mobile: false },
     { id: 'rekap', label: 'Rekap', mobile: false },
@@ -1400,7 +1411,7 @@
 
   const NAV_GROUPS = [
     { label: 'Utama', ids: ['dashboard', 'absensi', 'perizinan', 'santri'] },
-    { label: 'Pembinaan', ids: ['pelanggaran', 'kesehatan', 'mutabaah'] },
+    { label: 'Pembinaan', ids: ['pelanggaran', 'penghargaan', 'kesehatan', 'mutabaah'] },
     { label: 'Laporan & Sistem', ids: ['rekap', 'pengaturan'] }
   ];
 
@@ -1410,6 +1421,7 @@
     perizinan: 'Izin keluar, pulang, dan kepatuhan kembali',
     santri: 'Data induk & profil 360° santri',
     pelanggaran: 'Catatan kedisiplinan dan tindak lanjut',
+    penghargaan: 'Catatan prestasi dan penghargaan santri',
     kesehatan: 'Rekam perawatan UKS santri',
     mutabaah: 'Capaian ibadah & tahfidz harian',
     rekap: 'Laporan periodik dan ekspor data',
@@ -1752,6 +1764,7 @@
       absensi: renderAbsensi,
       perizinan: renderPerizinan,
       pelanggaran: renderPelanggaran,
+      penghargaan: renderPenghargaan,
       kesehatan: renderKesehatan,
       mutabaah: renderMutabaah,
       santri: renderSantri,
@@ -2355,6 +2368,151 @@
     load();
   }
 
+  /* ==================== VIEW: PENGHARGAAN ==================== */
+  const PGH_KATEGORI = ['Akademik', 'Tahfidz', 'Ibadah', 'Akhlak', 'Olahraga & Seni', 'Organisasi', 'Lainnya'];
+  const PGH_TINGKAT = ['Pesantren', 'Sekolah', 'Kecamatan', 'Kabupaten/Kota', 'Provinsi', 'Nasional', 'Internasional'];
+
+  async function renderPenghargaan() {
+    const main = $('mainContent');
+    let curKategori = '';
+    main.innerHTML = `<div class="space-y-4">
+      <div class="view-head">
+        <div id="pghChips" class="chips-row">
+          ${['', ...PGH_KATEGORI].map(k => `<button data-pgh-kat="${esc(k)}" class="chip ${k === '' ? 'active' : ''}">${esc(k || 'Semua')}</button>`).join('')}
+        </div>
+        <button id="btnAddPgh" class="btn btn-primary">+ Catat Penghargaan</button>
+      </div>
+      <div class="card filter-card" style="grid-template-columns:1fr 220px">
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"/></svg>
+          <input id="pghSearch" placeholder="Cari nama santri, prestasi, atau tingkat..." class="input">
+        </div>
+        <select id="pghKamar" class="select">${roomOptions(true)}</select>
+      </div>
+      <div id="pghList">${loadingCard()}</div>
+    </div>`;
+
+    const load = async () => {
+      if (state.view !== 'penghargaan' || !$('pghList')) return;
+      const navId = state.navId;
+      $('pghList').innerHTML = loadingCard();
+      const res = await api('getPenghargaan', {
+        kategori: curKategori, kamar: $('pghKamar').value, q: $('pghSearch').value.trim()
+      });
+      if (navId !== state.navId) return;
+      if (!res.ok) { $('pghList').innerHTML = emptyState(res.error); return; }
+      state.cache.penghargaan = res.data || [];
+      if (!state.cache.penghargaan.length) {
+        $('pghList').innerHTML = emptyState(curKategori || $('pghKamar').value || $('pghSearch').value
+          ? 'Tidak ada penghargaan yang cocok dengan filter.'
+          : 'Belum ada catatan penghargaan. Yuk catat prestasi santri!');
+        return;
+      }
+
+      $('pghList').innerHTML = `<div class="list-stack">${state.cache.penghargaan.map(p => {
+        const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${p.nama_santri} (${p.kamar}). Alhamdulillah, kami menginformasikan kabar baik: ${p.nama_santri} meraih penghargaan ${p.deskripsi} (${p.kategori}${p.tingkat ? ', tingkat ' + p.tingkat : ''}) pada ${formatDateID(p.tanggal)}. Barakallahu fiik.`);
+        return `<div class="item-card accent-gold">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar avatar-gold">${esc(initials(p.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(p.nama_santri)} <span class="item-muted">(${esc(p.kamar)})</span></div>
+                <div class="item-sub">${formatDateID(p.tanggal)} • <span class="tag-jenis">${esc(p.kategori)}</span>${p.tingkat ? ` • Tingkat ${esc(p.tingkat)}` : ''}</div>
+              </div>
+            </div>
+            <div class="item-badges">
+              <span class="reward-pill">+${esc(p.poin)} poin</span>
+            </div>
+          </div>
+          <p class="desc-text"><strong>${esc(p.deskripsi)}</strong></p>
+          <div class="item-actions">
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>Kabari Wali</span></a>` : ''}
+            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Lihat Bukti</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    };
+
+    $('pghChips').querySelectorAll('[data-pgh-kat]').forEach(b => {
+      b.onclick = () => {
+        curKategori = b.dataset.pghKat;
+        $('pghChips').querySelectorAll('button').forEach(x => {
+          x.className = `chip ${x === b ? 'active' : ''}`;
+        });
+        load();
+      };
+    });
+    let stTimer;
+    $('pghSearch').oninput = () => { clearTimeout(stTimer); stTimer = setTimeout(load, 250); };
+    $('pghKamar').onchange = load;
+    $('btnAddPgh').onclick = () => openPenghargaanModal(load);
+    load();
+  }
+
+  function openPenghargaanModal(onSaved) {
+    openModal('Catat Penghargaan Santri', `
+      <form id="fPgh" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Kategori</label>
+            <select name="kategori" class="select">
+              ${PGH_KATEGORI.map(k => `<option>${esc(k)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tingkat</label>
+            <select name="tingkat" class="select">
+              ${PGH_TINGKAT.map(t => `<option>${esc(t)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Poin Penghargaan</label>
+            <input name="poin" type="number" value="10" min="0" class="input">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">Nama / Deskripsi Penghargaan *</label>
+          <textarea name="deskripsi" required rows="2" placeholder="Contoh: Juara 1 Lomba Tahfidz 10 Juz" class="textarea"></textarea>
+        </div>
+        <div class="field">
+          <label class="label">Bukti / Sertifikat (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="file-input">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Penghargaan</button>
+      </form>`, {
+      onMount: body => {
+        const form = body.querySelector('#fPgh');
+        form.onsubmit = async e => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          try {
+            const fd = new FormData(form);
+            const fileEl = form.querySelector('input[type="file"]');
+            const file = fileEl.files[0] ? await compressImage(fileEl.files[0]) : null;
+            const r = await api('savePenghargaan', {
+              id_santri: fd.get('id_santri'), tanggal: fd.get('tanggal'), kategori: fd.get('kategori'),
+              tingkat: fd.get('tingkat'), poin: fd.get('poin'), deskripsi: fd.get('deskripsi'), file
+            });
+            if (r.ok) { closeModal(); toast('Penghargaan tercatat.', 'success'); onSaved(); }
+            else toast(r.error, 'error');
+          } catch (err) { toast(err.message, 'error'); }
+          finally { setLoadingBtn(btn, false); }
+        };
+      }
+    });
+  }
+
   /* ==================== VIEW: KESEHATAN / UKS ==================== */
   async function renderKesehatan() {
     const main = $('mainContent');
@@ -2782,6 +2940,7 @@
     const rAbsensi = res.absensi || [];
     const rPerizinan = res.perizinan || [];
     const rPelanggaran = res.pelanggaran || [];
+    const rPenghargaan = res.penghargaan || [];
     const rKesehatan = res.kesehatan || [];
     const rMutabaah = res.mutabaah || [];
     const wa = waLink(s.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${s.nama} (${s.kamar}). Ringkasan sementara: Kehadiran ${sum.pct_hadir}%, Total Poin Pelanggaran ${sum.total_poin} (${sum.sp_status}), Izin ${sum.total_izin}x.`);
@@ -2806,16 +2965,23 @@
           <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}</div>
           <span class="poin-text">${esc(p.poin)} poin</span>
         </div>`).join('')}</div>` : '<p class="timeline-empty">Bersih tanpa pelanggaran.</p>';
+      } else if (activeTab === 'penghargaan') {
+        content = rPenghargaan.length ? `<div class="timeline">${rPenghargaan.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}${p.tingkat ? ' (' + esc(p.tingkat) + ')' : ''}: ${esc(p.deskripsi)}</div>
+          <span class="reward-pill">+${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada penghargaan.</p>';
       } else if (activeTab === 'kesehatan') {
         content = rKesehatan.length ? `<div class="timeline">${rKesehatan.map(k => `<div class="timeline-item">
           <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-muted">(${esc(k.obat || '-')})</span></div>
           <span class="badge ${badgeClass(k.status)}">${esc(k.status)}</span>
         </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada riwayat UKS.</p>';
-      } else {
+      } else if (activeTab === 'mutabaah') {
         content = rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
           <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)}: ${esc(m.capaian)}</div>
           <span class="font-bold text-brand">${esc(m.nilai || '-')}</span>
         </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada mutaba\'ah.</p>';
+      } else {
+        content = '';
       }
 
       $('modalBody').innerHTML = `<div class="space-y-4">
@@ -2840,7 +3006,7 @@
           <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit)}</div><div class="lbl">Rekam UKS</div></div>
         </div>
         <div class="tabs">
-          ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id, lbl]) =>
+          ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['penghargaan','Penghargaan'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id, lbl]) =>
             `<button data-ptab="${id}" class="tab ${activeTab === id ? 'active' : ''}">${lbl}</button>`
           ).join('')}
         </div>
