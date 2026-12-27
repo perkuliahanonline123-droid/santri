@@ -465,6 +465,12 @@
     .role-badge { text-transform: capitalize; }
     .topbar-menu { display: inline-grid; }
     .topbar-sync { display: none; }
+    .topbar-refresh { height: 38px; padding: 0 11px; gap: 6px; }
+    .topbar-refresh .lbl { display: none; }
+    .is-loading { opacity: .65; pointer-events: none; }
+    @media (min-width: 1100px) {
+      .topbar-refresh .lbl { display: inline; }
+    }
     .main-content {
       width: 100%;
       max-width: 1240px;
@@ -1293,6 +1299,7 @@
           </div>
         </div>
         <div class="side-actions">
+          <button data-global="refresh" class="side-action"><span class="w-4 h-4" id="icoRefreshSide"></span> Refresh Data Semua Perangkat</button>
           <button data-global="sync" class="side-action"><span class="w-4 h-4" id="icoSyncSide"></span> Sinkron Data Santri</button>
           <button data-global="logout" class="side-action danger"><span class="w-4 h-4" id="icoLogoutSide"></span> Keluar</button>
         </div>
@@ -1316,6 +1323,7 @@
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
             <span id="topbarDate"></span>
           </div>
+          <button data-global="refresh" title="Refresh data di semua perangkat" class="btn btn-ghost btn-sm topbar-refresh"><span class="w-4 h-4" id="icoRefreshTop"></span><span class="lbl">Refresh</span></button>
           <button data-global="sync" title="Sinkron Data Santri" class="icon-btn topbar-sync"></button>
           <span id="roleBadge" class="badge bd-emerald role-badge"></span>
         </div>
@@ -1341,6 +1349,7 @@
       </div>
       <div id="drawerLinks" class="drawer-links"></div>
       <div class="drawer-foot">
+        <button data-global="refresh" class="btn btn-ghost btn-block">Refresh Data Semua Perangkat</button>
         <button data-global="sync" class="btn btn-soft btn-block">Sinkron Data Santri</button>
         <button data-global="logout" class="btn btn-danger-soft btn-block">Keluar</button>
       </div>
@@ -1382,6 +1391,7 @@
     rekap: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
     pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
     penghargaan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 6H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3"/></svg>',
+    refresh: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg>',
     sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
     logout: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>',
     wa: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>',
@@ -1437,7 +1447,13 @@
     santri: [],
     view: 'dashboard',
     navId: 0,
-    cache: { perizinan: [], pelanggaran: [], kesehatan: [], mutabaah: [], rekap: [], absensi: [], users: [] }
+    absensiDirty: false,
+    pendingRefresh: false,
+    dataVersion: null,
+    versionBusy: false,
+    lastVersionPoll: 0,
+    versionTimer: null,
+    cache: { perizinan: [], pelanggaran: [], kesehatan: [], mutabaah: [], rekap: [], absensi: [], users: [], penghargaan: [] }
   };
 
   const LS_SESSION = 'musyrif_session_v1';
@@ -1506,27 +1522,241 @@
     }
   }
 
-  async function api(action, payload = {}) {
-    if (!CONFIG.API_URL || CONFIG.API_URL.includes('PASTE_URL_WEB_APP')) {
-      toast('Isi CONFIG.API_URL di index.html terlebih dahulu.', 'error');
-      return { ok: false, error: 'API_URL belum diatur.' };
-    }
+  /* ==================== CACHE & SINKRONISASI ==================== */
+  const READ_CACHE_ACTIONS = new Set([
+    'getSantri', 'getDashboard', 'getAbsensi', 'getPerizinan', 'getPelanggaran',
+    'getPenghargaan', 'getKesehatan', 'getMutabaah', 'getRekap', 'getUsers', 'getSantriProfile'
+  ]);
+  const READ_ACTION_VIEW = {
+    getDashboard: 'dashboard',
+    getAbsensi: 'absensi',
+    getPerizinan: 'perizinan',
+    getPelanggaran: 'pelanggaran',
+    getPenghargaan: 'penghargaan',
+    getKesehatan: 'kesehatan',
+    getMutabaah: 'mutabaah',
+    getRekap: 'rekap',
+    getUsers: 'pengaturan'
+  };
+  const CACHE_INVALIDATING_ACTIONS = new Set([
+    'saveSantri', 'deleteSantri', 'saveAbsensiBatch', 'savePerizinan', 'updatePerizinan',
+    'savePelanggaran', 'updatePelanggaran', 'savePenghargaan', 'saveKesehatan', 'updateKesehatan',
+    'saveMutabaah', 'saveUser', 'deleteUser', 'saveConfig', 'refreshAll'
+  ]);
+  const inflightReads = new Map();
+
+  function userUid() {
+    return (state.user && (state.user.id_user || state.user.username)) || 'anon';
+  }
+  function readCachePrefix() { return 'musyrif_read_v1:' + userUid() + ':'; }
+  function versionStorageKey() { return 'musyrif_version_v1:' + userUid(); }
+  function santriCacheKey() { return LS_SANTRI + ':' + userUid(); }
+
+  function stablePayloadKey(payload) {
+    if (!payload || typeof payload !== 'object') return '';
+    return Object.keys(payload).sort().map(k => k + '=' + JSON.stringify(payload[k])).join('&');
+  }
+  function cacheStorageKey(action, payload) {
+    return readCachePrefix() + action + '?' + stablePayloadKey(payload);
+  }
+  function readCacheGet(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return obj && obj.data ? obj.data : null;
+    } catch (e) { return null; }
+  }
+  function readCacheSet(key, data) {
+    try { localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+  }
+  function clearReadCacheForCurrentUser() {
+    state.cacheEpoch = (state.cacheEpoch || 0) + 1;
+    try {
+      const pre = readCachePrefix();
+      Object.keys(localStorage).filter(k => k.startsWith(pre)).forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+  }
+  function getStoredVersion() {
+    try { return localStorage.getItem(versionStorageKey()); } catch (e) { return null; }
+  }
+  function rememberVersion(ver) {
+    if (!ver) return;
+    state.dataVersion = ver;
+    try { localStorage.setItem(versionStorageKey(), ver); } catch (e) {}
+  }
+  function detectVersionChange(ver) {
+    if (!ver) return false;
+    const prev = getStoredVersion();
+    rememberVersion(ver);
+    return prev !== null && prev !== ver;
+  }
+
+  function handleUnauthorized() {
+    if (!state.token) return;
+    clearSession();
+    showLogin();
+    toast('Sesi berakhir, silakan login ulang.', 'error');
+  }
+
+  async function rawFetch(action, payload) {
     try {
       const res = await fetch(CONFIG.API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, token: state.token, payload })
       });
-      const json = await res.json();
-      if (!json.ok && json.code === 'UNAUTHORIZED' && state.token) {
-        clearSession();
-        showLogin();
-        toast('Sesi berakhir, silakan login ulang.', 'error');
+      return await res.json();
+    } catch (err) {
+      return { ok: false, error: 'Koneksi gagal: ' + (err.message || err), _network: true };
+    }
+  }
+
+  async function api(action, payload = {}, opts = {}) {
+    if (!CONFIG.API_URL || CONFIG.API_URL.includes('PASTE_URL_WEB_APP')) {
+      toast('Isi CONFIG.API_URL di index.html terlebih dahulu.', 'error');
+      return { ok: false, error: 'API_URL belum diatur.' };
+    }
+    const cacheable = READ_CACHE_ACTIONS.has(action) && !!state.token;
+    const key = cacheable ? cacheStorageKey(action, payload) : null;
+
+    // Cache permanen: tampilkan data cache dulu, lalu perbarui di belakang
+    if (cacheable && !opts.noCache) {
+      const cached = readCacheGet(key);
+      if (cached) {
+        scheduleBackgroundRefresh(action, payload, key);
+        return cached;
+      }
+    }
+
+    const json = await rawFetch(action, payload);
+    if (json && !json.ok && json.code === 'UNAUTHORIZED') {
+      handleUnauthorized();
+      return json;
+    }
+    if (json && json.ok) {
+      if (cacheable) readCacheSet(key, json);
+      if (CACHE_INVALIDATING_ACTIONS.has(action)) {
+        clearReadCacheForCurrentUser();
+        rememberVersion(json.data_version);
       }
       return json;
-    } catch (err) {
-      return { ok: false, error: 'Koneksi gagal: ' + (err.message || err) };
     }
+    // Offline / gangguan jaringan: pakai cache permanen bila tersedia
+    if (json && json._network && cacheable) {
+      const cached = readCacheGet(key);
+      if (cached) return cached;
+    }
+    return json;
+  }
+
+  function scheduleBackgroundRefresh(action, payload, key) {
+    if (!state.token || inflightReads.has(key)) return;
+    const now = Date.now();
+    state.bgLast = state.bgLast || {};
+    if (now - (state.bgLast[key] || 0) < 3500) return;
+    state.bgLast[key] = now;
+    const epoch = state.cacheEpoch || 0;
+    const task = (async () => {
+      try {
+        const json = await rawFetch(action, payload);
+        if (epoch !== (state.cacheEpoch || 0)) return; // cache sudah di-reset/berubah
+        if (json && !json.ok && json.code === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+        if (!json || !json.ok) return;
+        if (epoch !== (state.cacheEpoch || 0)) return;
+        const old = readCacheGet(key);
+        if (JSON.stringify(old) === JSON.stringify(json)) return;
+        readCacheSet(key, json);
+        handleFreshRead(action, payload, json);
+      } finally {
+        inflightReads.delete(key);
+      }
+    })();
+    inflightReads.set(key, task);
+  }
+
+  function handleFreshRead(action, payload, json) {
+    if (action === 'getSantri') {
+      state.santri = json.data || [];
+      if (json.rooms) state.rooms = json.rooms;
+      saveSantriCache();
+      saveSession();
+      renderNav();
+      if (state.view === 'santri') {
+        state.pendingRefresh = true;
+        maybeRunPendingRefresh();
+      }
+      return;
+    }
+    if (action === 'getSantriProfile') return;
+    const view = READ_ACTION_VIEW[action];
+    if (view && state.view === view) {
+      state.pendingRefresh = true;
+      maybeRunPendingRefresh();
+    }
+  }
+
+  function canAutoRefreshNow(force = false) {
+    if (force) return true;
+    if (!$('modalWrap') || !$('modalWrap').classList.contains('hidden')) return false;
+    const ae = document.activeElement;
+    const main = $('mainContent');
+    if (ae && main && main.contains(ae) && ['INPUT', 'SELECT', 'TEXTAREA'].includes(ae.tagName)) return false;
+    if (state.view === 'absensi' && state.absensiDirty) return false;
+    return true;
+  }
+
+  function maybeRunPendingRefresh(force = false) {
+    if (!state.pendingRefresh) return;
+    if (!state.token) { state.pendingRefresh = false; return; }
+    if (!canAutoRefreshNow(force)) return;
+    state.pendingRefresh = false;
+    const fn = VIEW_HANDLERS[state.view] || renderDashboard;
+    fn();
+  }
+
+  async function onServerVersion(ver) {
+    if (!ver) return;
+    if (detectVersionChange(ver)) {
+      clearReadCacheForCurrentUser();
+      await syncSantri(true);
+      state.pendingRefresh = true;
+      maybeRunPendingRefresh();
+    }
+  }
+
+  async function pollVersionOnce() {
+    if (!state.token || state.versionBusy) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    const now = Date.now();
+    if (now - (state.lastVersionPoll || 0) < 1200) return;
+    state.lastVersionPoll = now;
+    state.versionBusy = true;
+    try {
+      const json = await rawFetch('getVersion', {});
+      if (json && !json.ok && json.code === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+      if (json && json.ok && json.version) await onServerVersion(json.version);
+    } catch (e) {
+    } finally {
+      state.versionBusy = false;
+    }
+  }
+
+  function startVersionPolling() {
+    stopVersionPolling();
+    pollVersionOnce();
+    state.versionTimer = setInterval(pollVersionOnce, 20000);
+  }
+  function stopVersionPolling() {
+    if (state.versionTimer) { clearInterval(state.versionTimer); state.versionTimer = null; }
+  }
+
+  async function performLocalRefresh(force = true) {
+    clearReadCacheForCurrentUser();
+    await syncSantri(true, true);
+    state.pendingRefresh = true;
+    const modalOpen = $('modalWrap') && !$('modalWrap').classList.contains('hidden');
+    maybeRunPendingRefresh(force && !modalOpen);
   }
 
   function compressImage(file) {
@@ -1650,6 +1880,7 @@
     $('modalWrap').classList.add('hidden');
     $('modalBody').innerHTML = '';
     document.body.classList.remove('modal-open');
+    setTimeout(() => maybeRunPendingRefresh(), 30);
   }
 
   /* ==================== SESSION ==================== */
@@ -1664,17 +1895,17 @@
     localStorage.removeItem(LS_SESSION);
   }
   function saveSantriCache() {
-    localStorage.setItem(LS_SANTRI, JSON.stringify({ ts: Date.now(), data: state.santri }));
+    try { localStorage.setItem(santriCacheKey(), JSON.stringify({ ts: Date.now(), data: state.santri })); } catch (e) {}
   }
   function loadSantriCache() {
     try {
-      const c = JSON.parse(localStorage.getItem(LS_SANTRI) || 'null');
+      const c = JSON.parse(localStorage.getItem(santriCacheKey()) || 'null');
       if (c && Array.isArray(c.data)) state.santri = c.data;
     } catch (e) {}
   }
 
-  async function syncSantri(silent = false) {
-    const res = await api('getSantri', {});
+  async function syncSantri(silent = false, force = false) {
+    const res = await api('getSantri', {}, force ? { noCache: true } : {});
     if (res.ok) {
       state.santri = res.data || [];
       if (res.rooms) state.rooms = res.rooms;
@@ -1698,6 +1929,8 @@
     $('roleBadge').textContent = state.user.role;
     $('icoSyncSide').innerHTML = ICONS.sync;
     $('icoLogoutSide').innerHTML = ICONS.logout;
+    if ($('icoRefreshSide')) $('icoRefreshSide').innerHTML = ICONS.refresh;
+    if ($('icoRefreshTop')) $('icoRefreshTop').innerHTML = ICONS.refresh;
     const headerSync = document.querySelector('header button[data-global="sync"]');
     if (headerSync) headerSync.innerHTML = ICONS.sync;
     if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
@@ -1739,6 +1972,8 @@
   }
 
   function showLogin() {
+    stopVersionPolling();
+    state.pendingRefresh = false;
     closeModal();
     $('moreDrawer').classList.add('hidden');
     $('loginView').classList.remove('hidden');
@@ -1749,29 +1984,32 @@
     $('appShell').classList.remove('hidden');
     renderNav();
     navigate(state.view || 'dashboard');
+    startVersionPolling();
   }
+
+  const VIEW_HANDLERS = {
+    dashboard: renderDashboard,
+    absensi: renderAbsensi,
+    perizinan: renderPerizinan,
+    pelanggaran: renderPelanggaran,
+    penghargaan: renderPenghargaan,
+    kesehatan: renderKesehatan,
+    mutabaah: renderMutabaah,
+    santri: renderSantri,
+    rekap: renderRekap,
+    pengaturan: renderPengaturan
+  };
 
   function navigate(view) {
     state.view = view;
     state.navId = (state.navId || 0) + 1;
+    if (view !== 'absensi') state.absensiDirty = false;
     const item = NAV_ITEMS.find(x => x.id === view) || NAV_ITEMS[0];
     $('pageTitle').textContent = item.label;
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[item.id] || '';
     renderNav();
     if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
-    const handlers = {
-      dashboard: renderDashboard,
-      absensi: renderAbsensi,
-      perizinan: renderPerizinan,
-      pelanggaran: renderPelanggaran,
-      penghargaan: renderPenghargaan,
-      kesehatan: renderKesehatan,
-      mutabaah: renderMutabaah,
-      santri: renderSantri,
-      rekap: renderRekap,
-      pengaturan: renderPengaturan
-    };
-    (handlers[view] || renderDashboard)();
+    (VIEW_HANDLERS[view] || renderDashboard)();
   }
 
   /* ==================== VIEW: DASHBOARD ==================== */
@@ -1928,6 +2166,7 @@
   /* ==================== VIEW: ABSENSI ==================== */
   async function renderAbsensi() {
     const main = $('mainContent');
+    state.absensiDirty = false;
     const kegList = getKegiatanList();
     main.innerHTML = `<div class="space-y-4">
       <div class="card toolbar-card cols-3">
@@ -1963,6 +2202,7 @@
       });
       if (navId !== state.navId) return;
       if (!res.ok) { wrap.innerHTML = emptyState(res.error); return; }
+      state.absensiDirty = false;
       state.cache.absensi = res.data || [];
       if (!state.cache.absensi.length) {
         wrap.innerHTML = emptyState('Belum ada santri aktif pada filter kamar ini.');
@@ -2006,17 +2246,22 @@
           </div>`;
 
         $('absAllHadir').onclick = () => {
+          state.absensiDirty = true;
           state.cache.absensi.forEach(s => { s.status = 'Hadir'; });
           drawRows();
         };
         wrap.querySelectorAll('[data-abs-idx]').forEach(btn => {
           btn.onclick = () => {
+            state.absensiDirty = true;
             state.cache.absensi[Number(btn.dataset.absIdx)].status = btn.dataset.absSt;
             drawRows();
           };
         });
         wrap.querySelectorAll('[data-abs-ket]').forEach(inp => {
-          inp.oninput = () => { state.cache.absensi[Number(inp.dataset.absKet)].keterangan = inp.value; };
+          inp.oninput = () => {
+            state.absensiDirty = true;
+            state.cache.absensi[Number(inp.dataset.absKet)].keterangan = inp.value;
+          };
         });
         $('absSaveBtn').onclick = async () => {
           const btn = $('absSaveBtn');
@@ -2030,6 +2275,7 @@
           if (state.view !== 'absensi') return;
           if (out.ok) {
             toast(`Absensi disimpan (+${out.saved} baru, ${out.updated} diperbarui).`, 'success');
+            state.absensiDirty = false;
             state.cache.absensi.forEach(s => { s.sudah_tersimpan = true; });
             drawRows();
           } else toast(out.error, 'error');
@@ -3340,8 +3586,9 @@
       state.config = res.config || {};
       state.rooms = res.rooms || [];
       state.view = 'dashboard';
+      if (detectVersionChange(res.data_version)) clearReadCacheForCurrentUser();
       saveSession();
-      await syncSantri(true);
+      await syncSantri(true, true);
       showApp();
     };
 
@@ -3359,8 +3606,28 @@
     document.querySelectorAll('[data-global="sync"]').forEach(el => {
       el.onclick = async () => {
         $('moreDrawer').classList.add('hidden');
-        await syncSantri(false);
+        await syncSantri(false, true);
         if (state.view === 'santri') renderSantri();
+      };
+    });
+    document.querySelectorAll('[data-global="refresh"]').forEach(el => {
+      el.onclick = async () => {
+        $('moreDrawer').classList.add('hidden');
+        if (state.view === 'absensi' && state.absensiDirty) {
+          if (!confirm('Ada perubahan absensi yang belum disimpan. Refresh sekarang akan membuang perubahan itu. Lanjutkan?')) return;
+        }
+        if (el.disabled) return;
+        el.disabled = true;
+        el.classList.add('is-loading');
+        const r = await api('refreshAll', {});
+        el.disabled = false;
+        el.classList.remove('is-loading');
+        if (r && r.ok) {
+          await performLocalRefresh(true);
+          toast('Data di-refresh ke semua perangkat.', 'success');
+        } else if (r && r.error) {
+          toast(r.error, 'error');
+        }
       };
     });
     document.querySelectorAll('[data-global="logout"]').forEach(el => {
@@ -3372,6 +3639,19 @@
       };
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.token) pollVersionOnce();
+    });
+    window.addEventListener('focus', () => {
+      if (state.token) pollVersionOnce();
+    });
+    window.addEventListener('online', () => {
+      if (state.token) pollVersionOnce();
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(() => maybeRunPendingRefresh(), 60);
+    });
+
     try {
       const saved = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
       if (saved && saved.token && saved.user) {
@@ -3381,14 +3661,20 @@
         state.rooms = saved.rooms || [];
         loadSantriCache();
         showApp();
-        api('me').then(me => {
+        api('me').then(async me => {
           if (me.ok) {
             state.user = me.user;
             state.config = me.config;
             state.rooms = me.rooms;
+            const versionChanged = detectVersionChange(me.data_version);
+            if (versionChanged) clearReadCacheForCurrentUser();
             saveSession();
             renderNav();
-            syncSantri(true);
+            await syncSantri(true);
+            if (versionChanged) {
+              state.pendingRefresh = true;
+              maybeRunPendingRefresh();
+            }
           }
         });
         return;
