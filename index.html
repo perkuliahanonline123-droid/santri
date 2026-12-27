@@ -464,7 +464,6 @@
     .date-pill svg { width: 15px; height: 15px; color: var(--brand-600); }
     .role-badge { text-transform: capitalize; }
     .topbar-menu { display: inline-grid; }
-    .topbar-sync { display: none; }
     .topbar-refresh { height: 38px; padding: 0 11px; gap: 6px; }
     .topbar-refresh .lbl { display: none; }
     .is-loading { opacity: .65; pointer-events: none; }
@@ -517,7 +516,6 @@
       .topbar-sub { font-size: 11.5px; }
       .date-pill { display: inline-flex; }
       .topbar-menu { display: none; }
-      .topbar-sync { display: inline-grid; }
       .mobile-nav { display: none; }
       .main-content { padding: 26px 28px 56px; }
     }
@@ -1300,7 +1298,6 @@
         </div>
         <div class="side-actions">
           <button data-global="refresh" class="side-action"><span class="w-4 h-4" id="icoRefreshSide"></span> Refresh Data Semua Perangkat</button>
-          <button data-global="sync" class="side-action"><span class="w-4 h-4" id="icoSyncSide"></span> Sinkron Data Santri</button>
           <button data-global="logout" class="side-action danger"><span class="w-4 h-4" id="icoLogoutSide"></span> Keluar</button>
         </div>
       </div>
@@ -1324,7 +1321,6 @@
             <span id="topbarDate"></span>
           </div>
           <button data-global="refresh" title="Refresh data di semua perangkat" class="btn btn-ghost btn-sm topbar-refresh"><span class="w-4 h-4" id="icoRefreshTop"></span><span class="lbl">Refresh</span></button>
-          <button data-global="sync" title="Sinkron Data Santri" class="icon-btn topbar-sync"></button>
           <span id="roleBadge" class="badge bd-emerald role-badge"></span>
         </div>
       </header>
@@ -1350,7 +1346,6 @@
       <div id="drawerLinks" class="drawer-links"></div>
       <div class="drawer-foot">
         <button data-global="refresh" class="btn btn-ghost btn-block">Refresh Data Semua Perangkat</button>
-        <button data-global="sync" class="btn btn-soft btn-block">Sinkron Data Santri</button>
         <button data-global="logout" class="btn btn-danger-soft btn-block">Keluar</button>
       </div>
     </aside>
@@ -1935,12 +1930,9 @@
     $('drawerName').textContent = state.user.nama;
     $('drawerMeta').textContent = `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
     $('roleBadge').textContent = state.user.role;
-    $('icoSyncSide').innerHTML = ICONS.sync;
     $('icoLogoutSide').innerHTML = ICONS.logout;
     if ($('icoRefreshSide')) $('icoRefreshSide').innerHTML = ICONS.refresh;
     if ($('icoRefreshTop')) $('icoRefreshTop').innerHTML = ICONS.refresh;
-    const headerSync = document.querySelector('header button[data-global="sync"]');
-    if (headerSync) headerSync.innerHTML = ICONS.sync;
     if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[state.view] || '';
 
@@ -4057,13 +4049,6 @@
       }
     });
 
-    document.querySelectorAll('[data-global="sync"]').forEach(el => {
-      el.onclick = async () => {
-        $('moreDrawer').classList.add('hidden');
-        await syncSantri(false, true);
-        if (state.view === 'santri') renderSantri();
-      };
-    });
     document.querySelectorAll('[data-global="refresh"]').forEach(el => {
       el.onclick = async () => {
         $('moreDrawer').classList.add('hidden');
