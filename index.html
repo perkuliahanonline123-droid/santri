@@ -1506,7 +1506,7 @@
         body: JSON.stringify({ action, token: state.token, payload })
       });
       const json = await res.json();
-      if (!json.ok && json.code === 'UNAUTHORIZED') {
+      if (!json.ok && json.code === 'UNAUTHORIZED' && state.token) {
         clearSession();
         showLogin();
         toast('Sesi berakhir, silakan login ulang.', 'error');
@@ -3000,9 +3000,9 @@
               <div class="field"><label class="label">Ambang SP 2</label><input name="poin_sp2" type="number" value="${esc(state.config.poin_sp2 || 50)}" class="input"></div>
               <div class="field"><label class="label">Ambang SP 3</label><input name="poin_sp3" type="number" value="${esc(state.config.poin_sp3 || 100)}" class="input"></div>
             </div>
-            <div class="form-grid">
-              <div class="field"><label class="label">TTL Sesi Login (jam)</label><input name="token_ttl_hours" type="number" value="${esc(state.config.token_ttl_hours || 24)}" class="input"></div>
-              <div class="field"><label class="label">Folder ID Google Drive</label><input name="drive_folder_id" value="${esc(state.config.drive_folder_id || '')}" placeholder="Otomatis jika kosong" class="input"></div>
+            <div class="field">
+              <label class="label">Folder ID Google Drive</label>
+              <input name="drive_folder_id" value="${esc(state.config.drive_folder_id || '')}" placeholder="Otomatis jika kosong" class="input">
             </div>
             <button type="submit" class="btn btn-primary btn-block">Simpan Konfigurasi</button>
           </form>
