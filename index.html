@@ -1168,6 +1168,9 @@
     .profile-hero p { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
     .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (min-width: 560px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-grid-6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 560px) { .stat-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .stat-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     .stat-tile { padding: 12px; border-radius: 14px; text-align: center; border: 1px solid transparent; }
     .stat-tile .val { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
     .stat-tile .lbl { margin-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .8; }
@@ -1402,6 +1405,8 @@
     more: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>'
   };
 
+  ICONS.wali = ICONS.santri;
+
   const NAV_ITEMS = [
     { id: 'dashboard', label: 'Dashboard', mobile: true },
     { id: 'absensi', label: 'Absensi', mobile: true },
@@ -1421,6 +1426,15 @@
     { label: 'Laporan & Sistem', ids: ['rekap', 'pengaturan'] }
   ];
 
+  const WALI_NAV_ITEMS = [
+    { id: 'wali', label: 'Data Anak', mobile: true },
+    { id: 'pengaturan', label: 'Pengaturan', mobile: true }
+  ];
+
+  const WALI_NAV_GROUPS = [
+    { label: 'Wali Santri', ids: ['wali', 'pengaturan'] }
+  ];
+
   const PAGE_SUBS = {
     dashboard: 'Ringkasan kepengasuhan hari ini',
     absensi: 'Catat kehadiran santri per kegiatan',
@@ -1431,7 +1445,8 @@
     kesehatan: 'Rekam perawatan UKS santri',
     mutabaah: 'Capaian ibadah & tahfidz harian',
     rekap: 'Laporan periodik dan ekspor data',
-    pengaturan: 'Akun, konfigurasi, dan pengguna'
+    pengaturan: 'Akun, konfigurasi, dan pengguna',
+    wali: 'Pantau kehadiran, perizinan, dan perkembangan anak'
   };
 
   /* ==================== STATE ==================== */
@@ -1691,7 +1706,13 @@
       }
       return;
     }
-    if (action === 'getSantriProfile') return;
+    if (action === 'getSantriProfile') {
+      if (state.view === 'wali') {
+        state.pendingRefresh = true;
+        maybeRunPendingRefresh();
+      }
+      return;
+    }
     const view = READ_ACTION_VIEW[action];
     if (view && state.view === view) {
       state.pendingRefresh = true;
@@ -1922,13 +1943,19 @@
 
   /* ==================== NAVIGATION ==================== */
   function renderNav() {
+    const isWali = !!(state.user && state.user.role === 'wali');
+    const navItems = isWali ? WALI_NAV_ITEMS : NAV_ITEMS;
+    const navGroups = isWali ? WALI_NAV_GROUPS : NAV_GROUPS;
+    const waliChild = isWali ? state.santri.find(x => x.id_santri === state.user.id_santri) : null;
     const namePes = state.config.nama_pesantren || 'Pondok Pesantren Islam El-Baar';
     $('sideTitle').textContent = namePes;
     $('sideUser').textContent = state.user.nama;
-    $('sideUserRole').textContent = state.user.role;
+    $('sideUserRole').textContent = isWali ? 'Wali Santri' : state.user.role;
     $('sideAvatar').textContent = initials(state.user.nama);
     $('drawerName').textContent = state.user.nama;
-    $('drawerMeta').textContent = `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
+    $('drawerMeta').textContent = isWali
+      ? `WALI SANTRI • ${waliChild ? waliChild.nama : 'Belum terhubung'}`
+      : `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
     $('roleBadge').textContent = state.user.role;
     $('icoLogoutSide').innerHTML = ICONS.logout;
     if ($('icoRefreshSide')) $('icoRefreshSide').innerHTML = ICONS.refresh;
@@ -1936,17 +1963,17 @@
     if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[state.view] || '';
 
-    $('desktopNav').innerHTML = NAV_GROUPS.map(group => `
+    $('desktopNav').innerHTML = navGroups.map(group => `
       <div class="nav-section">${esc(group.label)}</div>
       ${group.ids.map(id => {
-        const item = NAV_ITEMS.find(n => n.id === id);
+        const item = navItems.find(n => n.id === id);
         if (!item) return '';
         const active = state.view === id;
         return `<button data-nav="${item.id}" class="nav-item ${active ? 'active' : ''}"><span class="nav-ico">${ICONS[item.id]}</span><span>${esc(item.label)}</span></button>`;
       }).join('')}
     `).join('');
 
-    const mobItems = NAV_ITEMS.filter(x => x.mobile);
+    const mobItems = navItems.filter(x => x.mobile);
     const inDrawer = !mobItems.some(x => x.id === state.view);
     $('mobileBottomNav').innerHTML = mobItems.map(item => `
       <button data-nav="${item.id}" class="mnav-item ${state.view === item.id ? 'active' : ''}">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
@@ -1956,7 +1983,7 @@
         <span>Lainnya</span>
       </button>`;
 
-    $('drawerLinks').innerHTML = NAV_ITEMS.map(item => `
+    $('drawerLinks').innerHTML = navItems.map(item => `
       <button data-nav="${item.id}" class="drawer-link ${state.view === item.id ? 'active' : ''}"><span class="nav-ico">${ICONS[item.id]}</span><span>${esc(item.label)}</span></button>
     `).join('');
 
@@ -1968,7 +1995,7 @@
     });
     const mm = $('mobMoreBtn');
     if (mm) mm.onclick = () => $('moreDrawer').classList.remove('hidden');
-    if (state.user && state.user.role) $('roleBadge').className = `badge bd-emerald role-badge`;
+    if (state.user && state.user.role) $('roleBadge').className = `badge ${isWali ? 'bd-amber' : 'bd-emerald'} role-badge`;
   }
 
   function showLogin() {
@@ -1983,7 +2010,7 @@
     $('loginView').classList.add('hidden');
     $('appShell').classList.remove('hidden');
     renderNav();
-    navigate(state.view || 'dashboard');
+    navigate(state.view || ((state.user && state.user.role === 'wali') ? 'wali' : 'dashboard'));
     startVersionPolling();
   }
 
@@ -1997,19 +2024,23 @@
     mutabaah: renderMutabaah,
     santri: renderSantri,
     rekap: renderRekap,
-    pengaturan: renderPengaturan
+    pengaturan: renderPengaturan,
+    wali: renderWaliAnak
   };
 
   function navigate(view) {
+    const isWali = !!(state.user && state.user.role === 'wali');
+    if (isWali && !['wali', 'pengaturan'].includes(view)) view = 'wali';
     state.view = view;
     state.navId = (state.navId || 0) + 1;
     if (view !== 'absensi') state.absensiDirty = false;
-    const item = NAV_ITEMS.find(x => x.id === view) || NAV_ITEMS[0];
+    const nav = isWali ? WALI_NAV_ITEMS : NAV_ITEMS;
+    const item = nav.find(x => x.id === view) || nav[0];
     $('pageTitle').textContent = item.label;
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[item.id] || '';
     renderNav();
     if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
-    (VIEW_HANDLERS[view] || renderDashboard)();
+    (VIEW_HANDLERS[view] || (isWali ? renderWaliAnak : renderDashboard))();
   }
 
   /* ==================== VIEW: DASHBOARD ==================== */
@@ -3264,6 +3295,107 @@
     drawTabs('absensi');
   }
 
+  /* ==================== VIEW: WALI SANTRI ==================== */
+  async function renderWaliAnak() {
+    const main = $('mainContent');
+    const idSantri = state.user && state.user.id_santri;
+    if (!idSantri) {
+      main.innerHTML = emptyState('Akun wali ini belum terhubung ke data santri. Silakan hubungi admin pesantren.');
+      return;
+    }
+    const navId = state.navId;
+    main.innerHTML = loadingCard('Memuat data anak...');
+    const res = await api('getSantriProfile', { id_santri: idSantri });
+    if (navId !== state.navId) return;
+    if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat data anak.'); return; }
+    const s = res.santri || {};
+    const sum = res.summary || {};
+    const rAbsensi = res.absensi || [];
+    const rPerizinan = res.perizinan || [];
+    const rPelanggaran = res.pelanggaran || [];
+    const rPenghargaan = res.penghargaan || [];
+    const rKesehatan = res.kesehatan || [];
+    const rMutabaah = res.mutabaah || [];
+    const tabs = [['absensi', 'Absensi'], ['perizinan', 'Perizinan'], ['pelanggaran', 'Pelanggaran'], ['penghargaan', 'Penghargaan'], ['kesehatan', 'UKS'], ['mutabaah', "Mutaba'ah"]];
+    let activeTab = state.waliTab && tabs.some(t => t[0] === state.waliTab) ? state.waliTab : 'absensi';
+
+    const draw = () => {
+      let content = '';
+      if (activeTab === 'absensi') {
+        content = rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
+          <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)}${a.keterangan ? ' <span class="text-muted">(' + esc(a.keterangan) + ')</span>' : ''}</div>
+          <span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan absensi.</p>';
+      } else if (activeTab === 'perizinan') {
+        content = rPerizinan.length ? `<div class="timeline">${rPerizinan.map(p => {
+          const st = p.is_terlambat ? 'Terlambat' : p.status;
+          return `<div class="timeline-item">
+            <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="item-sub">${esc(p.alasan)}</div></div>
+            <span class="badge ${badgeClass(st)}">${esc(st)}</span>
+          </div>`;
+        }).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan perizinan.</p>';
+      } else if (activeTab === 'pelanggaran') {
+        content = rPelanggaran.length ? `<div class="timeline">${rPelanggaran.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}</div>
+          <span class="poin-text">${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Tidak ada catatan pelanggaran. Alhamdulillah.</p>';
+      } else if (activeTab === 'penghargaan') {
+        content = rPenghargaan.length ? `<div class="timeline">${rPenghargaan.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}${p.tingkat ? ' (' + esc(p.tingkat) + ')' : ''}: ${esc(p.deskripsi)}</div>
+          <span class="reward-pill">+${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan penghargaan.</p>';
+      } else if (activeTab === 'kesehatan') {
+        content = rKesehatan.length ? `<div class="timeline">${rKesehatan.map(k => `<div class="timeline-item">
+          <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-muted">(${esc(k.tindakan || '')}${k.obat ? ' • ' + esc(k.obat) : ''})</span></div>
+          <span class="badge ${badgeClass(k.status)}">${esc(k.status)}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada rekam kesehatan UKS.</p>';
+      } else {
+        content = rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
+          <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)}: ${esc(m.capaian)}${m.catatan ? ' <span class="text-muted">(' + esc(m.catatan) + ')</span>' : ''}</div>
+          <span class="font-bold text-brand">${esc(m.nilai || '-')}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan mutaba\'ah.</p>';
+      }
+
+      main.innerHTML = `<div class="space-y-4">
+        <div class="profile-hero">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="avatar avatar-gold" style="width:50px;height:50px;font-size:15px">${esc(initials(s.nama))}</div>
+            <div class="min-w-0">
+              <div class="hero-eyebrow" style="color:var(--brand-700)">Assalamu'alaikum, ${esc(state.user.nama)}</div>
+              <h4 style="margin-top:4px">${esc(s.nama)}</h4>
+              <p>NIS: ${esc(s.nis || '-')} • Kamar ${esc(s.kamar)} • Kelas ${esc(s.kelas || '-')}</p>
+              <p>Wali: ${esc(s.nama_wali || '-')} • ${esc(s.no_wa_wali || '-')}</p>
+            </div>
+          </div>
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="badge ${badgeClass(sum.sp_status)}">${esc(sum.sp_status || 'Aman')}</span>
+            <span class="badge ${badgeClass(s.status || 'Aktif')}">${esc(s.status || 'Aktif')}</span>
+          </div>
+        </div>
+        <div class="stat-grid stat-grid-6">
+          <div class="stat-tile st-emerald"><div class="val">${esc(sum.pct_hadir ?? 0)}%</div><div class="lbl">Kehadiran</div></div>
+          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_izin ?? 0)}</div><div class="lbl">Izin (${esc(sum.total_terlambat ?? 0)} telat)</div></div>
+          <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin ?? 0)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran ?? 0)} kasus)</div></div>
+          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_penghargaan ?? rPenghargaan.length)}</div><div class="lbl">Penghargaan</div></div>
+          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit ?? 0)}</div><div class="lbl">Rekam UKS</div></div>
+          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_mutabaah ?? 0)}</div><div class="lbl">Mutaba'ah</div></div>
+        </div>
+        <div class="card card-pad">
+          <div class="tabs" style="margin-bottom:14px">
+            ${tabs.map(([id, lbl]) => `<button data-wtab="${id}" class="tab ${activeTab === id ? 'active' : ''}">${lbl}</button>`).join('')}
+          </div>
+          ${content}
+        </div>
+        <p class="muted-note" style="text-align:center">Data ini hanya menampilkan catatan anak Anda dan diperbarui otomatis.</p>
+      </div>`;
+
+      main.querySelectorAll('[data-wtab]').forEach(b => {
+        b.onclick = () => { state.waliTab = b.dataset.wtab; activeTab = state.waliTab; draw(); };
+      });
+    };
+    draw();
+  }
+
   /* ==================== VIEW: REKAP & EXPORT ==================== */
   async function renderRekap() {
     const main = $('mainContent');
@@ -3514,20 +3646,26 @@
         if (navId !== state.navId) return;
         if (!res.ok) { $('userListWrap').innerHTML = emptyState(res.error); return; }
         state.cache.users = res.data || [];
-        $('userListWrap').innerHTML = `<div>${state.cache.users.map(u => `
+        $('userListWrap').innerHTML = `<div>${state.cache.users.map(u => {
+          const child = u.role === 'wali' ? state.santri.find(x => x.id_santri === u.id_santri) : null;
+          const meta = u.role === 'wali'
+            ? `Wali santri • Anak: ${child ? child.nama : '-'}`
+            : `${u.role} • Kamar: ${u.kamar_binaan || '*'}`;
+          return `
           <div class="user-row">
             <div class="user-info">
               <div class="avatar avatar-sm">${esc(initials(u.nama))}</div>
               <div class="min-w-0">
                 <div class="user-name">${esc(u.nama)} <span>(@${esc(u.username)})</span></div>
-                <div class="user-meta">${esc(u.role)} • Kamar: ${esc(u.kamar_binaan || '*')} • Login terakhir: ${esc(u.last_login || '-')}</div>
+                <div class="user-meta">${esc(meta)} • Login terakhir: ${esc(u.last_login || '-')}</div>
               </div>
             </div>
             <div class="flex items-center gap-1-5">
               <span class="badge ${badgeClass(u.status)}">${esc(u.status)}</span>
               ${isAdmin ? `<button data-u-edit="${esc(u.id_user)}" class="btn btn-xs btn-ghost">Edit</button>` : ''}
             </div>
-          </div>`).join('')}</div>`;
+          </div>`;
+        }).join('')}</div>`;
         if (isAdmin) {
           $('userListWrap').querySelectorAll('[data-u-edit]').forEach(b => {
             b.onclick = () => {
@@ -3556,14 +3694,18 @@
           </div>
           <div class="field">
             <label class="label">Role</label>
-            <select name="role" class="select">
-              ${['musyrif','pengasuh','admin'].map(r => `<option ${(existing?.role || 'musyrif') === r ? 'selected' : ''}>${r}</option>`).join('')}
+            <select name="role" id="fUsrRole" class="select">
+              ${['musyrif','pengasuh','admin','wali'].map(r => `<option ${(existing?.role || 'musyrif') === r ? 'selected' : ''}>${r}</option>`).join('')}
             </select>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="fieldKamar">
           <label class="label">Kamar Binaan (pisah koma, atau * untuk semua)</label>
           <input name="kamar_binaan" value="${esc(existing?.kamar_binaan || '')}" placeholder="Al-Farabi, Ibnu Sina" class="input">
+        </div>
+        <div class="field" id="fieldSantri" style="display:none">
+          <label class="label">Santri (anak) *</label>
+          <select name="id_santri" class="select">${santriOptions(existing?.id_santri || '', true)}</select>
         </div>
         <div class="form-grid">
           <div class="field">
@@ -3582,6 +3724,18 @@
       </form>`, {
       onMount: body => {
         const f = body.querySelector('#fUsr');
+        const roleSel = f.querySelector('#fUsrRole');
+        const fieldKamar = f.querySelector('#fieldKamar');
+        const fieldSantri = f.querySelector('#fieldSantri');
+        const syncRoleFields = () => {
+          const role = roleSel.value;
+          fieldSantri.style.display = role === 'wali' ? '' : 'none';
+          fieldKamar.style.display = role === 'musyrif' ? '' : 'none';
+          const sSel = fieldSantri.querySelector('select');
+          if (sSel) sSel.required = role === 'wali';
+        };
+        roleSel.onchange = syncRoleFields;
+        syncRoleFields();
         f.onsubmit = async e => {
           e.preventDefault();
           const btn = f.querySelector('button[type="submit"]');
@@ -4032,7 +4186,7 @@
       state.user = res.user;
       state.config = res.config || {};
       state.rooms = res.rooms || [];
-      state.view = 'dashboard';
+      state.view = (res.user && res.user.role === 'wali') ? 'wali' : 'dashboard';
       if (detectVersionChange(res.data_version)) clearReadCacheForCurrentUser();
       saveSession();
       await syncSantri(true, true);
@@ -4099,6 +4253,7 @@
         state.user = saved.user;
         state.config = saved.config || {};
         state.rooms = saved.rooms || [];
+        state.view = state.user.role === 'wali' ? 'wali' : 'dashboard';
         loadSantriCache();
         showApp();
         api('me').then(async me => {
