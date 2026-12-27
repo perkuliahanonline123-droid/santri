@@ -3,137 +3,1355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#065f46">
+  <meta name="theme-color" content="#063a2c">
   <title>SIM Musyrif Pesantren</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
-          colors: { brand: { 50:'#ecfdf5', 100:'#d1fae5', 600:'#059669', 700:'#047857', 800:'#065f46', 900:'#064e3b' } }
-        }
-      }
-    };
-  </script>
   <style>
-    html, body { background: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #f2f6f4;
+      --surface: #ffffff;
+      --surface-2: #f7faf8;
+      --ink: #0b1f17;
+      --ink-2: #33493f;
+      --muted: #6b7f76;
+      --line: #e2ece7;
+      --line-2: #eef4f1;
+      --brand: #0b6e52;
+      --brand-600: #0d8563;
+      --brand-700: #0a5c45;
+      --brand-800: #084a38;
+      --brand-900: #052e24;
+      --brand-50: #ecf8f3;
+      --brand-100: #d5f0e5;
+      --radius: 18px;
+      --shadow-sm: 0 1px 2px rgba(6, 46, 35, .05);
+      --shadow-md: 0 10px 30px -12px rgba(6, 46, 35, .18);
+      --shadow-lg: 0 24px 60px -24px rgba(6, 46, 35, .35);
+      --font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #b9ead7; }
+    .hidden { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .anim-up { animation: slideUp .2s ease-out; }
-    .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    body.modal-open { overflow: hidden; }
+    :focus-visible { outline: 2px solid rgba(11, 110, 82, .45); outline-offset: 2px; }
+
+    /* ---------- Utility helpers ---------- */
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-1 { flex: 1; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .gap-1 { gap: 4px; }
+    .gap-1-5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2-5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-muted { color: var(--muted); }
+    .text-brand { color: var(--brand-700); }
+    .text-rose { color: #be123c; }
+    .text-emerald { color: #047857; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+    svg.w-4.h-4 { width: 16px; height: 16px; }
+    svg.w-5.h-5 { width: 20px; height: 20px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      transition: transform .15s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn[disabled], .btn.is-loading { opacity: .65; cursor: not-allowed; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #0e7c5e, #0a5c45);
+      box-shadow: 0 12px 24px -12px rgba(11, 110, 82, .7);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0f8866, #084a38); }
+    .btn-dark { background: #0b1f17; color: #fff; }
+    .btn-dark:hover { background: #17352a; }
+    .btn-danger { background: #d81f45; color: #fff; }
+    .btn-danger:hover { background: #be123c; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 12px 24px -12px rgba(217, 119, 6, .65); }
+    .btn-amber:hover { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .btn-ghost { background: #fff; border-color: var(--line); color: var(--ink-2); }
+    .btn-ghost:hover { background: var(--surface-2); border-color: #cfe2d9; }
+    .btn-soft { background: var(--brand-50); color: var(--brand-700); }
+    .btn-soft:hover { background: var(--brand-100); }
+    .btn-danger-soft { background: #fff1f2; color: #be123c; }
+    .btn-danger-soft:hover { background: #ffe4e6; }
+    .btn-sky { background: #e0f2fe; color: #0369a1; }
+    .btn-sky:hover { background: #bae6fd; }
+    .btn-wa { background: #e8f8ef; color: #0f8a52; }
+    .btn-wa:hover { background: #d4f3e1; }
+    .btn-white { background: #fff; color: var(--brand-800); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .5); }
+    .btn-white:hover { background: #f2fbf7; }
+    .btn-glass { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .22); }
+    .btn-glass:hover { background: rgba(255, 255, 255, .2); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-xs { padding: 5px 10px; font-size: 11px; border-radius: 9px; }
+    .btn-lg { padding: 13px 18px; font-size: 14px; border-radius: 14px; }
+    .btn-block { width: 100%; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-xs svg { width: 13px; height: 13px; }
+
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      display: inline-grid;
+      place-items: center;
+      transition: .16s;
+    }
+    .icon-btn:hover { background: var(--brand-50); border-color: #cfe7dc; color: var(--brand-700); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    /* ---------- Forms ---------- */
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+      outline: none;
+      min-height: 42px;
+    }
+    .input::placeholder, .textarea::placeholder { color: #9db0a7; }
+    .input:hover, .select:hover, .textarea:hover { border-color: #c9ded4; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--brand-600);
+      box-shadow: 0 0 0 4px rgba(11, 110, 82, .11);
+    }
+    .input-sm { padding: 8px 11px; font-size: 12.5px; min-height: 36px; border-radius: 10px; }
+    .textarea { resize: vertical; min-height: 74px; line-height: 1.55; }
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7f76' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+    .label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: .01em;
+    }
+    .field { display: flex; flex-direction: column; min-width: 0; }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .form-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+    .form-grid-3 { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 540px) {
+      .form-grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    .check-row { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--brand); }
+    .file-input {
+      width: 100%;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 9px 12px;
+      border: 1px dashed #c8ded4;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .file-input::file-selector-button {
+      border: 0;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    .input-icon { position: relative; display: flex; align-items: center; }
+    .input-icon > svg {
+      position: absolute; left: 13px; width: 17px; height: 17px;
+      color: #8ba398; pointer-events: none;
+    }
+    .input-icon .input { padding-left: 40px; }
+    .input-icon .input.has-trail { padding-right: 44px; }
+    .input-trail {
+      position: absolute; right: 6px;
+      width: 32px; height: 32px;
+      border: 0; background: transparent; color: #7e968b;
+      border-radius: 9px; display: grid; place-items: center; transition: .15s;
+    }
+    .input-trail:hover { background: var(--surface-2); color: var(--ink); }
+    .input-trail svg { width: 17px; height: 17px; }
+    .input-icon:focus-within > svg { color: var(--brand-600); }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box > svg { position: absolute; left: 13px; width: 16px; height: 16px; color: #8ba398; pointer-events: none; }
+    .search-box .input { padding-left: 38px; }
+
+    /* ---------- Badges / pills ---------- */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; line-height: 1.25;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .bd-emerald { background: #e8f8ef; color: #047857; border-color: #bfe9d3; }
+    .bd-sky { background: #e6f4fd; color: #0369a1; border-color: #bfe0f7; }
+    .bd-amber { background: #fdf3df; color: #b45309; border-color: #f7e0b5; }
+    .bd-rose { background: #ffecef; color: #be123c; border-color: #fbd0d8; }
+    .bd-slate { background: #eef2f0; color: #52645b; border-color: #dbe4df; }
+    .bd-indigo { background: #eef0ff; color: #4338ca; border-color: #d5d9fb; }
+    .bd-purple { background: #f3ebff; color: #7e22ce; border-color: #e4d3fb; }
+    .bd-orange { background: #fff0e2; color: #c2410c; border-color: #fbd5b5; }
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      transition: .16s;
+    }
+    .chip:hover { border-color: #c6ded3; color: var(--brand-700); }
+    .chip.active {
+      background: var(--brand-800);
+      border-color: var(--brand-800);
+      color: #fff;
+      box-shadow: 0 8px 18px -10px rgba(8, 74, 56, .75);
+    }
+    .poin-pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 999px;
+      background: #ffe9ec; color: #be123c;
+      font-size: 11px; font-weight: 800;
+      border: 1px solid #fbcfd7;
+    }
+    .count-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; border: 1px solid transparent;
+    }
+    .count-pill b { font-weight: 800; font-size: 12.5px; }
+    .cp-emerald { background: #e8f8ef; color: #047857; border-color: #bfe9d3; }
+    .cp-sky { background: #e6f4fd; color: #0369a1; border-color: #bfe0f7; }
+    .cp-amber { background: #fdf3df; color: #b45309; border-color: #f7e0b5; }
+    .cp-rose { background: #ffecef; color: #be123c; border-color: #fbd0d8; }
+
+    /* ---------- Layout: Shell ---------- */
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0;
+      width: 272px;
+      display: none;
+      flex-direction: column;
+      z-index: 40;
+      color: #fff;
+      background:
+        radial-gradient(400px 300px at 10% 0%, rgba(52, 211, 153, .2), transparent 60%),
+        radial-gradient(360px 320px at 100% 100%, rgba(16, 185, 129, .16), transparent 60%),
+        linear-gradient(180deg, #04251c 0%, #06382b 55%, #084a38 100%);
+      box-shadow: 18px 0 50px -30px rgba(4, 37, 28, .6);
+    }
+    .sidebar::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='86' viewBox='0 0 86 86'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M43 0l43 43-43 43L0 43z'/%3E%3Cpath d='M43 16l27 27-27 27-27-27z'/%3E%3Ccircle cx='43' cy='43' r='7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 86px 86px;
+      opacity: .045;
+      pointer-events: none;
+    }
+    .side-brand {
+      position: relative;
+      display: flex; align-items: center; gap: 12px;
+      padding: 22px 20px 18px;
+    }
+    .side-logo {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #04251c;
+      display: grid; place-items: center;
+      box-shadow: 0 12px 26px -12px rgba(16, 185, 129, .8);
+    }
+    .side-logo svg { width: 23px; height: 23px; }
+    .side-title { font-weight: 800; font-size: 14.5px; line-height: 1.25; letter-spacing: -.01em; }
+    .side-caption { font-size: 10.5px; color: #86c5ad; font-weight: 600; margin-top: 3px; letter-spacing: .02em; }
+    .side-nav {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px 16px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .nav-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #6ea893;
+      padding: 16px 10px 6px;
+    }
+    .nav-section:first-child { padding-top: 6px; }
+    .nav-item {
+      position: relative;
+      display: flex; align-items: center; gap: 11px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      color: #b2d5c7;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      transition: .16s;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+    .nav-item.active {
+      background: rgba(255, 255, 255, .13);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute; left: -14px; top: 50%;
+      width: 4px; height: 22px;
+      transform: translateY(-50%);
+      border-radius: 0 4px 4px 0;
+      background: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, .8);
+    }
+    .nav-ico {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: rgba(255, 255, 255, .06);
+      transition: .16s;
+    }
+    .nav-ico svg { width: 18px; height: 18px; }
+    .nav-item.active .nav-ico {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #04251c;
+    }
+    .side-foot {
+      position: relative;
+      padding: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .09);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .side-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .07);
+    }
+    .side-avatar {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #34d399, #0e7c5e);
+      color: #04251c;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 12.5px;
+    }
+    .side-user-name { font-size: 12.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-user-role { font-size: 10.5px; color: #8cc9b2; font-weight: 600; text-transform: capitalize; margin-top: 1px; }
+    .side-actions { display: flex; flex-direction: column; gap: 4px; }
+    .side-action {
+      display: flex; align-items: center; gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0; border-radius: 10px;
+      background: transparent;
+      color: #b2d5c7;
+      font-size: 12px; font-weight: 600;
+      text-align: left;
+      transition: .16s;
+    }
+    .side-action:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+    .side-action.danger { color: #fda4af; }
+    .side-action.danger:hover { background: rgba(244, 63, 94, .16); color: #ffe4e6; }
+
+    .app-main { display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 66px;
+      padding: 0 16px;
+      background: rgba(242, 246, 244, .84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 236, 231, .9);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-sub { margin: 1px 0 0; font-size: 11px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .date-pill {
+      display: none; align-items: center; gap: 7px;
+      height: 38px; padding: 0 13px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+    }
+    .date-pill svg { width: 15px; height: 15px; color: var(--brand-600); }
+    .role-badge { text-transform: capitalize; }
+    .topbar-menu { display: inline-grid; }
+    .topbar-sync { display: none; }
+    .main-content {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 118px;
+      flex: 1;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      left: 12px; right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 6px;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 236, 231, .95);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px -18px rgba(6, 46, 35, .38);
+    }
+    .mnav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px;
+      padding: 7px 2px;
+      border: 0; border-radius: 16px;
+      background: transparent;
+      color: #81978c;
+      font-size: 10px; font-weight: 700;
+      transition: .16s;
+    }
+    .mnav-item svg { width: 20px; height: 20px; }
+    .mnav-item.active { color: var(--brand-700); background: var(--brand-50); }
+    .mnav-item:active { transform: scale(.96); }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .app-main { padding-left: 272px; }
+      .topbar { padding: 0 28px; height: 70px; }
+      .topbar-title { font-size: 19px; }
+      .topbar-sub { font-size: 11.5px; }
+      .date-pill { display: inline-flex; }
+      .topbar-menu { display: none; }
+      .topbar-sync { display: inline-grid; }
+      .mobile-nav { display: none; }
+      .main-content { padding: 26px 28px 56px; }
+    }
+    @media (max-width: 420px) {
+      .role-badge { display: none; }
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-pad { padding: 18px; }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 16px 18px 0;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .card-desc { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); }
+    .card-body { padding: 14px 18px 18px; }
+    .card-title-group { display: flex; align-items: center; gap: 10px; }
+    .card-ico {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+    .card-ico svg { width: 18px; height: 18px; }
+
+    /* ---------- Login ---------- */
+    .login-view {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      background: var(--bg);
+    }
+    .login-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 56px;
+      display: flex; flex-direction: column;
+      color: #eafff6;
+      background:
+        radial-gradient(900px 500px at 15% 8%, rgba(52, 211, 153, .22), transparent 60%),
+        radial-gradient(700px 500px at 100% 100%, rgba(5, 150, 105, .3), transparent 55%),
+        linear-gradient(150deg, #04251c 0%, #07402f 55%, #0a5c45 100%);
+    }
+    .login-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M42 0l42 42-42 42L0 42z'/%3E%3Cpath d='M42 15l27 27-27 27-27-27z'/%3E%3Ccircle cx='42' cy='42' r='7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 84px 84px;
+      opacity: .07;
+      pointer-events: none;
+    }
+    .login-hero-inner {
+      position: relative; z-index: 1;
+      height: 100%;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .login-brand { display: flex; align-items: center; gap: 12px; }
+    .login-logo {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #04251c;
+      display: grid; place-items: center;
+      box-shadow: 0 14px 30px -12px rgba(16, 185, 129, .75);
+    }
+    .login-logo svg { width: 26px; height: 26px; }
+    .login-brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+    .login-brand-sub { font-size: 11px; font-weight: 600; color: #9fd7c2; margin-top: 2px; letter-spacing: .02em; }
+    .login-copy { max-width: 520px; }
+    .login-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .13);
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: #a7f3d0;
+    }
+    .login-copy h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(30px, 3.3vw, 45px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+    .login-copy p { margin: 0; max-width: 440px; font-size: 14.5px; line-height: 1.65; color: #b6dccd; }
+    .login-features {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 11px;
+      max-width: 520px;
+    }
+    .login-features li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .09);
+      font-size: 12px; font-weight: 600; color: #d9f5ea;
+    }
+    .feat-ico {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border-radius: 9px;
+      display: grid; place-items: center;
+      background: rgba(52, 211, 153, .16);
+      color: #6ee7b7;
+    }
+    .feat-ico svg { width: 15px; height: 15px; }
+    .login-foot { font-size: 11px; color: #7fb8a3; }
+    .login-panel {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 24px;
+    }
+    .login-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(620px 300px at 85% 0%, rgba(16, 185, 129, .11), transparent 60%);
+      pointer-events: none;
+    }
+    .login-card {
+      position: relative;
+      width: 100%; max-width: 404px;
+      padding: 34px 32px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 32px 70px -30px rgba(6, 46, 35, .36);
+      backdrop-filter: blur(8px);
+      animation: rise .35s ease-out;
+    }
+    .login-mobile-logo {
+      display: none;
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: var(--brand-800);
+      color: #6ee7b7;
+      place-items: center;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px -14px rgba(8, 74, 56, .75);
+    }
+    .login-mobile-logo svg { width: 28px; height: 28px; }
+    .login-card-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    .login-card-head p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+    .login-form { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .login-hint { margin: 16px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .login-view {
+        grid-template-columns: 1fr;
+        background:
+          radial-gradient(500px 400px at 100% 0%, rgba(52, 211, 153, .18), transparent 60%),
+          linear-gradient(160deg, #04251c, #084a38 60%, #0a5c45);
+      }
+      .login-hero { display: none; }
+      .login-panel { min-height: 100vh; padding: 24px 16px; }
+      .login-card { background: #fff; padding: 28px 22px; border-radius: 24px; }
+      .login-mobile-logo { display: grid; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- Drawer ---------- */
+    .drawer-wrap { position: fixed; inset: 0; z-index: 60; }
+    .drawer-backdrop { position: absolute; inset: 0; background: rgba(4, 25, 18, .45); backdrop-filter: blur(3px); }
+    .drawer {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: 310px; max-width: 86vw;
+      background: #fff;
+      display: flex; flex-direction: column;
+      box-shadow: -24px 0 60px -24px rgba(4, 25, 18, .5);
+      animation: slideIn .22s ease-out;
+    }
+    @keyframes slideIn { from { transform: translateX(24px); opacity: .4; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 18px 16px;
+      color: #fff;
+      background:
+        radial-gradient(240px 160px at 100% 0%, rgba(52, 211, 153, .28), transparent 65%),
+        linear-gradient(135deg, #052e24, #084a38);
+    }
+    .drawer-name { font-size: 14px; font-weight: 800; }
+    .drawer-meta { font-size: 10.5px; color: #9fd7c2; font-weight: 600; margin-top: 2px; }
+    .drawer-close {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 0; border-radius: 10px;
+      background: rgba(255, 255, 255, .12);
+      color: #fff; font-size: 13px;
+    }
+    .drawer-links { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 3px; }
+    .drawer-link {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0; border-radius: 12px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px; font-weight: 600;
+      text-align: left;
+      transition: .15s;
+    }
+    .drawer-link .nav-ico { background: var(--surface-2); color: var(--muted); }
+    .drawer-link:hover { background: var(--surface-2); }
+    .drawer-link.active { background: var(--brand-50); color: var(--brand-800); font-weight: 700; }
+    .drawer-link.active .nav-ico { background: linear-gradient(135deg, #34d399, #10b981); color: #04251c; }
+    .drawer-foot {
+      padding: 12px;
+      border-top: 1px solid var(--line-2);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* ---------- Modal ---------- */
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 70;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(4, 25, 18, .48); backdrop-filter: blur(4px); }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      max-height: 92vh;
+      display: flex; flex-direction: column;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-lg);
+      animation: sheetUp .24s ease-out;
+    }
+    @keyframes sheetUp { from { transform: translateY(26px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line-2);
+      flex-shrink: 0;
+    }
+    .modal-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modal-close {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 0; border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
+      transition: .15s;
+    }
+    .modal-close:hover { background: var(--line); color: var(--ink); }
+    .modal-body { padding: 20px; overflow-y: auto; }
+    @media (min-width: 640px) {
+      .modal-wrap { align-items: center; padding: 20px; }
+      .modal-box { max-width: 500px; border-radius: 24px; }
+      .modal-box.modal-wide { max-width: 760px; }
+    }
+
+    /* ---------- Toast ---------- */
+    .toast-wrap {
+      position: fixed; top: 76px; right: 14px; z-index: 90;
+      display: flex; flex-direction: column; gap: 8px;
+      max-width: 340px; width: calc(100% - 28px);
+      pointer-events: none;
+    }
+    .toast {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      color: var(--ink);
+      font-size: 12.5px; font-weight: 600;
+      pointer-events: auto;
+      animation: toastIn .22s ease-out;
+    }
+    .toast svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
+    .toast-success { border-color: #bfe9d3; background: #f2fbf7; }
+    .toast-success svg { color: #059669; }
+    .toast-error { border-color: #fbd0d8; background: #fff5f6; }
+    .toast-error svg { color: #e11d48; }
+    .toast-info svg { color: #0369a1; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* ---------- Loading / empty ---------- */
+    .sk {
+      background: linear-gradient(90deg, #edf3f0 25%, #f6faf8 37%, #edf3f0 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease infinite;
+      border-radius: 10px;
+    }
+    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+    .loading-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .loading-row { display: flex; align-items: center; gap: 12px; }
+    .loading-row .sk-avatar { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; }
+    .loading-text { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .loading-text .sk-line { height: 11px; }
+    .loading-caption {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 11.5px; color: var(--muted); font-weight: 600; padding-top: 2px;
+    }
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid #c9e5d8; border-top-color: var(--brand-600);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      padding: 38px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      background: #fff;
+      border: 1px dashed #cddfd7;
+      border-radius: var(--radius);
+    }
+    .empty-ico {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+      color: #8ba398;
+    }
+    .empty-ico svg { width: 20px; height: 20px; }
+
+    /* ---------- Dashboard ---------- */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      padding: 22px;
+      border-radius: 22px;
+      color: #fff;
+      background:
+        radial-gradient(420px 240px at 90% -20%, rgba(52, 211, 153, .45), transparent 65%),
+        radial-gradient(360px 220px at 0% 120%, rgba(16, 185, 129, .3), transparent 60%),
+        linear-gradient(135deg, #052e24, #084a38 58%, #0b6e52);
+      box-shadow: 0 24px 48px -24px rgba(5, 46, 36, .55);
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute; right: -30px; top: -40px;
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      border: 32px solid rgba(255, 255, 255, .05);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .05em; color: #96e3c5; text-transform: uppercase; }
+    .hero-copy h3 { margin: 6px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    .hero-copy p { margin: 0; font-size: 12.5px; color: #b8e0d1; }
+    .hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-card::after {
+      content: '';
+      position: absolute; right: -28px; bottom: -34px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: var(--tone-soft, #f1f5f3);
+      opacity: .65;
+      pointer-events: none;
+    }
+    .tone-emerald { --tone: #047857; --tone-soft: #d1fae5; }
+    .tone-sky { --tone: #0369a1; --tone-soft: #dbeafe; }
+    .tone-amber { --tone: #b45309; --tone-soft: #fef3c7; }
+    .tone-rose { --tone: #be123c; --tone-soft: #ffe4e6; }
+    .tone-slate { --tone: #334155; --tone-soft: #e2e8f0; }
+    .kpi-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+    .kpi-ico {
+      width: 34px; height: 34px; flex-shrink: 0;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--tone-soft);
+      color: var(--tone);
+    }
+    .kpi-ico svg { width: 17px; height: 17px; }
+    .kpi-val { position: relative; z-index: 1; margin-top: 12px; font-size: 27px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1; }
+    .kpi-sub { position: relative; z-index: 1; margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--tone); opacity: .9; }
+
+    .overdue-card { border-color: #fbd0d8; background: linear-gradient(180deg, #fff7f8, #fff); }
+    .overdue-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 18px 12px; }
+    .overdue-ico {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 12px;
+      background: #ffe4e6; color: #be123c;
+      display: grid; place-items: center;
+    }
+    .overdue-ico svg { width: 19px; height: 19px; }
+    .overdue-head h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: #9f1239; }
+    .overdue-head p { margin: 2px 0 0; font-size: 11.5px; color: #be4b64; font-weight: 500; }
+    .overdue-list { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .overdue-item {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #fbe1e5;
+    }
+    .avatar {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 12.5px; font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #14916f, #0a5c45);
+      letter-spacing: .01em;
+    }
+    .avatar-sm { width: 32px; height: 32px; border-radius: 10px; font-size: 11px; }
+    .avatar-rose { background: linear-gradient(135deg, #fb7185, #be123c); }
+    .avatar-sky { background: linear-gradient(135deg, #38bdf8, #0369a1); }
+    .avatar-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .item-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .item-muted { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .item-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .two-col { display: grid; gap: 16px; }
+    @media (min-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .room-row { display: flex; flex-direction: column; gap: 6px; }
+    .room-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+    .room-name { font-weight: 700; color: var(--ink); }
+    .room-name span { font-weight: 500; color: #9aa8a1; }
+    .room-stat { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .room-stat b { color: var(--ink-2); }
+    .progress { height: 8px; border-radius: 999px; background: #edf3f0; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 999px; background: #cbd5e1; transition: width .4s ease; }
+    .pb-good { background: linear-gradient(90deg, #10b981, #059669); }
+    .pb-warn { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .pb-bad { background: linear-gradient(90deg, #fb7185, #e11d48); }
+    .sick-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+    }
+    .muted-note { font-size: 11.5px; color: var(--muted); text-align: center; padding: 14px 0 4px; margin: 0; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .quick-tile {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12.5px; font-weight: 700;
+      text-align: left;
+      transition: .16s;
+    }
+    .quick-tile:hover { border-color: #bfe3d2; background: var(--brand-50); transform: translateY(-1px); }
+    .quick-tile .nav-ico { background: var(--brand-50); color: var(--brand-700); width: 34px; height: 34px; }
+    .quick-tile:hover .nav-ico { background: linear-gradient(135deg, #34d399, #10b981); color: #04251c; }
+
+    /* ---------- View toolbars & lists ---------- */
+    .view-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .toolbar-card { padding: 16px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+    .toolbar-card .field { min-width: 0; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+    .filter-card { display: grid; gap: 10px; grid-template-columns: 1fr; padding: 12px; }
+    .filter-card .select { min-width: 0; }
+    @media (min-width: 720px) {
+      .toolbar-card.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; }
+      .toolbar-card.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; }
+      .filter-card { grid-template-columns: minmax(0, 1fr) 220px; align-items: center; }
+    }
+    .absi-meta {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .absi-counts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .absi-list { display: flex; flex-direction: column; gap: 10px; }
+    .absi-row { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .absi-row-head { display: flex; align-items: center; gap: 11px; }
+    .saved-tag {
+      display: inline-flex; align-items: center;
+      margin-left: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+      background: #e8f8ef; color: #047857;
+      border: 1px solid #bfe9d3;
+    }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .seg-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px; font-weight: 700;
+      transition: .15s;
+    }
+    .seg-btn:hover { border-color: #c6ded3; color: var(--ink-2); }
+    .seg-btn.active { color: #fff; border-color: transparent; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .35); }
+    .seg-hadir.active { background: linear-gradient(135deg, #10b981, #059669); }
+    .seg-izin.active { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+    .seg-sakit.active { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .seg-alpa.active { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .save-bar { position: sticky; bottom: 86px; margin-top: 16px; z-index: 5; }
+    @media (min-width: 960px) { .save-bar { bottom: 16px; } }
+    .item-card {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: border-color .16s ease, box-shadow .16s ease;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .item-card:hover { border-color: #cfe4da; box-shadow: var(--shadow-md); }
+    .item-card.urgent { border-color: #f7bcc7; background: linear-gradient(180deg, #fff8f9, #fff); }
+    .item-card.accent-rose { border-left: 4px solid #f43f5e; }
+    .item-card.accent-amber { border-left: 4px solid #f59e0b; }
+    .item-card.accent-sky { border-left: 4px solid #0ea5e9; }
+    .item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .item-head-main { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+    .item-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11.5px; color: var(--muted); }
+    .meta-item strong { color: var(--ink-2); font-weight: 700; }
+    .meta-item.good strong { color: #047857; }
+    .desc-text { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+    .desc-text strong { color: var(--ink); }
+    .quote-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .quote-box strong { color: var(--ink); }
+    .quote-box.warn { background: #fff7ed; border-color: #fde3c4; color: #9a3412; }
+    .quote-box.danger { background: #fff5f6; border-color: #fbd0d8; color: #9f1239; }
+    .tag-jenis {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 11px; font-weight: 700;
+    }
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .form-section-title { font-size: 12px; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
+
+    /* ---------- Santri ---------- */
+    .santri-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .santri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .santri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .santri-card {
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: .18s;
+    }
+    .santri-card:hover { border-color: #bfe3d2; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .santri-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .santri-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .santri-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .santri-actions { display: flex; align-items: center; gap: 6px; padding-top: 11px; border-top: 1px solid var(--line-2); }
+    .santri-actions .btn-soft { flex: 1; }
+
+    /* ---------- Tables ---------- */
+    .table-card { overflow: hidden; }
+    .table-scroll { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+    .data-table thead th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .data-table tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line-2); color: var(--ink-2); }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:hover td { background: #f8fbf9; }
+    .data-table th.num, .data-table td.num { text-align: center; }
+    .cell-name { font-weight: 700; color: var(--ink); }
+    .cell-good { color: #047857; font-weight: 700; }
+    .cell-sky { color: #0369a1; }
+    .cell-amber { color: #b45309; }
+    .cell-rose { color: #be123c; font-weight: 700; }
+    .cell-strong { font-weight: 800; color: var(--ink); }
+
+    /* ---------- Settings ---------- */
+    .settings-grid { display: grid; gap: 16px; }
+    @media (min-width: 1000px) { .settings-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; } }
+    .span-all { grid-column: 1 / -1; }
+    .user-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-2);
+      font-size: 12px;
+    }
+    .user-row:last-child { border-bottom: 0; }
+    .user-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .user-name { font-weight: 700; color: var(--ink); font-size: 13px; }
+    .user-name span { font-weight: 500; color: var(--muted); }
+    .user-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ---------- Profile modal ---------- */
+    .profile-hero {
+      display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(320px 180px at 100% 0%, rgba(52, 211, 153, .2), transparent 65%),
+        linear-gradient(135deg, #f2fbf7, #ecf8f3);
+      border: 1px solid #d5f0e5;
+    }
+    .profile-hero h4 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+    .profile-hero p { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 560px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-tile { padding: 12px; border-radius: 14px; text-align: center; border: 1px solid transparent; }
+    .stat-tile .val { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .stat-tile .lbl { margin-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .8; }
+    .st-emerald { background: #e8f8ef; border-color: #bfe9d3; color: #047857; }
+    .st-sky { background: #e6f4fd; border-color: #bfe0f7; color: #0369a1; }
+    .st-rose { background: #ffecef; border-color: #fbd0d8; color: #be123c; }
+    .st-amber { background: #fdf3df; border-color: #f7e0b5; color: #b45309; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .tab {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px; font-weight: 700;
+      transition: .15s;
+    }
+    .tab:hover { color: var(--ink-2); }
+    .tab.active { background: var(--brand-800); color: #fff; box-shadow: 0 8px 18px -10px rgba(8, 74, 56, .7); }
+    .timeline { display: flex; flex-direction: column; }
+    .timeline-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--line-2);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .timeline-item:last-child { border-bottom: 0; }
+    .timeline-item strong { color: var(--ink); }
+    .timeline-empty { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 0; margin: 0; }
+    .poin-text { font-weight: 700; color: #be123c; white-space: nowrap; }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
-<body class="font-sans antialiased">
+<body>
 
   <!-- LOGIN VIEW -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900">
-    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl overflow-hidden anim-up">
-      <div class="px-6 pt-8 pb-5 text-center">
-        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center shadow-inner">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+  <div id="loginView" class="login-view">
+    <section class="login-hero">
+      <div class="login-hero-inner">
+        <div class="login-brand">
+          <div class="login-logo">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="login-brand-name">SIM Musyrif Terpadu</div>
+            <div class="login-brand-sub">Panel Operasional Kepengasuhan Pesantren</div>
+          </div>
         </div>
-        <h1 class="text-xl font-extrabold text-slate-900">SIM Musyrif Terpadu</h1>
-        <p class="text-xs text-slate-500 mt-1">Panel Operasional Kepengasuhan Pesantren</p>
+
+        <div class="login-copy">
+          <span class="login-eyebrow">Satu Panel, Semua Terpantau</span>
+          <h1>Kelola kepengasuhan santri dengan rapi dan modern.</h1>
+          <p>Absensi, perizinan, kedisiplinan, UKS, mutaba'ah, hingga rekap bulanan — semuanya terintegrasi dalam satu sistem.</p>
+        </div>
+
+        <ul class="login-features">
+          <li><span class="feat-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span> Absensi harian per kegiatan</li>
+          <li><span class="feat-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg></span> Perizinan &amp; pengawasan kembali</li>
+          <li><span class="feat-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg></span> Poin pelanggaran &amp; pembinaan</li>
+          <li><span class="feat-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.3 6.3a4.5 4.5 0 000 6.4L12 20.4l7.7-7.7a4.5 4.5 0 00-6.4-6.4L12 7.6l-1.3-1.3a4.5 4.5 0 00-6.4 0z"/></svg></span> UKS, mutaba'ah &amp; rekap santri</li>
+        </ul>
+
+        <div class="login-foot">© <span id="loginYear"></span> SIM Musyrif Terpadu • Sistem Informasi Kepengasuhan</div>
       </div>
-      <form id="loginForm" class="px-6 pb-8 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Username</label>
-          <input id="loginUser" type="text" required autocomplete="username" placeholder="Masukkan username"
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-card-head">
+          <div class="login-mobile-logo">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h2>Selamat datang kembali</h2>
+          <p>Masuk dengan akun musyrif Anda untuk melanjutkan.</p>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
-          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password"
-            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
-        </div>
-        <button id="loginBtn" type="submit"
-          class="w-full py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm transition active:scale-[.99] shadow-lg shadow-brand-900/20">
-          Masuk ke Sistem
-        </button>
-      </form>
-    </div>
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label class="label" for="loginUser">Username</label>
+            <div class="input-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              <input id="loginUser" type="text" required autocomplete="username" placeholder="Masukkan username" class="input">
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="loginPass">Password</label>
+            <div class="input-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password" class="input has-trail">
+              <button type="button" id="togglePassBtn" class="input-trail" aria-label="Tampilkan password"></button>
+            </div>
+          </div>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-lg btn-block">Masuk ke Sistem
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="login-hint">Lupa password? Hubungi admin pesantren.</p>
+      </div>
+    </section>
   </div>
 
   <!-- APP SHELL -->
-  <div id="appShell" class="hidden min-h-screen md:flex">
+  <div id="appShell" class="app-shell hidden">
     <!-- Desktop Sidebar -->
-    <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-brand-900 text-white z-30">
-      <div class="px-5 py-5 border-b border-white/10">
-        <div id="sideTitle" class="font-extrabold text-base leading-tight">SIM Musyrif</div>
-        <div id="sideUser" class="text-xs text-emerald-200 mt-1 truncate"></div>
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="side-logo">
+          <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div id="sideTitle" class="side-title">SIM Musyrif</div>
+          <div class="side-caption">Sistem Informasi Musyrif</div>
+        </div>
       </div>
-      <nav id="desktopNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
-      <div class="p-3 border-t border-white/10 space-y-1">
-        <button data-global="sync" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition">
-          <span class="w-4 h-4" id="icoSyncSide"></span> Sinkron Data Santri
-        </button>
-        <button data-global="logout" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition">
-          <span class="w-4 h-4" id="icoLogoutSide"></span> Keluar
-        </button>
+      <nav id="desktopNav" class="side-nav"></nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <div id="sideAvatar" class="side-avatar">M</div>
+          <div class="min-w-0 flex-1">
+            <div id="sideUser" class="side-user-name"></div>
+            <div id="sideUserRole" class="side-user-role"></div>
+          </div>
+        </div>
+        <div class="side-actions">
+          <button data-global="sync" class="side-action"><span class="w-4 h-4" id="icoSyncSide"></span> Sinkron Data Santri</button>
+          <button data-global="logout" class="side-action danger"><span class="w-4 h-4" id="icoLogoutSide"></span> Keluar</button>
+        </div>
       </div>
     </aside>
 
     <!-- Main Content -->
-    <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
-      <!-- Top Header -->
-      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 md:px-6 h-14 flex items-center justify-between">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <h2 id="pageTitle" class="font-extrabold text-slate-900 text-base md:text-lg truncate">Dashboard</h2>
-          <span id="roleBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800 capitalize"></span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button data-global="sync" title="Sinkron Data" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 md:hidden"></button>
-          <button id="menuDrawerBtn" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 md:hidden" aria-label="Menu lainnya">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuDrawerBtn" class="icon-btn topbar-menu" aria-label="Menu lainnya">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
+          <div class="min-w-0">
+            <h2 id="pageTitle" class="topbar-title">Dashboard</h2>
+            <p id="topbarSub" class="topbar-sub">Ringkasan kepengasuhan hari ini</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M5 11h14M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+            <span id="topbarDate"></span>
+          </div>
+          <button data-global="sync" title="Sinkron Data Santri" class="icon-btn topbar-sync"></button>
+          <span id="roleBadge" class="badge bd-emerald role-badge"></span>
         </div>
       </header>
 
-      <main id="mainContent" class="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto"></main>
+      <main id="mainContent" class="main-content"></main>
     </div>
 
     <!-- Mobile Bottom Nav -->
-    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 pb-safe"></nav>
+    <nav id="mobileBottomNav" class="mobile-nav"></nav>
   </div>
 
   <!-- Mobile More Drawer -->
-  <div id="moreDrawer" class="hidden fixed inset-0 z-40">
-    <div class="absolute inset-0 bg-slate-900/50" data-close-drawer></div>
-    <div class="absolute right-0 inset-y-0 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col anim-up">
-      <div class="p-4 bg-brand-900 text-white flex items-center justify-between">
+  <div id="moreDrawer" class="drawer-wrap hidden">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer">
+      <div class="drawer-head">
         <div class="min-w-0">
-          <div id="drawerName" class="font-bold text-sm truncate"></div>
-          <div id="drawerMeta" class="text-[11px] text-emerald-200 truncate"></div>
+          <div id="drawerName" class="drawer-name"></div>
+          <div id="drawerMeta" class="drawer-meta"></div>
         </div>
-        <button data-close-drawer class="p-1.5 rounded-lg hover:bg-white/10">✕</button>
+        <button data-close-drawer class="drawer-close" aria-label="Tutup menu">✕</button>
       </div>
-      <div id="drawerLinks" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
-      <div class="p-3 border-t border-slate-100 space-y-1.5">
-        <button data-global="sync" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-brand-800 bg-brand-50">Sinkron Data Santri</button>
-        <button data-global="logout" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-rose-700 bg-rose-50">Keluar</button>
+      <div id="drawerLinks" class="drawer-links"></div>
+      <div class="drawer-foot">
+        <button data-global="sync" class="btn btn-soft btn-block">Sinkron Data Santri</button>
+        <button data-global="logout" class="btn btn-danger-soft btn-block">Keluar</button>
       </div>
-    </div>
+    </aside>
   </div>
 
   <!-- Reusable Modal -->
-  <div id="modalWrap" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
-    <div class="absolute inset-0 bg-slate-900/50" data-close-modal></div>
-    <div id="modalBox" class="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col anim-up">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 id="modalTitle" class="font-extrabold text-slate-900 text-base truncate"></h3>
-        <button data-close-modal class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">✕</button>
+  <div id="modalWrap" class="modal-wrap hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div id="modalBox" class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <button data-close-modal class="modal-close" aria-label="Tutup">✕</button>
       </div>
-      <div id="modalBody" class="p-5 overflow-y-auto"></div>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
   <!-- Toast Container -->
-  <div id="toastWrap" class="fixed top-16 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toastWrap" class="toast-wrap"></div>
 
   <script>
   'use strict';
@@ -156,7 +1374,16 @@
     pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
     sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
     logout: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>',
-    wa: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>'
+    wa: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>',
+    clock: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>',
+    check: '<svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+    checkCircle: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
+    alert: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>',
+    info: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11v5m0-8h.01"/></svg>',
+    search: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"/></svg>',
+    eye: '<svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 6c6 0 9.5 6 9.5 6a16 16 0 01-3.2 3.8M6.4 8.2A16.4 16.4 0 002.5 12S6 18 12 18c1.4 0 2.7-.3 3.9-.8M9.9 9.9a3 3 0 004.2 4.2"/></svg>',
+    more: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>'
   };
 
   const NAV_ITEMS = [
@@ -170,6 +1397,24 @@
     { id: 'rekap', label: 'Rekap', mobile: false },
     { id: 'pengaturan', label: 'Pengaturan', mobile: false }
   ];
+
+  const NAV_GROUPS = [
+    { label: 'Utama', ids: ['dashboard', 'absensi', 'perizinan', 'santri'] },
+    { label: 'Pembinaan', ids: ['pelanggaran', 'kesehatan', 'mutabaah'] },
+    { label: 'Laporan & Sistem', ids: ['rekap', 'pengaturan'] }
+  ];
+
+  const PAGE_SUBS = {
+    dashboard: 'Ringkasan kepengasuhan hari ini',
+    absensi: 'Catat kehadiran santri per kegiatan',
+    perizinan: 'Izin keluar, pulang, dan kepatuhan kembali',
+    santri: 'Data induk & profil 360° santri',
+    pelanggaran: 'Catatan kedisiplinan dan tindak lanjut',
+    kesehatan: 'Rekam perawatan UKS santri',
+    mutabaah: 'Capaian ibadah & tahfidz harian',
+    rekap: 'Laporan periodik dan ekspor data',
+    pengaturan: 'Akun, konfigurasi, dan pengguna'
+  };
 
   /* ==================== STATE ==================== */
   const state = {
@@ -201,6 +1446,16 @@
     const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     return `${Number(p[2])} ${bln[Number(p[1]) - 1] || p[1]} ${p[0]}`;
   };
+  const formatDateLong = iso => {
+    if (!iso) return '-';
+    const p = String(iso).slice(0, 10).split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return iso;
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()] || '';
+    const bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    return `${hari}, ${p[2]} ${bln[p[1] - 1]} ${p[0]}`;
+  };
+  const initials = name => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
   const formatWa = raw => {
     let d = String(raw || '').replace(/\D/g, '');
     if (!d) return '';
@@ -216,16 +1471,12 @@
     .split(',').map(x => x.trim()).filter(Boolean);
 
   function toast(msg, type = 'info') {
-    const colors = {
-      success: 'bg-brand-800 text-white',
-      error: 'bg-rose-700 text-white',
-      info: 'bg-slate-800 text-white'
-    };
+    const ico = type === 'success' ? ICONS.checkCircle : type === 'error' ? ICONS.alert : ICONS.info;
     const el = document.createElement('div');
-    el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg anim-up ${colors[type] || colors.info}`;
-    el.textContent = msg;
+    el.className = `toast toast-${type}`;
+    el.innerHTML = `${ico}<span>${esc(msg)}</span>`;
     $('toastWrap').appendChild(el);
-    setTimeout(() => { el.remove(); }, 3200);
+    setTimeout(() => { el.remove(); }, 3500);
   }
 
   function setLoadingBtn(btn, loading, text) {
@@ -233,11 +1484,11 @@
     if (loading) {
       btn.dataset.origText = btn.textContent;
       btn.disabled = true;
-      btn.classList.add('opacity-70');
+      btn.classList.add('is-loading');
       btn.textContent = text || 'Memproses...';
     } else {
       btn.disabled = false;
-      btn.classList.remove('opacity-70');
+      btn.classList.remove('is-loading');
       btn.textContent = btn.dataset.origText || text || 'Simpan';
     }
   }
@@ -311,31 +1562,32 @@
 
   function badgeClass(status) {
     const map = {
-      Hadir: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      Izin: 'bg-sky-50 text-sky-700 border-sky-200',
-      Sakit: 'bg-amber-50 text-amber-700 border-amber-200',
-      Alpa: 'bg-rose-50 text-rose-700 border-rose-200',
-      Aktif: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      Boyong: 'bg-slate-100 text-slate-600 border-slate-200',
-      Alumni: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      Keluar: 'bg-sky-50 text-sky-700 border-sky-200',
-      Menunggu: 'bg-amber-50 text-amber-700 border-amber-200',
-      Kembali: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      Terlambat: 'bg-rose-50 text-rose-700 border-rose-200',
-      Ditolak: 'bg-slate-100 text-slate-600 border-slate-200',
-      Terbuka: 'bg-rose-50 text-rose-700 border-rose-200',
-      Dibina: 'bg-amber-50 text-amber-700 border-amber-200',
-      Selesai: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      Dirawat: 'bg-rose-50 text-rose-700 border-rose-200',
-      Observasi: 'bg-amber-50 text-amber-700 border-amber-200',
-      'Rujuk RS': 'bg-purple-50 text-purple-700 border-purple-200',
-      Sembuh: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      Aman: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      'SP 1': 'bg-amber-50 text-amber-700 border-amber-200',
-      'SP 2': 'bg-orange-50 text-orange-700 border-orange-200',
-      'SP 3': 'bg-rose-50 text-rose-700 border-rose-200'
+      Hadir: 'bd-emerald',
+      Izin: 'bd-sky',
+      Sakit: 'bd-amber',
+      Alpa: 'bd-rose',
+      Aktif: 'bd-emerald',
+      Nonaktif: 'bd-slate',
+      Boyong: 'bd-slate',
+      Alumni: 'bd-indigo',
+      Keluar: 'bd-sky',
+      Menunggu: 'bd-amber',
+      Kembali: 'bd-emerald',
+      Terlambat: 'bd-rose',
+      Ditolak: 'bd-slate',
+      Terbuka: 'bd-rose',
+      Dibina: 'bd-amber',
+      Selesai: 'bd-emerald',
+      Dirawat: 'bd-rose',
+      Observasi: 'bd-amber',
+      'Rujuk RS': 'bd-purple',
+      Sembuh: 'bd-emerald',
+      Aman: 'bd-emerald',
+      'SP 1': 'bd-amber',
+      'SP 2': 'bd-orange',
+      'SP 3': 'bd-rose'
     };
-    return map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+    return map[status] || 'bd-slate';
   }
 
   function roomOptions(includeAll = true, selected = '') {
@@ -352,26 +1604,39 @@
   }
 
   function loadingCard(text = 'Memuat data...') {
-    return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-      <div class="w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>${esc(text)}
+    return `<div class="card loading-card" role="status" aria-live="polite">
+      ${[0, 1, 2].map(() => `<div class="loading-row">
+        <div class="sk sk-avatar"></div>
+        <div class="loading-text">
+          <div class="sk sk-line" style="width:42%"></div>
+          <div class="sk sk-line" style="width:68%"></div>
+        </div>
+        <div class="sk sk-line" style="width:64px;height:26px;border-radius:9px"></div>
+      </div>`).join('')}
+      <div class="loading-caption"><span class="spinner"></span>${esc(text)}</div>
     </div>`;
   }
 
   function emptyState(text) {
-    return `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">${esc(text)}</div>`;
+    return `<div class="empty-state">
+      <span class="empty-ico">${ICONS.info}</span>
+      <span>${esc(text)}</span>
+    </div>`;
   }
 
   /* ==================== MODAL & DRAWER ==================== */
   function openModal(title, bodyHtml, { wide = false, onMount = null } = {}) {
     $('modalTitle').textContent = title;
     $('modalBody').innerHTML = bodyHtml;
-    $('modalBox').className = `relative w-full ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'} bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col anim-up`;
+    $('modalBox').className = `modal-box${wide ? ' modal-wide' : ''}`;
     $('modalWrap').classList.remove('hidden');
+    document.body.classList.add('modal-open');
     if (onMount) onMount($('modalBody'));
   }
   function closeModal() {
     $('modalWrap').classList.add('hidden');
     $('modalBody').innerHTML = '';
+    document.body.classList.remove('modal-open');
   }
 
   /* ==================== SESSION ==================== */
@@ -412,35 +1677,41 @@
   function renderNav() {
     const namePes = state.config.nama_pesantren || 'SIM Musyrif';
     $('sideTitle').textContent = namePes;
-    $('sideUser').textContent = `${state.user.nama} • ${state.user.role}`;
+    $('sideUser').textContent = state.user.nama;
+    $('sideUserRole').textContent = state.user.role;
+    $('sideAvatar').textContent = initials(state.user.nama);
     $('drawerName').textContent = state.user.nama;
-    $('drawerMeta').textContent = `${state.user.role.toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
+    $('drawerMeta').textContent = `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
     $('roleBadge').textContent = state.user.role;
     $('icoSyncSide').innerHTML = ICONS.sync;
     $('icoLogoutSide').innerHTML = ICONS.logout;
-    document.querySelector('header button[data-global="sync"]').innerHTML = ICONS.sync;
+    const headerSync = document.querySelector('header button[data-global="sync"]');
+    if (headerSync) headerSync.innerHTML = ICONS.sync;
+    if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
+    if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[state.view] || '';
 
-    $('desktopNav').innerHTML = NAV_ITEMS.map(item => `
-      <button data-nav="${item.id}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
-        state.view === item.id ? 'bg-white text-brand-900 shadow-sm' : 'text-emerald-100 hover:bg-white/10'
-      }">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
+    $('desktopNav').innerHTML = NAV_GROUPS.map(group => `
+      <div class="nav-section">${esc(group.label)}</div>
+      ${group.ids.map(id => {
+        const item = NAV_ITEMS.find(n => n.id === id);
+        if (!item) return '';
+        const active = state.view === id;
+        return `<button data-nav="${item.id}" class="nav-item ${active ? 'active' : ''}"><span class="nav-ico">${ICONS[item.id]}</span><span>${esc(item.label)}</span></button>`;
+      }).join('')}
     `).join('');
 
     const mobItems = NAV_ITEMS.filter(x => x.mobile);
+    const inDrawer = !mobItems.some(x => x.id === state.view);
     $('mobileBottomNav').innerHTML = mobItems.map(item => `
-      <button data-nav="${item.id}" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold transition ${
-        state.view === item.id ? 'text-brand-800' : 'text-slate-400'
-      }">${ICONS[item.id]}<span class="mt-0.5">${esc(item.label)}</span></button>
+      <button data-nav="${item.id}" class="mnav-item ${state.view === item.id ? 'active' : ''}">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
     `).join('') + `
-      <button id="mobMoreBtn" class="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
-        <span class="mt-0.5">Lainnya</span>
+      <button id="mobMoreBtn" class="mnav-item ${inDrawer ? 'active' : ''}">
+        ${ICONS.more}
+        <span>Lainnya</span>
       </button>`;
 
     $('drawerLinks').innerHTML = NAV_ITEMS.map(item => `
-      <button data-nav="${item.id}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${
-        state.view === item.id ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-50'
-      }">${ICONS[item.id]}<span>${esc(item.label)}</span></button>
+      <button data-nav="${item.id}" class="drawer-link ${state.view === item.id ? 'active' : ''}"><span class="nav-ico">${ICONS[item.id]}</span><span>${esc(item.label)}</span></button>
     `).join('');
 
     document.querySelectorAll('[data-nav]').forEach(btn => {
@@ -451,9 +1722,12 @@
     });
     const mm = $('mobMoreBtn');
     if (mm) mm.onclick = () => $('moreDrawer').classList.remove('hidden');
+    if (state.user && state.user.role) $('roleBadge').className = `badge bd-emerald role-badge`;
   }
 
   function showLogin() {
+    closeModal();
+    $('moreDrawer').classList.add('hidden');
     $('loginView').classList.remove('hidden');
     $('appShell').classList.add('hidden');
   }
@@ -468,7 +1742,9 @@
     state.view = view;
     const item = NAV_ITEMS.find(x => x.id === view) || NAV_ITEMS[0];
     $('pageTitle').textContent = item.label;
+    if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[item.id] || '';
     renderNav();
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
     const handlers = {
       dashboard: renderDashboard,
       absensi: renderAbsensi,
@@ -490,108 +1766,132 @@
     main.innerHTML = loadingCard('Memuat ringkasan asrama...');
     const res = await api('getDashboard', { tanggal: tgl });
     if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat dashboard.'); return; }
-    const k = res.kpi;
+    const k = res.kpi || {};
+    const terlambatList = res.terlambat_list || [];
+    const roomSummary = res.room_summary || [];
+    const sakitList = res.sakit_list || [];
 
-    const kpiCard = (label, val, sub, tone = 'slate') => {
-      const tones = {
-        emerald: 'text-emerald-700 bg-emerald-50',
-        rose: 'text-rose-700 bg-rose-50',
-        amber: 'text-amber-700 bg-amber-50',
-        sky: 'text-sky-700 bg-sky-50',
-        slate: 'text-slate-800 bg-slate-100'
-      };
-      return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${esc(label)}</div>
-        <div class="mt-2 flex items-baseline justify-between gap-2">
-          <div class="text-2xl font-extrabold text-slate-900">${esc(val)}</div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tones[tone]}">${esc(sub)}</span>
+    const kpiCard = (icon, label, val, sub, tone = 'slate') => `
+      <div class="kpi-card tone-${tone}">
+        <div class="kpi-top">
+          <span class="kpi-label">${esc(label)}</span>
+          <span class="kpi-ico">${ICONS[icon]}</span>
         </div>
+        <div class="kpi-val">${esc(val)}</div>
+        <div class="kpi-sub">${esc(sub)}</div>
       </div>`;
-    };
 
-    const overdueHtml = res.terlambat_list.length ? `
-      <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-rose-800 text-sm">Peringatan Terlambat Kembali (${res.terlambat_list.length})</h3>
-          <button data-goto="perizinan" class="text-xs font-bold text-rose-700 underline">Lihat semua</button>
-        </div>
-        ${res.terlambat_list.map(p => {
-          const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${p.nama_santri} (${p.kamar}). Menginformasikan jadwal kembali izin tanggal ${formatDateID(p.tgl_kembali_rencana)} telah terlewati. Mohon konfirmasinya.`);
-          return `<div class="bg-white rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 border border-rose-100">
+    const overdueHtml = terlambatList.length ? `
+      <div class="card overdue-card">
+        <div class="overdue-head">
+          <div class="flex items-center gap-2-5">
+            <span class="overdue-ico">${ICONS.clock}</span>
             <div>
-              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
-              <div class="text-xs text-rose-600">Jadwal kembali: ${formatDateID(p.tgl_kembali_rencana)} • ${esc(p.jenis_izin)}</div>
+              <h3>Peringatan Terlambat Kembali (${terlambatList.length})</h3>
+              <p>Santri yang melewati jadwal kembali izin</p>
             </div>
-            <div class="flex items-center gap-1.5">
-              ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA</span></a>` : ''}
-              <button data-quick-return="${esc(p.id_izin)}" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Sudah Kembali</button>
-            </div>
-          </div>`;
-        }).join('')}
+          </div>
+          <button data-goto="perizinan" class="btn btn-xs btn-danger-soft">Lihat semua</button>
+        </div>
+        <div class="overdue-list">
+          ${terlambatList.map(p => {
+            const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${p.nama_santri} (${p.kamar}). Menginformasikan jadwal kembali izin tanggal ${formatDateID(p.tgl_kembali_rencana)} telah terlewati. Mohon konfirmasinya.`);
+            return `<div class="overdue-item">
+              <div class="avatar avatar-rose">${esc(initials(p.nama_santri))}</div>
+              <div class="min-w-0 flex-1">
+                <div class="item-name">${esc(p.nama_santri)} <span class="item-muted">• ${esc(p.kamar)}</span></div>
+                <div class="item-sub">Jadwal kembali ${formatDateID(p.tgl_kembali_rencana)} • ${esc(p.jenis_izin)}</div>
+              </div>
+              <div class="item-actions">
+                ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-xs btn-wa">${ICONS.wa}<span>WA</span></a>` : ''}
+                <button data-quick-return="${esc(p.id_izin)}" class="btn btn-xs btn-dark">Sudah Kembali</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
       </div>` : '';
 
-    const roomsHtml = res.room_summary.length ? res.room_summary.map(r => `
-      <div class="space-y-1">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-slate-800">${esc(r.kamar)} <span class="font-normal text-slate-400">(${r.total_santri} santri)</span></span>
-          <span class="text-slate-600 font-semibold">${r.pct_hadir === null ? 'Belum absen' : r.pct_hadir + '% hadir'} • ${r.izin} izin • ${r.sakit} sakit</span>
+    const roomsHtml = roomSummary.length ? roomSummary.map(r => {
+      const pct = r.pct_hadir;
+      const barCls = pct === null ? '' : pct >= 90 ? 'pb-good' : pct >= 75 ? 'pb-warn' : 'pb-bad';
+      return `<div class="room-row">
+        <div class="room-head">
+          <span class="room-name">${esc(r.kamar)} <span>(${r.total_santri} santri)</span></span>
+          <span class="room-stat">${pct === null ? 'Belum absen' : '<b>' + pct + '%</b> hadir'} • ${r.izin} izin • ${r.sakit} sakit</span>
         </div>
-        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${r.pct_hadir === null ? 'bg-slate-200' : r.pct_hadir >= 90 ? 'bg-emerald-500' : r.pct_hadir >= 75 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${r.pct_hadir === null ? 0 : r.pct_hadir}%"></div>
-        </div>
-      </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada data kamar.</p>';
+        <div class="progress"><div class="progress-bar ${barCls}" style="width:${pct === null ? 0 : pct}%"></div></div>
+      </div>`;
+    }).join('') : '<p class="muted-note">Belum ada data kamar.</p>';
 
     main.innerHTML = `<div class="space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p class="text-xs font-semibold text-slate-500">${formatDateID(tgl)}</p>
-          <h3 class="text-lg font-extrabold text-slate-900">Ahlan, ${esc(state.user.nama)}</h3>
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">${esc(formatDateLong(tgl))}</div>
+          <h3>Ahlan, ${esc(state.user.nama)}</h3>
+          <p>Pantau kehadiran, perizinan, dan kondisi santri hari ini.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button data-goto="absensi" class="px-3.5 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Input Absensi</button>
-          <button data-goto="perizinan" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50">+ Catat Izin</button>
+        <div class="hero-actions">
+          <button data-goto="absensi" class="btn btn-white">+ Input Absensi</button>
+          <button data-goto="perizinan" class="btn btn-glass">+ Catat Izin</button>
         </div>
       </div>
 
       ${overdueHtml}
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        ${kpiCard('Santri Aktif', k.total_santri, `${state.rooms.length} kamar`, 'slate')}
-        ${kpiCard('Kehadiran Hari Ini', k.pct_hadir + '%', `${k.hadir}/${k.total_absensi} rec`, k.pct_hadir >= 90 ? 'emerald' : 'amber')}
-        ${kpiCard('Izin Aktif', k.izin_aktif, `${k.terlambat} terlambat`, k.terlambat > 0 ? 'rose' : 'sky')}
-        ${kpiCard('UKS / Sakit Aktif', k.sakit_aktif, `${k.kasus_terbuka} kasus terbuka`, k.sakit_aktif > 0 ? 'amber' : 'emerald')}
+      <div class="kpi-grid">
+        ${kpiCard('santri', 'Santri Aktif', k.total_santri, `${state.rooms.length} kamar`, 'slate')}
+        ${kpiCard('absensi', 'Kehadiran Hari Ini', k.pct_hadir + '%', `${k.hadir}/${k.total_absensi} rec`, k.pct_hadir >= 90 ? 'emerald' : 'amber')}
+        ${kpiCard('perizinan', 'Izin Aktif', k.izin_aktif, `${k.terlambat} terlambat`, k.terlambat > 0 ? 'rose' : 'sky')}
+        ${kpiCard('kesehatan', 'UKS / Sakit Aktif', k.sakit_aktif, `${k.kasus_terbuka} kasus terbuka`, k.sakit_aktif > 0 ? 'amber' : 'emerald')}
       </div>
 
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-sm text-slate-900">Rekap Kamar Hari Ini</h3>
-            <span class="text-[11px] font-semibold text-slate-400">Mutaba'ah: ${k.mutabaah_hari_ini}</span>
-          </div>
-          <div class="space-y-3">${roomsHtml}</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-sm text-slate-900">Santri Dalam Perawatan UKS</h3>
-            <button data-goto="kesehatan" class="text-xs font-bold text-brand-700">Kelola</button>
-          </div>
-          ${res.sakit_list.length ? `<div class="space-y-2">${res.sakit_list.map(s => `
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-ico">${ICONS.absensi}</span>
               <div>
-                <div class="text-sm font-bold text-slate-900">${esc(s.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(s.kamar)})</span></div>
-                <div class="text-xs text-slate-600">${esc(s.keluhan)} ${s.suhu ? '• ' + esc(s.suhu) + '°C' : ''}</div>
+                <h3 class="card-title">Rekap Kamar Hari Ini</h3>
+                <p class="card-desc">Persentase kehadiran per kamar</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(s.status)}">${esc(s.status)}</span>
-            </div>`).join('')}</div>` : '<p class="text-xs text-slate-400 py-4 text-center">Tidak ada santri sakit aktif.</p>'}
+            </div>
+            <span class="badge bd-slate">Mutaba'ah: ${esc(k.mutabaah_hari_ini)}</span>
+          </div>
+          <div class="card-body space-y-3">${roomsHtml}</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="card-ico" style="background:#fdf3df;color:#b45309">${ICONS.kesehatan}</span>
+              <div>
+                <h3 class="card-title">Santri Dalam Perawatan UKS</h3>
+                <p class="card-desc">Kondisi santri yang sedang dirawat</p>
+              </div>
+            </div>
+            <button data-goto="kesehatan" class="btn btn-xs btn-soft">Kelola</button>
+          </div>
+          <div class="card-body">
+            ${sakitList.length ? `<div class="list-stack">${sakitList.map(s => `
+              <div class="sick-item">
+                <div class="flex items-center gap-2-5 min-w-0">
+                  <div class="avatar avatar-sm avatar-amber">${esc(initials(s.nama_santri))}</div>
+                  <div class="min-w-0">
+                    <div class="item-name truncate">${esc(s.nama_santri)} <span class="item-muted">(${esc(s.kamar)})</span></div>
+                    <div class="item-sub truncate">${esc(s.keluhan)} ${s.suhu ? '• ' + esc(s.suhu) + '°C' : ''}</div>
+                  </div>
+                </div>
+                <span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span>
+              </div>`).join('')}</div>` : '<p class="muted-note">Tidak ada santri sakit aktif.</p>'}
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="quick-grid">
         ${['pelanggaran','kesehatan','mutabaah','rekap'].map(id => {
           const nav = NAV_ITEMS.find(n => n.id === id);
-          return `<button data-goto="${id}" class="bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-200 rounded-2xl p-3.5 flex items-center gap-2.5 text-sm font-bold text-slate-800 transition">
-            <span class="text-brand-700">${ICONS[id]}</span><span>${esc(nav.label)}</span>
+          return `<button data-goto="${id}" class="quick-tile">
+            <span class="nav-ico">${ICONS[id]}</span><span>${esc(nav.label)}</span>
           </button>`;
         }).join('')}
       </div>
@@ -613,22 +1913,22 @@
     const main = $('mainContent');
     const kegList = getKegiatanList();
     main.innerHTML = `<div class="space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-4 gap-3 items-end">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Tanggal</label>
-          <input id="absTgl" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <div class="card toolbar-card cols-3">
+        <div class="field">
+          <label class="label" for="absTgl">Tanggal</label>
+          <input id="absTgl" type="date" value="${todayISO()}" class="input">
         </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kegiatan</label>
-          <select id="absKeg" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label" for="absKeg">Kegiatan</label>
+          <select id="absKeg" class="select">
             ${kegList.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join('')}
           </select>
         </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kamar</label>
-          <select id="absKamar" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${roomOptions(true)}</select>
+        <div class="field">
+          <label class="label" for="absKamar">Kamar</label>
+          <select id="absKamar" class="select">${roomOptions(true)}</select>
         </div>
-        <button id="absLoadBtn" class="py-2 px-4 rounded-xl bg-brand-800 text-white text-sm font-bold hover:bg-brand-900">Tampilkan</button>
+        <button id="absLoadBtn" class="btn btn-primary">Tampilkan</button>
       </div>
       <div id="absListWrap">${loadingCard('Memuat daftar santri...')}</div>
     </div>`;
@@ -652,39 +1952,36 @@
         const count = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
         state.cache.absensi.forEach(s => { if (count[s.status] !== undefined) count[s.status]++; });
         wrap.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Hadir: ${count.Hadir}</span>
-              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">Izin: ${count.Izin}</span>
-              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Sakit: ${count.Sakit}</span>
-              <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">Alpa: ${count.Alpa}</span>
+          <div class="card absi-meta">
+            <div class="absi-counts">
+              <span class="count-pill cp-emerald">Hadir <b>${count.Hadir}</b></span>
+              <span class="count-pill cp-sky">Izin <b>${count.Izin}</b></span>
+              <span class="count-pill cp-amber">Sakit <b>${count.Sakit}</b></span>
+              <span class="count-pill cp-rose">Alpa <b>${count.Alpa}</b></span>
             </div>
-            <button id="absAllHadir" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Tandai Semua Hadir</button>
+            <button id="absAllHadir" class="btn btn-sm btn-soft">Tandai Semua Hadir</button>
           </div>
-          <div class="space-y-2.5">
+          <div class="absi-list">
             ${state.cache.absensi.map((s, idx) => `
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="font-bold text-sm text-slate-900">${esc(s.nama)}</div>
-                    <div class="text-xs text-slate-500">${esc(s.kamar)} ${s.kelas ? '• ' + esc(s.kelas) : ''} ${s.sudah_tersimpan ? '<span class="text-emerald-600 font-semibold">• Tersimpan</span>' : ''}</div>
+              <div class="card absi-row">
+                <div class="absi-row-head">
+                  <div class="avatar">${esc(initials(s.nama))}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="item-name">${esc(s.nama)}</div>
+                    <div class="item-sub">${esc(s.kamar)}${s.kelas ? ' • ' + esc(s.kelas) : ''}${s.sudah_tersimpan ? '<span class="saved-tag">Tersimpan</span>' : ''}</div>
                   </div>
                 </div>
-                <div class="grid grid-cols-4 gap-1.5">
+                <div class="seg">
                   ${['Hadir','Izin','Sakit','Alpa'].map(st => {
                     const active = s.status === st;
-                    const activeCls = st === 'Hadir' ? 'bg-emerald-600 text-white' : st === 'Izin' ? 'bg-sky-600 text-white' : st === 'Sakit' ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white';
-                    return `<button data-abs-idx="${idx}" data-abs-st="${st}" class="py-2 rounded-xl text-xs font-bold border transition ${active ? activeCls + ' border-transparent shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">${st}</button>`;
+                    return `<button type="button" data-abs-idx="${idx}" data-abs-st="${st}" class="seg-btn seg-${st.toLowerCase()} ${active ? 'active' : ''}">${st}</button>`;
                   }).join('')}
                 </div>
-                <input data-abs-ket="${idx}" type="text" value="${esc(s.keterangan)}" placeholder="Keterangan (opsional)"
-                  class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none focus:border-brand-600">
+                <input data-abs-ket="${idx}" type="text" value="${esc(s.keterangan)}" placeholder="Keterangan (opsional)" class="input input-sm">
               </div>`).join('')}
           </div>
-          <div class="sticky bottom-16 md:bottom-4 mt-4">
-            <button id="absSaveBtn" class="w-full py-3.5 rounded-2xl bg-brand-800 hover:bg-brand-900 text-white font-extrabold text-sm shadow-xl shadow-brand-900/25">
-              Simpan Absensi (${state.cache.absensi.length} Santri)
-            </button>
+          <div class="save-bar">
+            <button id="absSaveBtn" class="btn btn-primary btn-lg btn-block">Simpan Absensi (${state.cache.absensi.length} Santri)</button>
           </div>`;
 
         $('absAllHadir').onclick = () => {
@@ -731,15 +2028,18 @@
     const main = $('mainContent');
     let curStatus = '';
     main.innerHTML = `<div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="izinChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          ${['','Keluar','Terlambat','Menunggu','Kembali','Ditolak'].map(s => `<button data-izin-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+      <div class="view-head">
+        <div id="izinChips" class="chips-row">
+          ${['','Keluar','Terlambat','Menunggu','Kembali','Ditolak'].map(s => `<button data-izin-st="${s}" class="chip ${s === '' ? 'active' : ''}">${s || 'Semua'}</button>`).join('')}
         </div>
-        <button id="btnAddIzin" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Catat Izin</button>
+        <button id="btnAddIzin" class="btn btn-primary">+ Catat Izin</button>
       </div>
-      <div class="grid sm:grid-cols-2 gap-2">
-        <input id="izinSearch" placeholder="Cari nama santri atau alasan..." class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm">
-        <select id="izinKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div class="card filter-card">
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"/></svg>
+          <input id="izinSearch" placeholder="Cari nama santri atau alasan..." class="input">
+        </div>
+        <select id="izinKamar" class="select">${roomOptions(true)}</select>
       </div>
       <div id="izinList">${loadingCard()}</div>
     </div>`;
@@ -753,30 +2053,33 @@
       state.cache.perizinan = res.data || [];
       if (!state.cache.perizinan.length) { $('izinList').innerHTML = emptyState('Belum ada data perizinan.'); return; }
 
-      $('izinList').innerHTML = `<div class="space-y-3">${state.cache.perizinan.map(p => {
+      $('izinList').innerHTML = `<div class="list-stack">${state.cache.perizinan.map(p => {
         const displayStatus = p.is_terlambat ? 'Terlambat' : p.status;
         const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, wali dari ${p.nama_santri} (${p.kamar}). Status izin ${p.jenis_izin}: ${displayStatus}. Jadwal kembali: ${formatDateID(p.tgl_kembali_rencana)}.`);
-        return `<div class="bg-white rounded-2xl border ${p.is_terlambat ? 'border-rose-300' : 'border-slate-200'} p-4 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
-              <div class="text-xs text-slate-600 mt-0.5"><span class="font-semibold">${esc(p.jenis_izin)}</span>: ${esc(p.alasan || '-')}</div>
+        return `<div class="item-card ${p.is_terlambat ? 'urgent' : ''}">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar ${p.is_terlambat ? 'avatar-rose' : ''}">${esc(initials(p.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(p.nama_santri)} <span class="item-muted">(${esc(p.kamar)})</span></div>
+                <div class="item-sub"><span class="tag-jenis">${esc(p.jenis_izin)}</span> ${esc(p.alasan || '-')}</div>
+              </div>
             </div>
-            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(displayStatus)}">${esc(displayStatus)}</span>
+            <span class="badge ${badgeClass(displayStatus)}">${esc(displayStatus)}</span>
           </div>
-          <div class="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
-            <span>Keluar: <strong class="text-slate-700">${formatDateID(p.tgl_keluar)}</strong></span>
-            <span>Rencana kembali: <strong class="text-slate-700">${formatDateID(p.tgl_kembali_rencana)}</strong></span>
-            ${p.tgl_kembali_aktual ? `<span>Aktual: <strong class="text-emerald-700">${formatDateID(p.tgl_kembali_aktual)}</strong></span>` : ''}
-            ${p.penjemput ? `<span>Penjemput: ${esc(p.penjemput)}</span>` : ''}
+          <div class="meta-row">
+            <span class="meta-item">Keluar: <strong>${formatDateID(p.tgl_keluar)}</strong></span>
+            <span class="meta-item">Rencana kembali: <strong>${formatDateID(p.tgl_kembali_rencana)}</strong></span>
+            ${p.tgl_kembali_aktual ? `<span class="meta-item good">Aktual: <strong>${formatDateID(p.tgl_kembali_aktual)}</strong></span>` : ''}
+            ${p.penjemput ? `<span class="meta-item">Penjemput: <strong>${esc(p.penjemput)}</strong></span>` : ''}
           </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            ${p.status === 'Keluar' ? `<button data-izin-act="Kembali" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Tandai Kembali</button>` : ''}
+          <div class="item-actions">
+            ${p.status === 'Keluar' ? `<button data-izin-act="Kembali" data-id="${esc(p.id_izin)}" class="btn btn-sm btn-primary">Tandai Kembali</button>` : ''}
             ${p.status === 'Menunggu' ? `
-              <button data-izin-act="Keluar" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold">Setujui Keluar</button>
-              <button data-izin-act="Ditolak" data-id="${esc(p.id_izin)}" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Tolak</button>` : ''}
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
-            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Lihat Bukti</a>` : ''}
+              <button data-izin-act="Keluar" data-id="${esc(p.id_izin)}" class="btn btn-sm btn-sky">Setujui Keluar</button>
+              <button data-izin-act="Ditolak" data-id="${esc(p.id_izin)}" class="btn btn-sm btn-danger-soft">Tolak</button>` : ''}
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Lihat Bukti</a>` : ''}
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -795,7 +2098,7 @@
       b.onclick = () => {
         curStatus = b.dataset.izinSt;
         $('izinChips').querySelectorAll('button').forEach(x => {
-          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+          x.className = `chip ${x === b ? 'active' : ''}`;
         });
         load();
       };
@@ -809,48 +2112,48 @@
 
   function openPerizinanModal(onSaved) {
     openModal('Catat Perizinan Santri', `
-      <form id="fIzin" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
-          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+      <form id="fIzin" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Izin</label>
-            <select name="jenis_izin" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Jenis Izin</label>
+            <select name="jenis_izin" class="select">
               <option>Izin Keluar</option><option>Pulang</option><option>Sakit/Berobat</option><option>Tugas Pesantren</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Status Awal</label>
-            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+          <div class="field">
+            <label class="label">Status Awal</label>
+            <select name="status" class="select">
               <option>Keluar</option><option>Menunggu</option>
             </select>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tgl Keluar</label>
-            <input name="tgl_keluar" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tgl Keluar</label>
+            <input name="tgl_keluar" type="date" value="${todayISO()}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Rencana Kembali</label>
-            <input name="tgl_kembali_rencana" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Rencana Kembali</label>
+            <input name="tgl_kembali_rencana" type="date" value="${todayISO()}" class="input">
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Alasan / Keperluan *</label>
-          <textarea name="alasan" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        <div class="field">
+          <label class="label">Alasan / Keperluan *</label>
+          <textarea name="alasan" required rows="2" class="textarea"></textarea>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Penjemput</label>
-          <input name="penjemput" type="text" placeholder="Nama wali / penjemput" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label">Penjemput</label>
+          <input name="penjemput" type="text" placeholder="Nama wali / penjemput" class="input">
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Lampiran / Surat (opsional)</label>
-          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        <div class="field">
+          <label class="label">Lampiran / Surat (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="file-input">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Perizinan</button>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Perizinan</button>
       </form>`, {
       onMount: body => {
         const form = body.querySelector('#fIzin');
@@ -881,13 +2184,15 @@
     const main = $('mainContent');
     let curStatus = '';
     main.innerHTML = `<div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="plgChips" class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          ${['','Terbuka','Dibina','Selesai'].map(s => `<button data-plg-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+      <div class="view-head">
+        <div id="plgChips" class="chips-row">
+          ${['','Terbuka','Dibina','Selesai'].map(s => `<button data-plg-st="${s}" class="chip ${s === '' ? 'active' : ''}">${s || 'Semua'}</button>`).join('')}
         </div>
-        <button id="btnAddPlg" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold hover:bg-rose-800">+ Catat Pelanggaran</button>
+        <button id="btnAddPlg" class="btn btn-danger">+ Catat Pelanggaran</button>
       </div>
-      <select id="plgKamar" class="w-full sm:w-56 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div class="filter-card card" style="grid-template-columns:1fr">
+        <select id="plgKamar" class="select">${roomOptions(true)}</select>
+      </div>
       <div id="plgList">${loadingCard()}</div>
     </div>`;
 
@@ -898,25 +2203,28 @@
       state.cache.pelanggaran = res.data || [];
       if (!state.cache.pelanggaran.length) { $('plgList').innerHTML = emptyState('Belum ada catatan pelanggaran.'); return; }
 
-      $('plgList').innerHTML = `<div class="space-y-3">${state.cache.pelanggaran.map(p => {
+      $('plgList').innerHTML = `<div class="list-stack">${state.cache.pelanggaran.map(p => {
         const wa = waLink(p.no_wa_wali, `Assalamu'alaikum, wali dari ${p.nama_santri} (${p.kamar}). Menginformasikan catatan kedisiplinan tanggal ${formatDateID(p.tanggal)}: ${p.deskripsi} (${p.poin} poin). Tindak lanjut: ${p.tindak_lanjut || 'dalam pembinaan'}.`);
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-sm text-slate-900">${esc(p.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(p.kamar)})</span></div>
-              <div class="text-xs text-slate-500">${formatDateID(p.tanggal)} • Kategori: <strong>${esc(p.kategori)}</strong></div>
+        return `<div class="item-card accent-rose">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar avatar-rose">${esc(initials(p.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(p.nama_santri)} <span class="item-muted">(${esc(p.kamar)})</span></div>
+                <div class="item-sub">${formatDateID(p.tanggal)} • Kategori: <strong>${esc(p.kategori)}</strong></div>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">${esc(p.poin)} poin</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(p.status)}">${esc(p.status)}</span>
+            <div class="item-badges">
+              <span class="poin-pill">${esc(p.poin)} poin</span>
+              <span class="badge ${badgeClass(p.status)}">${esc(p.status)}</span>
             </div>
           </div>
-          <p class="text-sm text-slate-700">${esc(p.deskripsi)}</p>
-          ${p.tindak_lanjut ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2"><strong>Tindak lanjut:</strong> ${esc(p.tindak_lanjut)}</p>` : ''}
-          <div class="flex flex-wrap gap-2">
-            <button data-plg-edit="${esc(p.id_kasus)}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Update Status</button>
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
-            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Bukti</a>` : ''}
+          <p class="desc-text">${esc(p.deskripsi)}</p>
+          ${p.tindak_lanjut ? `<div class="quote-box warn"><strong>Tindak lanjut:</strong> ${esc(p.tindak_lanjut)}</div>` : ''}
+          <div class="item-actions">
+            <button data-plg-edit="${esc(p.id_kasus)}" class="btn btn-sm btn-dark">Update Status</button>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${p.bukti_url ? `<a href="${esc(p.bukti_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Bukti</a>` : ''}
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -926,23 +2234,23 @@
           const item = state.cache.pelanggaran.find(x => x.id_kasus === btn.dataset.plgEdit);
           if (!item) return;
           openModal('Update Tindak Lanjut', `
-            <form id="fPlgUpd" class="space-y-3">
-              <div class="text-xs text-slate-500 font-semibold">${esc(item.nama_santri)} • ${esc(item.deskripsi)}</div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
-                <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <form id="fPlgUpd" class="form-stack">
+              <div class="quote-box">${esc(item.nama_santri)} • ${esc(item.deskripsi)}</div>
+              <div class="field">
+                <label class="label">Status</label>
+                <select name="status" class="select">
                   ${['Terbuka','Dibina','Selesai'].map(s => `<option ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Poin</label>
-                <input name="poin" type="number" value="${esc(item.poin)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <div class="field">
+                <label class="label">Poin</label>
+                <input name="poin" type="number" value="${esc(item.poin)}" class="input">
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Tindak Lanjut / Ta'zir</label>
-                <textarea name="tindak_lanjut" rows="3" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(item.tindak_lanjut)}</textarea>
+              <div class="field">
+                <label class="label">Tindak Lanjut / Ta'zir</label>
+                <textarea name="tindak_lanjut" rows="3" class="textarea">${esc(item.tindak_lanjut)}</textarea>
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Perubahan</button>
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Perubahan</button>
             </form>`, {
             onMount: body => {
               const f = body.querySelector('#fPlgUpd');
@@ -963,47 +2271,47 @@
       b.onclick = () => {
         curStatus = b.dataset.plgSt;
         $('plgChips').querySelectorAll('button').forEach(x => {
-          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+          x.className = `chip ${x === b ? 'active' : ''}`;
         });
         load();
       };
     });
     $('plgKamar').onchange = load;
     $('btnAddPlg').onclick = () => openModal('Catat Pelanggaran', `
-      <form id="fPlg" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
-          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+      <form id="fPlg" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input name="tanggal" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="label">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
-            <select name="kategori" id="plgKatInp" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          <div class="field">
+            <label class="label">Kategori</label>
+            <select name="kategori" id="plgKatInp" class="select">
               <option>Ringan</option><option>Sedang</option><option>Berat</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Poin</label>
-            <input name="poin" id="plgPoinInp" type="number" value="5" min="0" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          <div class="field">
+            <label class="label">Poin</label>
+            <input name="poin" id="plgPoinInp" type="number" value="5" min="0" class="input">
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Deskripsi Kejadian *</label>
-          <textarea name="deskripsi" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        <div class="field">
+          <label class="label">Deskripsi Kejadian *</label>
+          <textarea name="deskripsi" required rows="2" class="textarea"></textarea>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Tindak Lanjut / Ta'zir</label>
-          <input name="tindak_lanjut" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label">Tindak Lanjut / Ta'zir</label>
+          <input name="tindak_lanjut" type="text" class="input">
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Bukti Foto (opsional)</label>
-          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        <div class="field">
+          <label class="label">Bukti Foto (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="file-input">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-rose-700 text-white font-bold text-sm">Simpan Pelanggaran</button>
+        <button type="submit" class="btn btn-danger btn-lg btn-block">Simpan Pelanggaran</button>
       </form>`, {
       onMount: body => {
         const kat = body.querySelector('#plgKatInp');
@@ -1037,13 +2345,15 @@
     const main = $('mainContent');
     let curStatus = '';
     main.innerHTML = `<div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="uksChips" class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          ${['','Dirawat','Observasi','Rujuk RS','Sembuh'].map(s => `<button data-uks-st="${s}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${s === '' ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}">${s || 'Semua'}</button>`).join('')}
+      <div class="view-head">
+        <div id="uksChips" class="chips-row">
+          ${['','Dirawat','Observasi','Rujuk RS','Sembuh'].map(s => `<button data-uks-st="${s}" class="chip ${s === '' ? 'active' : ''}">${s || 'Semua'}</button>`).join('')}
         </div>
-        <button id="btnAddUks" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">+ Catat UKS</button>
+        <button id="btnAddUks" class="btn btn-amber">+ Catat UKS</button>
       </div>
-      <select id="uksKamar" class="w-full sm:w-56 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div class="filter-card card" style="grid-template-columns:1fr">
+        <select id="uksKamar" class="select">${roomOptions(true)}</select>
+      </div>
       <div id="uksList">${loadingCard()}</div>
     </div>`;
 
@@ -1054,23 +2364,29 @@
       state.cache.kesehatan = res.data || [];
       if (!state.cache.kesehatan.length) { $('uksList').innerHTML = emptyState('Tidak ada rekam UKS.'); return; }
 
-      $('uksList').innerHTML = `<div class="space-y-3">${state.cache.kesehatan.map(k => {
+      $('uksList').innerHTML = `<div class="list-stack">${state.cache.kesehatan.map(k => {
         const wa = waLink(k.no_wa_wali, `Assalamu'alaikum, wali dari ${k.nama_santri} (${k.kamar}). Menginformasikan kondisi kesehatan tanggal ${formatDateID(k.tanggal)}: keluhan ${k.keluhan}. Penanganan: ${k.tindakan || '-'}, status: ${k.status}.`);
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-sm text-slate-900">${esc(k.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(k.kamar)})</span></div>
-              <div class="text-xs text-slate-500">${formatDateID(k.tanggal)} ${k.suhu ? '• Suhu: ' + esc(k.suhu) + '°C' : ''}</div>
+        return `<div class="item-card accent-amber">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar avatar-amber">${esc(initials(k.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(k.nama_santri)} <span class="item-muted">(${esc(k.kamar)})</span></div>
+                <div class="item-sub">${formatDateID(k.tanggal)}${k.suhu ? ' • Suhu: ' + esc(k.suhu) + '°C' : ''}</div>
+              </div>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(k.status)}">${esc(k.status)}</span>
+            <span class="badge ${badgeClass(k.status)}">${esc(k.status)}</span>
           </div>
-          <div class="text-sm text-slate-800"><strong>Keluhan:</strong> ${esc(k.keluhan)}</div>
-          <div class="text-xs text-slate-600"><strong>Tindakan:</strong> ${esc(k.tindakan || '-')} • <strong>Obat:</strong> ${esc(k.obat || '-')}</div>
-          ${k.perlu_hubungi_wali === 'Ya' ? '<div class="text-[11px] font-bold text-rose-700">⚠ Perlu konfirmasi orang tua</div>' : ''}
-          <div class="flex flex-wrap gap-2">
-            ${k.status !== 'Sembuh' ? `<button data-uks-sembuh="${esc(k.id_uks)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">Tandai Sembuh</button>` : ''}
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>WA Wali</span></a>` : ''}
-            ${k.bukti_url ? `<a href="${esc(k.bukti_url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Lampiran</a>` : ''}
+          <p class="desc-text"><strong>Keluhan:</strong> ${esc(k.keluhan)}</p>
+          <div class="meta-row">
+            <span class="meta-item">Tindakan: <strong>${esc(k.tindakan || '-')}</strong></span>
+            <span class="meta-item">Obat: <strong>${esc(k.obat || '-')}</strong></span>
+          </div>
+          ${k.perlu_hubungi_wali === 'Ya' ? `<div class="quote-box danger"><strong>⚠ Perlu konfirmasi orang tua</strong></div>` : ''}
+          <div class="item-actions">
+            ${k.status !== 'Sembuh' ? `<button data-uks-sembuh="${esc(k.id_uks)}" class="btn btn-sm btn-primary">Tandai Sembuh</button>` : ''}
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>WA Wali</span></a>` : ''}
+            ${k.bukti_url ? `<a href="${esc(k.bukti_url)}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Lampiran</a>` : ''}
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -1089,56 +2405,56 @@
       b.onclick = () => {
         curStatus = b.dataset.uksSt;
         $('uksChips').querySelectorAll('button').forEach(x => {
-          x.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${x === b ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-slate-600 border-slate-200'}`;
+          x.className = `chip ${x === b ? 'active' : ''}`;
         });
         load();
       };
     });
     $('uksKamar').onchange = load;
     $('btnAddUks').onclick = () => openModal('Catat Kesehatan / UKS', `
-      <form id="fUks" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
-          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+      <form id="fUks" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input name="tanggal" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="label">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Suhu (°C)</label>
-            <input name="suhu" type="text" placeholder="37.5" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          <div class="field">
+            <label class="label">Suhu (°C)</label>
+            <input name="suhu" type="text" placeholder="37.5" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
-            <select name="status" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm">
+          <div class="field">
+            <label class="label">Status</label>
+            <select name="status" class="select">
               <option>Dirawat</option><option>Observasi</option><option>Rujuk RS</option><option>Sembuh</option>
             </select>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Keluhan *</label>
-          <textarea name="keluhan" required rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        <div class="field">
+          <label class="label">Keluhan *</label>
+          <textarea name="keluhan" required rows="2" class="textarea"></textarea>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tindakan</label>
-            <input name="tindakan" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tindakan</label>
+            <input name="tindakan" type="text" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Obat</label>
-            <input name="obat" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Obat</label>
+            <input name="obat" type="text" class="input">
           </div>
         </div>
-        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-          <input name="perlu_hubungi_wali" type="checkbox" class="rounded"> Perlu hubungi orang tua/wali
+        <label class="check-row">
+          <input name="perlu_hubungi_wali" type="checkbox"> Perlu hubungi orang tua/wali
         </label>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Surat Dokter / Foto (opsional)</label>
-          <input name="file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-slate-600">
+        <div class="field">
+          <label class="label">Surat Dokter / Foto (opsional)</label>
+          <input name="file" type="file" accept="image/*,application/pdf" class="file-input">
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 text-white font-bold text-sm">Simpan Rekam UKS</button>
+        <button type="submit" class="btn btn-amber btn-lg btn-block">Simpan Rekam UKS</button>
       </form>`, {
       onMount: body => {
         const f = body.querySelector('#fUks');
@@ -1169,17 +2485,26 @@
   async function renderMutabaah() {
     const main = $('mainContent');
     main.innerHTML = `<div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-2">
-          <input id="mutTgl" type="date" value="${todayISO()}" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
-          <select id="mutJenis" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
-            <option value="">Semua Jenis</option>
-            <option>Tahfidz</option><option>Murajaah</option><option>Tilawah</option>
-            <option>Shalat Rawatib</option><option>Shalat Dhuha</option><option>Shalat Tahajud</option><option>Puasa Sunnah</option><option>Adab/Bahasa</option>
-          </select>
-          <select id="mutKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
+      <div class="card card-pad flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-2">
+          <div class="field">
+            <label class="label" for="mutTgl">Tanggal</label>
+            <input id="mutTgl" type="date" value="${todayISO()}" class="input">
+          </div>
+          <div class="field">
+            <label class="label" for="mutJenis">Jenis</label>
+            <select id="mutJenis" class="select">
+              <option value="">Semua Jenis</option>
+              <option>Tahfidz</option><option>Murajaah</option><option>Tilawah</option>
+              <option>Shalat Rawatib</option><option>Shalat Dhuha</option><option>Shalat Tahajud</option><option>Puasa Sunnah</option><option>Adab/Bahasa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="mutKamar">Kamar</label>
+            <select id="mutKamar" class="select">${roomOptions(true)}</select>
+          </div>
         </div>
-        <button id="btnAddMut" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Input Mutaba'ah</button>
+        <button id="btnAddMut" class="btn btn-primary">+ Input Mutaba'ah</button>
       </div>
       <div id="mutList">${loadingCard()}</div>
     </div>`;
@@ -1191,17 +2516,22 @@
       const list = res.data || [];
       if (!list.length) { $('mutList').innerHTML = emptyState('Belum ada catatan mutaba\'ah pada tanggal ini.'); return; }
 
-      $('mutList').innerHTML = `<div class="space-y-2.5">${list.map(m => {
+      $('mutList').innerHTML = `<div class="list-stack">${list.map(m => {
         const wa = waLink(m.no_wa_wali, `Assalamu'alaikum, laporan mutaba'ah ${m.nama_santri} (${formatDateID(m.tanggal)}): ${m.jenis} - capaian: ${m.capaian || '-'}${m.nilai ? ' (Nilai: ' + m.nilai + ')' : ''}.`);
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-start justify-between gap-2">
-          <div class="space-y-1">
-            <div class="font-bold text-sm text-slate-900">${esc(m.nama_santri)} <span class="text-xs font-normal text-slate-500">(${esc(m.kamar)})</span></div>
-            <div class="text-xs text-slate-600"><span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-800 font-bold mr-1">${esc(m.jenis)}</span> Target: ${esc(m.target || '-')} • Capaian: <strong>${esc(m.capaian || '-')}</strong></div>
-            ${m.catatan ? `<div class="text-xs text-slate-500">${esc(m.catatan)}</div>` : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            ${m.nilai ? `<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-xs">${esc(m.nilai)}</span>` : ''}
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="p-2 rounded-lg bg-emerald-50 text-emerald-700">${ICONS.wa}</a>` : ''}
+        return `<div class="item-card">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar">${esc(initials(m.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(m.nama_santri)} <span class="item-muted">(${esc(m.kamar)})</span></div>
+                <div class="item-sub"><span class="tag-jenis">${esc(m.jenis)}</span> Target: ${esc(m.target || '-')} • Capaian: <strong class="text-brand">${esc(m.capaian || '-')}</strong></div>
+                ${m.catatan ? `<div class="item-sub">${esc(m.catatan)}</div>` : ''}
+              </div>
+            </div>
+            <div class="item-badges">
+              ${m.nilai ? `<span class="badge bd-slate" style="font-size:12px">${esc(m.nilai)}</span>` : ''}
+              ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="icon-btn" style="width:34px;height:34px;background:#e8f8ef;border-color:#bfe9d3;color:#0f8a52" title="Kirim laporan WA">${ICONS.wa}</a>` : ''}
+            </div>
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -1211,43 +2541,43 @@
     $('mutJenis').onchange = load;
     $('mutKamar').onchange = load;
     $('btnAddMut').onclick = () => openModal("Input Mutaba'ah / Tahfidz", `
-      <form id="fMut" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Santri *</label>
-          <select name="id_santri" required class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">${santriOptions()}</select>
+      <form id="fMut" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input name="tanggal" type="date" value="${$('mutTgl').value || todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tanggal</label>
+            <input name="tanggal" type="date" value="${$('mutTgl').value || todayISO()}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Jenis</label>
-            <select name="jenis" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Jenis</label>
+            <select name="jenis" class="select">
               <option>Tahfidz</option><option>Murajaah</option><option>Tilawah</option>
               <option>Shalat Rawatib</option><option>Shalat Dhuha</option><option>Shalat Tahajud</option><option>Puasa Sunnah</option><option>Adab/Bahasa</option>
             </select>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Target</label>
-            <input name="target" type="text" placeholder="Contoh: Al-Mulk 1-10" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Target</label>
+            <input name="target" type="text" placeholder="Contoh: Al-Mulk 1-10" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nilai / Predikat</label>
-            <input name="nilai" type="text" placeholder="Contoh: Mumtaz / 90" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Nilai / Predikat</label>
+            <input name="nilai" type="text" placeholder="Contoh: Mumtaz / 90" class="input">
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Capaian *</label>
-          <input name="capaian" required type="text" placeholder="Contoh: Lancar sampai ayat 10" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label">Capaian *</label>
+          <input name="capaian" required type="text" placeholder="Contoh: Lancar sampai ayat 10" class="input">
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Catatan</label>
-          <textarea name="catatan" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        <div class="field">
+          <label class="label">Catatan</label>
+          <textarea name="catatan" rows="2" class="textarea"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan Mutaba'ah</button>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Mutaba'ah</button>
       </form>`, {
       onMount: body => {
         const f = body.querySelector('#fMut');
@@ -1270,15 +2600,18 @@
   function renderSantri() {
     const main = $('mainContent');
     main.innerHTML = `<div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 min-w-[260px]">
-          <input id="sSearch" placeholder="Cari nama, NIS, wali..." class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm">
-          <select id="sKamar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">${roomOptions(true)}</select>
-          <select id="sStatus" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+      <div class="card card-pad flex flex-wrap items-end gap-3">
+        <div class="grid gap-2-5 flex-1" style="min-width:240px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          <div class="search-box">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"/></svg>
+            <input id="sSearch" placeholder="Cari nama, NIS, wali..." class="input">
+          </div>
+          <select id="sKamar" class="select">${roomOptions(true)}</select>
+          <select id="sStatus" class="select">
             <option value="Aktif">Aktif</option><option value="">Semua Status</option><option value="Boyong">Boyong</option><option value="Alumni">Alumni</option>
           </select>
         </div>
-        <button id="btnAddSantri" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900">+ Tambah Santri</button>
+        <button id="btnAddSantri" class="btn btn-primary">+ Tambah Santri</button>
       </div>
       <div id="santriGrid"></div>
     </div>`;
@@ -1295,21 +2628,24 @@
       });
       if (!filtered.length) { $('santriGrid').innerHTML = emptyState('Data santri tidak ditemukan.'); return; }
 
-      $('santriGrid').innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${filtered.map(s => {
+      $('santriGrid').innerHTML = `<div class="santri-grid">${filtered.map(s => {
         const wa = waLink(s.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu ${s.nama_wali || 'wali santri'} dari ${s.nama}.`);
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 hover:border-brand-300 transition">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-bold text-sm text-slate-900 truncate">${esc(s.nama)}</div>
-              <div class="text-xs text-slate-500">NIS: ${esc(s.nis || '-')} • ${esc(s.kamar)} ${s.kelas ? '• ' + esc(s.kelas) : ''}</div>
-              <div class="text-xs text-slate-500 mt-1 truncate">Wali: ${esc(s.nama_wali || '-')}</div>
+        return `<div class="santri-card">
+          <div class="santri-top">
+            <div class="santri-id">
+              <div class="avatar">${esc(initials(s.nama))}</div>
+              <div class="santri-meta">
+                <div class="item-name truncate">${esc(s.nama)}</div>
+                <div class="item-sub">NIS: ${esc(s.nis || '-')} • ${esc(s.kamar)}${s.kelas ? ' • ' + esc(s.kelas) : ''}</div>
+                <div class="item-sub truncate">Wali: ${esc(s.nama_wali || '-')}</div>
+              </div>
             </div>
-            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(s.status)}">${esc(s.status)}</span>
+            <span class="badge ${badgeClass(s.status)}">${esc(s.status)}</span>
           </div>
-          <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100">
-            <button data-s-profile="${esc(s.id_santri)}" class="flex-1 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold">Profil 360°</button>
-            <button data-s-edit="${esc(s.id_santri)}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Edit</button>
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-emerald-600 text-white" title="WhatsApp Wali">${ICONS.wa}</a>` : ''}
+          <div class="santri-actions">
+            <button data-s-profile="${esc(s.id_santri)}" class="btn btn-sm btn-soft">Profil 360°</button>
+            <button data-s-edit="${esc(s.id_santri)}" class="btn btn-sm btn-ghost">Edit</button>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="icon-btn" style="width:34px;height:34px;background:#e8f8ef;border-color:#bfe9d3;color:#0f8a52" title="WhatsApp Wali">${ICONS.wa}</a>` : ''}
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -1333,51 +2669,51 @@
   function openSantriForm(existing, onDone) {
     const canDelete = existing && ['admin', 'pengasuh'].includes(state.user.role);
     openModal(existing ? 'Edit Data Santri' : 'Tambah Santri Baru', `
-      <form id="fSantri" class="space-y-3">
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">NIS</label>
-            <input name="nis" value="${esc(existing?.nis || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <form id="fSantri" class="form-stack">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">NIS</label>
+            <input name="nis" value="${esc(existing?.nis || '')}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
-            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Status</label>
+            <select name="status" class="select">
               ${['Aktif','Boyong','Alumni'].map(st => `<option ${(existing?.status || 'Aktif') === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap *</label>
-          <input name="nama" required value="${esc(existing?.nama || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label">Nama Lengkap *</label>
+          <input name="nama" required value="${esc(existing?.nama || '')}" class="input">
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Kamar *</label>
-            <input name="kamar" required list="kamarDatalist" value="${esc(existing?.kamar || (state.user.role === 'musyrif' ? (state.rooms[0] || '') : ''))}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Kamar *</label>
+            <input name="kamar" required list="kamarDatalist" value="${esc(existing?.kamar || (state.user.role === 'musyrif' ? (state.rooms[0] || '') : ''))}" class="input">
             <datalist id="kamarDatalist">${state.rooms.map(r => `<option value="${esc(r)}">`).join('')}</datalist>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Kelas</label>
-            <input name="kelas" value="${esc(existing?.kelas || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">Kelas</label>
+            <input name="kelas" value="${esc(existing?.kelas || '')}" class="input">
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Wali</label>
-            <input name="nama_wali" value="${esc(existing?.nama_wali || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Nama Wali</label>
+            <input name="nama_wali" value="${esc(existing?.nama_wali || '')}" class="input">
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">No. WA Wali</label>
-            <input name="no_wa_wali" placeholder="0812..." value="${esc(existing?.no_wa_wali || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <div class="field">
+            <label class="label">No. WA Wali</label>
+            <input name="no_wa_wali" placeholder="0812..." value="${esc(existing?.no_wa_wali || '')}" class="input">
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Alamat</label>
-          <textarea name="alamat" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(existing?.alamat || '')}</textarea>
+        <div class="field">
+          <label class="label">Alamat</label>
+          <textarea name="alamat" rows="2" class="textarea">${esc(existing?.alamat || '')}</textarea>
         </div>
         <div class="flex gap-2">
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan</button>
-          ${canDelete ? `<button type="button" id="btnBoyong" class="px-4 py-3 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs">Boyongkan</button>` : ''}
+          <button type="submit" class="btn btn-primary btn-lg flex-1">Simpan</button>
+          ${canDelete ? `<button type="button" id="btnBoyong" class="btn btn-danger-soft">Boyongkan</button>` : ''}
         </div>
       </form>`, {
       onMount: body => {
@@ -1419,60 +2755,71 @@
     openModal('Profil 360° Santri', loadingCard('Mengambil riwayat lengkap...'), { wide: true });
     const res = await api('getSantriProfile', { id_santri: idSantri });
     if (!res.ok) { $('modalBody').innerHTML = emptyState(res.error); return; }
-    const s = res.santri;
-    const sum = res.summary;
+    const s = res.santri || {};
+    const sum = res.summary || {};
+    const rAbsensi = res.absensi || [];
+    const rPerizinan = res.perizinan || [];
+    const rPelanggaran = res.pelanggaran || [];
+    const rKesehatan = res.kesehatan || [];
+    const rMutabaah = res.mutabaah || [];
     const wa = waLink(s.no_wa_wali, `Assalamu'alaikum, Bapak/Ibu wali dari ${s.nama} (${s.kamar}). Ringkasan sementara: Kehadiran ${sum.pct_hadir}%, Total Poin Pelanggaran ${sum.total_poin} (${sum.sp_status}), Izin ${sum.total_izin}x.`);
 
     const drawTabs = activeTab => {
       let content = '';
       if (activeTab === 'absensi') {
-        content = res.absensi.length ? res.absensi.map(a => `<div class="flex justify-between items-center py-2 border-b border-slate-100 text-xs">
-          <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)} ${a.keterangan ? '<span class="text-slate-400">(' + esc(a.keterangan) + ')</span>' : ''}</div>
-          <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(a.status)}">${esc(a.status)}</span>
-        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada absensi.</p>';
+        content = rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
+          <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)} ${a.keterangan ? '<span class="text-muted">(' + esc(a.keterangan) + ')</span>' : ''}</div>
+          <span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada absensi.</p>';
       } else if (activeTab === 'perizinan') {
-        content = res.perizinan.length ? res.perizinan.map(p => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
-          <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="text-slate-500">${esc(p.alasan)}</div></div>
-          <span class="self-start px-2 py-0.5 rounded-full font-bold border ${badgeClass(p.is_terlambat ? 'Terlambat' : p.status)}">${esc(p.is_terlambat ? 'Terlambat' : p.status)}</span>
-        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada perizinan.</p>';
+        content = rPerizinan.length ? `<div class="timeline">${rPerizinan.map(p => {
+          const st = p.is_terlambat ? 'Terlambat' : p.status;
+          return `<div class="timeline-item">
+            <div><strong>${esc(p.jenis_izin)}</strong> • ${formatDateID(p.tgl_keluar)} s.d. ${formatDateID(p.tgl_kembali_rencana)}<div class="item-sub">${esc(p.alasan)}</div></div>
+            <span class="badge ${badgeClass(st)}">${esc(st)}</span>
+          </div>`;
+        }).join('')}</div>` : '<p class="timeline-empty">Belum ada perizinan.</p>';
       } else if (activeTab === 'pelanggaran') {
-        content = res.pelanggaran.length ? res.pelanggaran.map(p => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+        content = rPelanggaran.length ? `<div class="timeline">${rPelanggaran.map(p => `<div class="timeline-item">
           <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}</div>
-          <span class="shrink-0 font-bold text-rose-700">${esc(p.poin)} poin</span>
-        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Bersih tanpa pelanggaran.</p>';
+          <span class="poin-text">${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Bersih tanpa pelanggaran.</p>';
       } else if (activeTab === 'kesehatan') {
-        content = res.kesehatan.length ? res.kesehatan.map(k => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
-          <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-slate-400">(${esc(k.obat || '-')})</span></div>
-          <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(k.status)}">${esc(k.status)}</span>
-        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada riwayat UKS.</p>';
+        content = rKesehatan.length ? `<div class="timeline">${rKesehatan.map(k => `<div class="timeline-item">
+          <div><strong>${formatDateID(k.tanggal)}</strong> • ${esc(k.keluhan)} <span class="text-muted">(${esc(k.obat || '-')})</span></div>
+          <span class="badge ${badgeClass(k.status)}">${esc(k.status)}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada riwayat UKS.</p>';
       } else {
-        content = res.mutabaah.length ? res.mutabaah.map(m => `<div class="py-2 border-b border-slate-100 text-xs flex justify-between gap-2">
+        content = rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
           <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)}: ${esc(m.capaian)}</div>
-          <span class="font-bold text-brand-800">${esc(m.nilai || '-')}</span>
-        </div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">Belum ada mutaba\'ah.</p>';
+          <span class="font-bold text-brand">${esc(m.nilai || '-')}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada mutaba\'ah.</p>';
       }
 
       $('modalBody').innerHTML = `<div class="space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3 bg-slate-50 rounded-2xl p-4">
-          <div>
-            <h4 class="font-extrabold text-base text-slate-900">${esc(s.nama)}</h4>
-            <p class="text-xs text-slate-600">NIS: ${esc(s.nis || '-')} • Kamar ${esc(s.kamar)} • Kelas ${esc(s.kelas || '-')}</p>
-            <p class="text-xs text-slate-500 mt-0.5">Wali: ${esc(s.nama_wali || '-')} • ${esc(s.no_wa_wali || '-')}</p>
+        <div class="profile-hero">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="avatar" style="width:46px;height:46px;font-size:14px">${esc(initials(s.nama))}</div>
+            <div class="min-w-0">
+              <h4>${esc(s.nama)}</h4>
+              <p>NIS: ${esc(s.nis || '-')} • Kamar ${esc(s.kamar)} • Kelas ${esc(s.kelas || '-')}</p>
+              <p>Wali: ${esc(s.nama_wali || '-')} • ${esc(s.no_wa_wali || '-')}</p>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${badgeClass(sum.sp_status)}">${esc(sum.sp_status)}</span>
-            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1">${ICONS.wa}<span>Kirim Ringkasan</span></a>` : ''}
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="badge ${badgeClass(sum.sp_status)}">${esc(sum.sp_status)}</span>
+            ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="btn btn-sm btn-wa">${ICONS.wa}<span>Kirim Ringkasan</span></a>` : ''}
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          <div class="p-3 rounded-xl bg-emerald-50"><div class="text-lg font-extrabold text-emerald-800">${sum.pct_hadir}%</div><div class="text-[10px] font-bold text-emerald-700">KEHADIRAN</div></div>
-          <div class="p-3 rounded-xl bg-sky-50"><div class="text-lg font-extrabold text-sky-800">${sum.total_izin}</div><div class="text-[10px] font-bold text-sky-700">IZIN (${sum.total_terlambat} telat)</div></div>
-          <div class="p-3 rounded-xl bg-rose-50"><div class="text-lg font-extrabold text-rose-800">${sum.total_poin}</div><div class="text-[10px] font-bold text-rose-700">POIN (${sum.total_pelanggaran} kasus)</div></div>
-          <div class="p-3 rounded-xl bg-amber-50"><div class="text-lg font-extrabold text-amber-800">${sum.total_sakit}</div><div class="text-[10px] font-bold text-amber-700">REKAM UKS</div></div>
+        <div class="stat-grid">
+          <div class="stat-tile st-emerald"><div class="val">${esc(sum.pct_hadir)}%</div><div class="lbl">Kehadiran</div></div>
+          <div class="stat-tile st-sky"><div class="val">${esc(sum.total_izin)}</div><div class="lbl">Izin (${esc(sum.total_terlambat)} telat)</div></div>
+          <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran)} kasus)</div></div>
+          <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit)}</div><div class="lbl">Rekam UKS</div></div>
         </div>
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 pb-2">
-          ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id,lbl]) =>
-            `<button data-ptab="${id}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${activeTab === id ? 'bg-brand-800 text-white' : 'bg-slate-100 text-slate-600'}">${lbl}</button>`
+        <div class="tabs">
+          ${[['absensi','Absensi'],['perizinan','Perizinan'],['pelanggaran','Pelanggaran'],['kesehatan','UKS'],['mutabaah',"Mutaba'ah"]].map(([id, lbl]) =>
+            `<button data-ptab="${id}" class="tab ${activeTab === id ? 'active' : ''}">${lbl}</button>`
           ).join('')}
         </div>
         <div>${content}</div>
@@ -1487,22 +2834,22 @@
   async function renderRekap() {
     const main = $('mainContent');
     main.innerHTML = `<div class="space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 grid sm:grid-cols-4 gap-3 items-end">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari Tanggal</label>
-          <input id="rkMulai" type="date" value="${monthStartISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <div class="card toolbar-card cols-4">
+        <div class="field">
+          <label class="label" for="rkMulai">Dari Tanggal</label>
+          <input id="rkMulai" type="date" value="${monthStartISO()}" class="input">
         </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai Tanggal</label>
-          <input id="rkSelesai" type="date" value="${todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label" for="rkSelesai">Sampai Tanggal</label>
+          <input id="rkSelesai" type="date" value="${todayISO()}" class="input">
         </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Kamar</label>
-          <select id="rkKamar" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${roomOptions(true)}</select>
+        <div class="field">
+          <label class="label" for="rkKamar">Kamar</label>
+          <select id="rkKamar" class="select">${roomOptions(true)}</select>
         </div>
-        <div class="flex gap-2">
-          <button id="rkLoad" class="flex-1 py-2 rounded-xl bg-brand-800 text-white text-sm font-bold">Muat</button>
-          <button id="rkCsv" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">CSV</button>
+        <div class="toolbar-actions" style="grid-column:span 2;justify-content:flex-end">
+          <button id="rkCsv" class="btn btn-ghost">Export CSV</button>
+          <button id="rkLoad" class="btn btn-primary">Muat Rekap</button>
         </div>
       </div>
       <div id="rkTableWrap">${loadingCard()}</div>
@@ -1517,41 +2864,43 @@
       state.cache.rekap = res.data || [];
       if (!state.cache.rekap.length) { $('rkTableWrap').innerHTML = emptyState('Belum ada data pada rentang ini.'); return; }
 
-      $('rkTableWrap').innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-        <table class="w-full text-xs text-left whitespace-nowrap">
-          <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
-            <tr>
-              <th class="px-3 py-3 font-bold">Santri</th>
-              <th class="px-3 py-3 font-bold">Kamar</th>
-              <th class="px-2 py-3 font-bold text-center">H</th>
-              <th class="px-2 py-3 font-bold text-center">I</th>
-              <th class="px-2 py-3 font-bold text-center">S</th>
-              <th class="px-2 py-3 font-bold text-center">A</th>
-              <th class="px-2 py-3 font-bold text-center">%</th>
-              <th class="px-2 py-3 font-bold text-center">Izin(Telat)</th>
-              <th class="px-2 py-3 font-bold text-center">Poin</th>
-              <th class="px-2 py-3 font-bold text-center">SP</th>
-              <th class="px-2 py-3 font-bold text-center">UKS</th>
-              <th class="px-2 py-3 font-bold text-center">Mtb</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${state.cache.rekap.map(r => `<tr class="hover:bg-slate-50">
-              <td class="px-3 py-2.5 font-bold text-slate-900">${esc(r.nama)}</td>
-              <td class="px-3 py-2.5 text-slate-600">${esc(r.kamar)}</td>
-              <td class="px-2 py-2.5 text-center text-emerald-700 font-semibold">${r.hadir}</td>
-              <td class="px-2 py-2.5 text-center text-sky-700">${r.izin_abs}</td>
-              <td class="px-2 py-2.5 text-center text-amber-700">${r.sakit_abs}</td>
-              <td class="px-2 py-2.5 text-center text-rose-700 font-semibold">${r.alpa_abs}</td>
-              <td class="px-2 py-2.5 text-center font-bold">${r.pct_hadir}%</td>
-              <td class="px-2 py-2.5 text-center">${r.total_izin} (${r.total_terlambat})</td>
-              <td class="px-2 py-2.5 text-center font-bold ${r.total_poin > 0 ? 'text-rose-700' : 'text-slate-500'}">${r.total_poin}</td>
-              <td class="px-2 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(r.sp_status)}">${esc(r.sp_status)}</span></td>
-              <td class="px-2 py-2.5 text-center">${r.total_sakit}</td>
-              <td class="px-2 py-2.5 text-center">${r.total_mutabaah}</td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
+      $('rkTableWrap').innerHTML = `<div class="card table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Santri</th>
+                <th>Kamar</th>
+                <th class="num">H</th>
+                <th class="num">I</th>
+                <th class="num">S</th>
+                <th class="num">A</th>
+                <th class="num">%</th>
+                <th class="num">Izin (Telat)</th>
+                <th class="num">Poin</th>
+                <th class="num">SP</th>
+                <th class="num">UKS</th>
+                <th class="num">Mtb</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.cache.rekap.map(r => `<tr>
+                <td class="cell-name">${esc(r.nama)}</td>
+                <td>${esc(r.kamar)}</td>
+                <td class="num cell-good">${esc(r.hadir)}</td>
+                <td class="num cell-sky">${esc(r.izin_abs)}</td>
+                <td class="num cell-amber">${esc(r.sakit_abs)}</td>
+                <td class="num cell-rose">${esc(r.alpa_abs)}</td>
+                <td class="num cell-strong">${esc(r.pct_hadir)}%</td>
+                <td class="num">${esc(r.total_izin)} (${esc(r.total_terlambat)})</td>
+                <td class="num cell-strong" style="color:${r.total_poin > 0 ? '#be123c' : 'var(--muted)'}">${esc(r.total_poin)}</td>
+                <td class="num"><span class="badge ${badgeClass(r.sp_status)}">${esc(r.sp_status)}</span></td>
+                <td class="num">${esc(r.total_sakit)}</td>
+                <td class="num">${esc(r.total_mutabaah)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
       </div>`;
     };
 
@@ -1574,48 +2923,82 @@
     const isAdmin = state.user.role === 'admin';
     const isMgr = ['admin', 'pengasuh'].includes(state.user.role);
 
-    main.innerHTML = `<div class="space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 max-w-xl">
-        <h3 class="font-extrabold text-sm text-slate-900 mb-3">Ganti Password Akun</h3>
-        <form id="fChPass" class="space-y-3">
-          <input name="old_password" type="password" required placeholder="Password lama" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-          <input name="new_password" type="password" required minlength="6" placeholder="Password baru (min. 6 karakter)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-800 text-white text-xs font-bold">Simpan Password Baru</button>
-        </form>
+    main.innerHTML = `<div class="settings-grid">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-group">
+            <span class="card-ico">${ICONS.logout}</span>
+            <div>
+              <h3 class="card-title">Ganti Password Akun</h3>
+              <p class="card-desc">Perbarui kata sandi untuk akun @${esc(state.user.username || '-')}</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="fChPass" class="form-stack">
+            <div class="field">
+              <label class="label">Password Lama</label>
+              <input name="old_password" type="password" required placeholder="Password lama" class="input">
+            </div>
+            <div class="field">
+              <label class="label">Password Baru</label>
+              <input name="new_password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="input">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Password Baru</button>
+          </form>
+        </div>
       </div>
 
       ${isAdmin ? `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 max-w-2xl">
-        <h3 class="font-extrabold text-sm text-slate-900 mb-3">Konfigurasi Sistem</h3>
-        <form id="fCfg" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Pesantren</label>
-            <input name="nama_pesantren" value="${esc(state.config.nama_pesantren || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-group">
+            <span class="card-ico">${ICONS.pengaturan}</span>
+            <div>
+              <h3 class="card-title">Konfigurasi Sistem</h3>
+              <p class="card-desc">Identitas pesantren, kegiatan, dan ambang poin SP</p>
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Daftar Kegiatan Absensi (pisahkan koma)</label>
-            <textarea name="kegiatan_list" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">${esc(state.config.kegiatan_list || '')}</textarea>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 1</label><input name="poin_sp1" type="number" value="${esc(state.config.poin_sp1 || 25)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 2</label><input name="poin_sp2" type="number" value="${esc(state.config.poin_sp2 || 50)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-            <div><label class="block text-xs font-bold text-slate-600 mb-1">Ambang SP 3</label><input name="poin_sp3" type="number" value="${esc(state.config.poin_sp3 || 100)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="block text-xs font-bold text-slate-600 mb-1">TTL Sesi Login (jam)</label><input name="token_ttl_hours" type="number" value="${esc(state.config.token_ttl_hours || 24)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-            <div><label class="block text-xs font-bold text-slate-600 mb-1">Folder ID Google Drive</label><input name="drive_folder_id" value="${esc(state.config.drive_folder_id || '')}" placeholder="Otomatis jika kosong" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-          </div>
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-800 text-white text-xs font-bold">Simpan Konfigurasi</button>
-        </form>
+        </div>
+        <div class="card-body">
+          <form id="fCfg" class="form-stack">
+            <div class="field">
+              <label class="label">Nama Pesantren</label>
+              <input name="nama_pesantren" value="${esc(state.config.nama_pesantren || '')}" class="input">
+            </div>
+            <div class="field">
+              <label class="label">Daftar Kegiatan Absensi (pisahkan koma)</label>
+              <textarea name="kegiatan_list" rows="2" class="textarea">${esc(state.config.kegiatan_list || '')}</textarea>
+            </div>
+            <div class="form-grid-3">
+              <div class="field"><label class="label">Ambang SP 1</label><input name="poin_sp1" type="number" value="${esc(state.config.poin_sp1 || 25)}" class="input"></div>
+              <div class="field"><label class="label">Ambang SP 2</label><input name="poin_sp2" type="number" value="${esc(state.config.poin_sp2 || 50)}" class="input"></div>
+              <div class="field"><label class="label">Ambang SP 3</label><input name="poin_sp3" type="number" value="${esc(state.config.poin_sp3 || 100)}" class="input"></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label class="label">TTL Sesi Login (jam)</label><input name="token_ttl_hours" type="number" value="${esc(state.config.token_ttl_hours || 24)}" class="input"></div>
+              <div class="field"><label class="label">Folder ID Google Drive</label><input name="drive_folder_id" value="${esc(state.config.drive_folder_id || '')}" placeholder="Otomatis jika kosong" class="input"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Konfigurasi</button>
+          </form>
+        </div>
       </div>` : ''}
 
       ${isMgr ? `
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-sm text-slate-900">Manajemen Pengguna</h3>
-          ${isAdmin ? `<button id="btnAddUser" class="px-3 py-1.5 rounded-xl bg-brand-800 text-white text-xs font-bold">+ Tambah User</button>` : ''}
+      <div class="card span-all">
+        <div class="card-head">
+          <div class="card-title-group">
+            <span class="card-ico">${ICONS.santri}</span>
+            <div>
+              <h3 class="card-title">Manajemen Pengguna</h3>
+              <p class="card-desc">Akun musyrif, pengasuh, dan admin</p>
+            </div>
+          </div>
+          ${isAdmin ? `<button id="btnAddUser" class="btn btn-sm btn-primary">+ Tambah User</button>` : ''}
         </div>
-        <div id="userListWrap">${loadingCard()}</div>
+        <div class="card-body">
+          <div id="userListWrap">${loadingCard()}</div>
+        </div>
       </div>` : ''}
     </div>`;
 
@@ -1650,15 +3033,18 @@
         const res = await api('getUsers');
         if (!res.ok) { $('userListWrap').innerHTML = emptyState(res.error); return; }
         state.cache.users = res.data || [];
-        $('userListWrap').innerHTML = `<div class="divide-y divide-slate-100">${state.cache.users.map(u => `
-          <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-bold text-slate-900">${esc(u.nama)} <span class="font-normal text-slate-500">(@${esc(u.username)})</span></div>
-              <div class="text-slate-500 capitalize">${esc(u.role)} • Kamar: ${esc(u.kamar_binaan || '*')} • Login terakhir: ${esc(u.last_login || '-')}</div>
+        $('userListWrap').innerHTML = `<div>${state.cache.users.map(u => `
+          <div class="user-row">
+            <div class="user-info">
+              <div class="avatar avatar-sm">${esc(initials(u.nama))}</div>
+              <div class="min-w-0">
+                <div class="user-name">${esc(u.nama)} <span>(@${esc(u.username)})</span></div>
+                <div class="user-meta">${esc(u.role)} • Kamar: ${esc(u.kamar_binaan || '*')} • Login terakhir: ${esc(u.last_login || '-')}</div>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass(u.status)}">${esc(u.status)}</span>
-              ${isAdmin ? `<button data-u-edit="${esc(u.id_user)}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>` : ''}
+            <div class="flex items-center gap-1-5">
+              <span class="badge ${badgeClass(u.status)}">${esc(u.status)}</span>
+              ${isAdmin ? `<button data-u-edit="${esc(u.id_user)}" class="btn btn-xs btn-ghost">Edit</button>` : ''}
             </div>
           </div>`).join('')}</div>`;
         if (isAdmin) {
@@ -1677,36 +3063,53 @@
 
   function openUserModal(existing, onDone) {
     openModal(existing ? 'Edit Pengguna' : 'Tambah Pengguna Baru', `
-      <form id="fUsr" class="space-y-3">
-        <div><label class="block text-xs font-bold text-slate-600 mb-1">Nama *</label><input name="nama" required value="${esc(existing?.nama || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-        <div class="grid grid-cols-2 gap-2">
-          <div><label class="block text-xs font-bold text-slate-600 mb-1">Username *</label><input name="username" required value="${esc(existing?.username || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-          <div><label class="block text-xs font-bold text-slate-600 mb-1">Role</label>
-            <select name="role" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+      <form id="fUsr" class="form-stack">
+        <div class="field">
+          <label class="label">Nama *</label>
+          <input name="nama" required value="${esc(existing?.nama || '')}" class="input">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Username *</label>
+            <input name="username" required value="${esc(existing?.username || '')}" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Role</label>
+            <select name="role" class="select">
               ${['musyrif','pengasuh','admin'].map(r => `<option ${(existing?.role || 'musyrif') === r ? 'selected' : ''}>${r}</option>`).join('')}
             </select>
           </div>
         </div>
-        <div><label class="block text-xs font-bold text-slate-600 mb-1">Kamar Binaan (pisah koma, atau * untuk semua)</label><input name="kamar_binaan" value="${esc(existing?.kamar_binaan || '')}" placeholder="Al-Farabi, Ibnu Sina" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-        <div class="grid grid-cols-2 gap-2">
-          <div><label class="block text-xs font-bold text-slate-600 mb-1">${existing ? 'Reset Password (opsional)' : 'Password Awal *'}</label><input name="password" type="password" ${existing ? '' : 'required minlength="6"'} class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></div>
-          <div><label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
-            <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <div class="field">
+          <label class="label">Kamar Binaan (pisah koma, atau * untuk semua)</label>
+          <input name="kamar_binaan" value="${esc(existing?.kamar_binaan || '')}" placeholder="Al-Farabi, Ibnu Sina" class="input">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">${existing ? 'Reset Password (opsional)' : 'Password Awal *'}</label>
+            <input name="password" type="password" ${existing ? '' : 'required minlength="6"'} class="input">
+          </div>
+          <div class="field">
+            <label class="label">Status</label>
+            <select name="status" class="select">
               <option ${(existing?.status || 'Aktif') === 'Aktif' ? 'selected' : ''}>Aktif</option>
               <option ${existing?.status === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 text-white font-bold text-sm">Simpan User</button>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan User</button>
       </form>`, {
       onMount: body => {
         const f = body.querySelector('#fUsr');
         f.onsubmit = async e => {
           e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
           const fd = new FormData(f);
           const payload = Object.fromEntries(fd.entries());
           if (existing) payload.id_user = existing.id_user;
           const r = await api('saveUser', payload);
+          setLoadingBtn(btn, false);
           if (r.ok) { closeModal(); toast('Pengguna tersimpan.', 'success'); onDone(); }
           else toast(r.error, 'error');
         };
@@ -1716,6 +3119,21 @@
 
   /* ==================== BOOT ==================== */
   document.addEventListener('DOMContentLoaded', async () => {
+    if ($('loginYear')) $('loginYear').textContent = new Date().getFullYear();
+    if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
+
+    const togglePass = $('togglePassBtn');
+    if (togglePass) {
+      togglePass.innerHTML = ICONS.eye;
+      togglePass.onclick = () => {
+        const inp = $('loginPass');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        togglePass.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+        inp.focus();
+      };
+    }
+
     $('loginForm').onsubmit = async e => {
       e.preventDefault();
       const btn = $('loginBtn');
@@ -1736,6 +3154,13 @@
     document.querySelectorAll('[data-close-modal]').forEach(el => { el.onclick = closeModal; });
     document.querySelectorAll('[data-close-drawer]').forEach(el => { el.onclick = () => $('moreDrawer').classList.add('hidden'); });
     $('menuDrawerBtn').onclick = () => $('moreDrawer').classList.remove('hidden');
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        $('moreDrawer').classList.add('hidden');
+      }
+    });
 
     document.querySelectorAll('[data-global="sync"]').forEach(el => {
       el.onclick = async () => {
