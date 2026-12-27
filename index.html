@@ -1391,6 +1391,7 @@
     rekap: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
     pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
     penghargaan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 6H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3"/></svg>',
+    pdf: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
     refresh: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg>',
     sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
     logout: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>',
@@ -1483,6 +1484,13 @@
     const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()] || '';
     const bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
     return `${hari}, ${p[2]} ${bln[p[1] - 1]} ${p[0]}`;
+  };
+  const formatDateTimeID = d => {
+    const dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return '-';
+    const pad = n => String(n).padStart(2, '0');
+    const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return `${dt.getDate()} ${bln[dt.getMonth()]} ${dt.getFullYear()}, ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
   };
   const initials = name => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
   const formatWa = raw => {
@@ -3282,6 +3290,7 @@
           <select id="rkKamar" class="select">${roomOptions(true)}</select>
         </div>
         <div class="toolbar-actions" style="grid-column:span 2;justify-content:flex-end">
+          <button id="rkPdf" class="btn btn-dark">${ICONS.pdf}<span>Download PDF</span></button>
           <button id="rkCsv" class="btn btn-ghost">Export CSV</button>
           <button id="rkLoad" class="btn btn-primary">Muat Rekap</button>
         </div>
@@ -3299,6 +3308,7 @@
       if (navId !== state.navId) return;
       if (!res.ok) { $('rkTableWrap').innerHTML = emptyState(res.error); return; }
       state.cache.rekap = res.data || [];
+      state.cache.rekapMeta = { tgl_mulai: $('rkMulai').value, tgl_selesai: $('rkSelesai').value, kamar: $('rkKamar').value };
       if (!state.cache.rekap.length) { $('rkTableWrap').innerHTML = emptyState('Belum ada data pada rentang ini.'); return; }
 
       $('rkTableWrap').innerHTML = `<div class="card table-card">
@@ -3318,6 +3328,7 @@
                 <th class="num">SP</th>
                 <th class="num">UKS</th>
                 <th class="num">Mtb</th>
+                <th class="num">Pgh</th>
               </tr>
             </thead>
             <tbody>
@@ -3334,6 +3345,7 @@
                 <td class="num"><span class="badge ${badgeClass(r.sp_status)}">${esc(r.sp_status)}</span></td>
                 <td class="num">${esc(r.total_sakit)}</td>
                 <td class="num">${esc(r.total_mutabaah)}</td>
+                <td class="num">${esc(r.total_penghargaan ?? 0)}</td>
               </tr>`).join('')}
             </tbody>
           </table>
@@ -3346,10 +3358,46 @@
       if (!state.cache.rekap.length) return toast('Tidak ada data untuk diekspor.', 'info');
       exportCSV(
         `rekap_musyrif_${$('rkMulai').value}_${$('rkSelesai').value}.csv`,
-        ['NIS','Nama','Kamar','Kelas','Hadir','Izin','Sakit','Alpa','Persen Hadir','Total Izin','Terlambat','Kasus Pelanggaran','Total Poin','Status SP','UKS','Mutabaah'],
-        state.cache.rekap.map(r => [r.nis,r.nama,r.kamar,r.kelas,r.hadir,r.izin_abs,r.sakit_abs,r.alpa_abs,r.pct_hadir+'%',r.total_izin,r.total_terlambat,r.total_pelanggaran,r.total_poin,r.sp_status,r.total_sakit,r.total_mutabaah])
+        ['NIS','Nama','Kamar','Kelas','Hadir','Izin','Sakit','Alpa','Persen Hadir','Total Izin','Terlambat','Kasus Pelanggaran','Total Poin','Status SP','UKS','Mutabaah','Penghargaan'],
+        state.cache.rekap.map(r => [r.nis,r.nama,r.kamar,r.kelas,r.hadir,r.izin_abs,r.sakit_abs,r.alpa_abs,r.pct_hadir+'%',r.total_izin,r.total_terlambat,r.total_pelanggaran,r.total_poin,r.sp_status,r.total_sakit,r.total_mutabaah,r.total_penghargaan ?? 0])
       );
       toast('File CSV diunduh.', 'success');
+    };
+    $('rkPdf').onclick = async () => {
+      const btn = $('rkPdf');
+      if (btn.disabled) return;
+      const params = { tgl_mulai: $('rkMulai').value, tgl_selesai: $('rkSelesai').value, kamar: $('rkKamar').value };
+      const meta = state.cache.rekapMeta;
+      const same = meta && meta.tgl_mulai === params.tgl_mulai && meta.tgl_selesai === params.tgl_selesai && meta.kamar === params.kamar;
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.classList.add('is-loading');
+      btn.innerHTML = `${ICONS.pdf}<span>Menyiapkan PDF...</span>`;
+      try {
+        let rows = same ? state.cache.rekap : null;
+        if (!rows) {
+          const res = await api('getRekap', params, { noCache: true });
+          if (!res.ok) { toast(res.error || 'Gagal memuat data rekap.', 'error'); return; }
+          rows = res.data || [];
+          state.cache.rekap = rows;
+          state.cache.rekapMeta = params;
+        }
+        await downloadRekapPDF({
+          rows,
+          tglMulai: params.tgl_mulai,
+          tglSelesai: params.tgl_selesai,
+          kamar: params.kamar,
+          namaPesantren: state.config.nama_pesantren || 'SIM Musyrif Terpadu',
+          userName: state.user ? state.user.nama : '-'
+        });
+        toast('Laporan PDF berhasil diunduh.', 'success');
+      } catch (err) {
+        toast('Gagal membuat PDF: ' + (err.message || err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('is-loading');
+        btn.innerHTML = orig;
+      }
     };
     load();
   }
@@ -3555,6 +3603,412 @@
         };
       }
     });
+  }
+
+  /* ==================== PDF REPORT ==================== */
+  const PDF_HELV = {
+    ' ':278,'!':278,'"':355,'#':556,'$':556,'%':889,'&':667,"'":191,'(':333,')':333,'*':389,'+':584,',':278,'-':333,'.':278,'/':278,
+    ':':278,';':278,'<':584,'=':584,'>':584,'?':556,'@':1015,
+    'A':667,'B':667,'C':722,'D':722,'E':667,'F':611,'G':778,'H':722,'I':278,'J':500,'K':667,'L':556,'M':833,'N':722,'O':778,'P':667,'Q':778,'R':722,'S':667,'T':611,'U':722,'V':667,'W':944,'X':667,'Y':667,'Z':611,
+    '[':278,'\\':278,']':278,'^':469,'_':556,'`':333,
+    'a':556,'b':556,'c':500,'d':556,'e':556,'f':278,'g':556,'h':556,'i':222,'j':222,'k':500,'l':222,'m':833,'n':556,'o':556,'p':556,'q':556,'r':333,'s':500,'t':278,'u':556,'v':500,'w':722,'x':500,'y':500,'z':500,
+    '{':334,'|':260,'}':334,'~':584
+  };
+  for (let d = 0; d <= 9; d++) PDF_HELV[String(d)] = 556;
+
+  function pdfClean(v) {
+    return String(v ?? '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+      .replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...')
+      .replace(/[^\x20-\x7E]/g, '');
+  }
+  function pdfEscape(v) {
+    return v.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  }
+  function pdfRgb(hex) {
+    let h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const r = (parseInt(h.slice(0, 2), 16) || 0) / 255;
+    const g = (parseInt(h.slice(2, 4), 16) || 0) / 255;
+    const b = (parseInt(h.slice(4, 6), 16) || 0) / 255;
+    return `${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)}`;
+  }
+  function pdfTextWidth(str, size, bold) {
+    const s = pdfClean(str);
+    let units = 0;
+    for (let i = 0; i < s.length; i++) {
+      const w = PDF_HELV[s[i]];
+      units += (typeof w === 'number' ? w : 556);
+    }
+    return (units / 1000) * size * (bold ? 1.045 : 1);
+  }
+  function pdfTruncate(str, maxW, size, bold) {
+    const s = pdfClean(str);
+    if (pdfTextWidth(s, size, bold) <= maxW) return s;
+    const ellW = pdfTextWidth('...', size, bold);
+    let lo = 0, hi = s.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (pdfTextWidth(s.slice(0, mid), size, bold) + ellW <= maxW) lo = mid;
+      else hi = mid - 1;
+    }
+    return s.slice(0, lo).trimEnd() + '...';
+  }
+
+  class PdfDoc {
+    constructor() {
+      this.W = 841.89;
+      this.H = 595.28;
+      this.pages = [];
+      this.ops = null;
+    }
+    addPage() {
+      this.ops = [];
+      this.pages.push(this.ops);
+      return this;
+    }
+    cmd(s) { this.ops.push(s); }
+    text(str, x, yTop, opts = {}) {
+      const size = opts.size || 9;
+      const bold = !!opts.bold;
+      const color = opts.color || '#0b1f17';
+      const align = opts.align || 'left';
+      let s = pdfClean(str);
+      if (opts.maxWidth && pdfTextWidth(s, size, bold) > opts.maxWidth) {
+        s = pdfTruncate(s, opts.maxWidth, size, bold);
+      }
+      const width = pdfTextWidth(s, size, bold);
+      let tx = x;
+      if (align === 'center') tx = x - width / 2;
+      else if (align === 'right') tx = x - width;
+      const y = this.H - yTop;
+      this.cmd(`BT /${bold ? 'F2' : 'F1'} ${size.toFixed(2)} Tf ${pdfRgb(color)} rg 1 0 0 1 ${tx.toFixed(2)} ${y.toFixed(2)} Tm (${pdfEscape(s)}) Tj ET`);
+      return width;
+    }
+    rect(x, yTop, w, h, opts = {}) {
+      let pre = '';
+      if (opts.fill) pre += `${pdfRgb(opts.fill)} rg `;
+      if (opts.stroke) pre += `${pdfRgb(opts.stroke)} RG ${(opts.lineWidth || 0.75).toFixed(2)} w `;
+      const y = this.H - yTop - h;
+      const op = opts.fill && opts.stroke ? 'B' : opts.fill ? 'f' : 'S';
+      this.cmd(`${pre}${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${op}`);
+    }
+    roundRect(x, yTop, w, h, r, opts = {}) {
+      r = Math.max(0, Math.min(r, w / 2, h / 2));
+      const y0 = this.H - yTop - h;
+      const x1 = x + w, y1 = y0 + h;
+      const k = 0.5522847498 * r;
+      let p = `${(x + r).toFixed(2)} ${y0.toFixed(2)} m `;
+      p += `${(x1 - r).toFixed(2)} ${y0.toFixed(2)} l `;
+      p += `${x1.toFixed(2)} ${y0.toFixed(2)} ${x1.toFixed(2)} ${(y0 + r - k).toFixed(2)} ${x1.toFixed(2)} ${(y0 + r).toFixed(2)} c `;
+      p += `${x1.toFixed(2)} ${(y1 - r).toFixed(2)} l `;
+      p += `${x1.toFixed(2)} ${(y1 - r + k).toFixed(2)} ${(x1 - r + k).toFixed(2)} ${y1.toFixed(2)} ${(x1 - r).toFixed(2)} ${y1.toFixed(2)} c `;
+      p += `${(x + r).toFixed(2)} ${y1.toFixed(2)} l `;
+      p += `${(x + r - k).toFixed(2)} ${y1.toFixed(2)} ${x.toFixed(2)} ${(y1 - r + k).toFixed(2)} ${x.toFixed(2)} ${(y1 - r).toFixed(2)} c `;
+      p += `${x.toFixed(2)} ${(y0 + r).toFixed(2)} l `;
+      p += `${x.toFixed(2)} ${(y0 + r - k).toFixed(2)} ${(x + r - k).toFixed(2)} ${y0.toFixed(2)} ${(x + r).toFixed(2)} ${y0.toFixed(2)} c h`;
+      let pre = '';
+      if (opts.fill) pre += `${pdfRgb(opts.fill)} rg `;
+      if (opts.stroke) pre += `${pdfRgb(opts.stroke)} RG ${(opts.lineWidth || 0.75).toFixed(2)} w `;
+      const op = opts.fill && opts.stroke ? 'B' : opts.fill ? 'f' : 'S';
+      this.cmd(`${pre}${p} ${op}`);
+    }
+    line(x1, y1Top, x2, y2Top, opts = {}) {
+      const y1 = this.H - y1Top, y2 = this.H - y2Top;
+      this.cmd(`${pdfRgb(opts.color || '#e2ece7')} RG ${(opts.width || 0.75).toFixed(2)} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+    }
+    circle(cx, cyTop, r, opts = {}) {
+      const cy = this.H - cyTop;
+      const k = 0.5522847498 * r;
+      let p = `${(cx + r).toFixed(2)} ${cy.toFixed(2)} m `;
+      p += `${(cx + r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx + k).toFixed(2)} ${(cy + r).toFixed(2)} ${cx.toFixed(2)} ${(cy + r).toFixed(2)} c `;
+      p += `${(cx - k).toFixed(2)} ${(cy + r).toFixed(2)} ${(cx - r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx - r).toFixed(2)} ${cy.toFixed(2)} c `;
+      p += `${(cx - r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx - k).toFixed(2)} ${(cy - r).toFixed(2)} ${cx.toFixed(2)} ${(cy - r).toFixed(2)} c `;
+      p += `${(cx + k).toFixed(2)} ${(cy - r).toFixed(2)} ${(cx + r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx + r).toFixed(2)} ${cy.toFixed(2)} c h`;
+      let pre = '';
+      if (opts.fill) pre += `${pdfRgb(opts.fill)} rg `;
+      if (opts.stroke) pre += `${pdfRgb(opts.stroke)} RG ${(opts.lineWidth || 0.75).toFixed(2)} w `;
+      const op = opts.fill && opts.stroke ? 'B' : opts.fill ? 'f' : 'S';
+      this.cmd(`${pre}${p} ${op}`);
+    }
+    build() {
+      const total = this.pages.length;
+      const objects = [];
+      const firstPageObj = 6;
+      const kids = [];
+      for (let i = 0; i < total; i++) {
+        const contentId = firstPageObj + i * 2;
+        const pageId = contentId + 1;
+        kids.push(pageId + ' 0 R');
+        const content = this.pages[i].join('\n');
+        objects[contentId] = `<< /Length ${content.length} >>\nstream\n${content}\nendstream`;
+        objects[pageId] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W.toFixed(2)} ${this.H.toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`;
+      }
+      objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+      objects[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${total} >>`;
+      objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+      objects[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+      objects[5] = '<< /Title (Laporan Rekap Kepengasuhan Santri) /Creator (SIM Musyrif Terpadu) /Producer (SIM Musyrif Terpadu) >>';
+      const maxId = 5 + total * 2;
+      let out = '%PDF-1.4\n';
+      const offsets = [];
+      for (let i = 1; i <= maxId; i++) {
+        offsets[i] = out.length;
+        out += `${i} 0 obj\n${objects[i]}\nendobj\n`;
+      }
+      const xrefPos = out.length;
+      out += `xref\n0 ${maxId + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= maxId; i++) {
+        out += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      out += `trailer\n<< /Size ${maxId + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      return out;
+    }
+  }
+
+  function buildRekapPdf(opts) {
+    const rowsSafe = Array.isArray(opts.rows) ? opts.rows : [];
+    const tglMulai = opts.tglMulai || '';
+    const tglSelesai = opts.tglSelesai || '';
+    const kamar = opts.kamar || '';
+    const namaPesantren = opts.namaPesantren || 'SIM Musyrif Terpadu';
+    const userName = opts.userName || '-';
+    const doc = new PdfDoc();
+    const W = doc.W, H = doc.H, M = 30;
+    const contentW = W - M * 2;
+    const printDate = formatDateTimeID(new Date());
+    const period = `${formatDateID(tglMulai)} - ${formatDateID(tglSelesai)}`;
+    const roomLabel = kamar ? `Kamar ${kamar}` : 'Semua Kamar';
+
+    const t = { hadir: 0, izin: 0, sakit: 0, alpa: 0, totalIzin: 0, terlambat: 0, poin: 0, pelanggaran: 0, uks: 0, mtb: 0, pgh: 0 };
+    rowsSafe.forEach(r => {
+      t.hadir += Number(r.hadir) || 0;
+      t.izin += Number(r.izin_abs) || 0;
+      t.sakit += Number(r.sakit_abs) || 0;
+      t.alpa += Number(r.alpa_abs) || 0;
+      t.totalIzin += Number(r.total_izin) || 0;
+      t.terlambat += Number(r.total_terlambat) || 0;
+      t.poin += Number(r.total_poin) || 0;
+      t.pelanggaran += Number(r.total_pelanggaran) || 0;
+      t.uks += Number(r.total_sakit) || 0;
+      t.mtb += Number(r.total_mutabaah) || 0;
+      t.pgh += Number(r.total_penghargaan) || 0;
+    });
+    const totalAbs = t.hadir + t.izin + t.sakit + t.alpa;
+    const pctOverall = totalAbs ? Math.round((t.hadir / totalAbs) * 100) : 0;
+    const roomCount = new Set(rowsSafe.map(r => r.kamar).filter(Boolean)).size;
+
+    const cols = [
+      { key: 'no', label: 'No', w: 26, align: 'center' },
+      { key: 'nama', label: 'Nama Santri', w: 290, align: 'left' },
+      { key: 'kamar', label: 'Kamar', w: 82, align: 'left' },
+      { key: 'hadir', label: 'H', w: 28, align: 'center' },
+      { key: 'izin', label: 'I', w: 26, align: 'center' },
+      { key: 'sakit', label: 'S', w: 26, align: 'center' },
+      { key: 'alpa', label: 'A', w: 26, align: 'center' },
+      { key: 'pct', label: '%', w: 44, align: 'center' },
+      { key: 'izinTelat', label: 'Izin (Telat)', w: 62, align: 'center' },
+      { key: 'poin', label: 'Poin', w: 36, align: 'center' },
+      { key: 'sp', label: 'SP', w: 46, align: 'center' },
+      { key: 'uks', label: 'UKS', w: 30, align: 'center' },
+      { key: 'mtb', label: 'Mtb', w: 30, align: 'center' },
+      { key: 'pgh', label: 'Pgh', w: 30, align: 'center' }
+    ];
+    const widthSum = cols.reduce((a, c) => a + c.w, 0);
+    const scale = contentW / widthSum;
+    let accX = M;
+    const xs = cols.map(c => {
+      c.w = c.w * scale;
+      const e = { x: accX, w: c.w };
+      accX += c.w;
+      return e;
+    });
+
+    const drawFullHeader = () => {
+      doc.rect(0, 0, W, 94, { fill: '#063a2c' });
+      doc.rect(0, 0, W, 4, { fill: '#10b981' });
+      doc.circle(W - 74, 8, 54, { stroke: '#0a4a38', lineWidth: 14 });
+      doc.circle(W - 74, 8, 72, { stroke: '#0b5642', lineWidth: 1 });
+      doc.circle(W - 206, 64, 24, { stroke: '#0a4a38', lineWidth: 1 });
+      doc.roundRect(M, 26, 42, 42, 12, { fill: '#12a878' });
+      doc.line(M + 12, 47, M + 19, 54, { color: '#ffffff', width: 3 });
+      doc.line(M + 19, 54, M + 31, 39, { color: '#ffffff', width: 3 });
+      doc.text(namaPesantren.toUpperCase(), M + 58, 34, { size: 8.5, bold: true, color: '#a7f3d0', maxWidth: 440 });
+      doc.text('Laporan Rekap Kepengasuhan Santri', M + 58, 58, { size: 20, bold: true, color: '#ffffff', maxWidth: 520 });
+      doc.text(`Periode ${period}  •  ${roomLabel}`, M + 58, 77, { size: 9, color: '#c7ecdf', maxWidth: 520 });
+      doc.text(`Dicetak: ${printDate}`, W - M, 42, { size: 8.2, color: '#bfe8da', align: 'right', maxWidth: 210 });
+      doc.text(`Oleh: ${userName}`, W - M, 56, { size: 8.2, color: '#bfe8da', align: 'right', maxWidth: 210 });
+      doc.text('SIM Musyrif Terpadu', W - M, 70, { size: 7.6, color: '#8fd0b8', align: 'right', maxWidth: 210 });
+    };
+
+    const drawSummary = yTop => {
+      const gap = 10;
+      const cardW = (contentW - gap * 4) / 5;
+      const cardH = 54;
+      const cards = [
+        { label: 'Total Santri', value: String(rowsSafe.length), sub: `${roomCount} kamar`, color: '#0b6e52' },
+        { label: 'Kehadiran', value: `${pctOverall}%`, sub: `${t.hadir} hadir dari ${totalAbs}`, color: pctOverall >= 90 ? '#047857' : pctOverall >= 75 ? '#b45309' : '#be123c' },
+        { label: 'Izin / Terlambat', value: String(t.totalIzin), sub: `${t.terlambat} terlambat`, color: '#0369a1' },
+        { label: 'Poin Pelanggaran', value: String(t.poin), sub: `${t.pelanggaran} kasus`, color: t.poin > 0 ? '#be123c' : '#047857' },
+        { label: 'Penghargaan', value: String(t.pgh), sub: 'prestasi tercatat', color: '#b45309' }
+      ];
+      cards.forEach((c, i) => {
+        const x = M + i * (cardW + gap);
+        doc.roundRect(x, yTop, cardW, cardH, 8, { fill: '#f4faf7', stroke: '#dbeee5', lineWidth: 0.8 });
+        doc.text(c.label.toUpperCase(), x + 11, yTop + 16, { size: 6.6, bold: true, color: '#6b7f76', maxWidth: cardW - 22 });
+        doc.text(c.value, x + 11, yTop + 36, { size: 17, bold: true, color: c.color, maxWidth: cardW - 22 });
+        doc.text(c.sub, x + 11, yTop + 47, { size: 6.8, color: '#6b7f76', maxWidth: cardW - 22 });
+      });
+      return yTop + cardH;
+    };
+
+    const drawTableHeader = yTop => {
+      doc.rect(M, yTop, contentW, 22, { fill: '#0a5c45' });
+      cols.forEach((c, i) => {
+        const cx = xs[i].x;
+        if (c.align === 'left') doc.text(c.label.toUpperCase(), cx + 7, yTop + 14, { size: 6.6, bold: true, color: '#ffffff', maxWidth: c.w - 12 });
+        else doc.text(c.label.toUpperCase(), cx + c.w / 2, yTop + 14, { size: 6.6, bold: true, color: '#ffffff', align: 'center', maxWidth: c.w - 4 });
+      });
+      return yTop + 22;
+    };
+
+    const drawRow = (r, idx, yTop) => {
+      const rowH = 20;
+      if (idx % 2 === 1) doc.rect(M, yTop, contentW, rowH, { fill: '#f6faf8' });
+      doc.line(M, yTop + rowH, W - M, yTop + rowH, { color: '#e8f0ec', width: 0.6 });
+      const vals = {
+        no: idx + 1,
+        nama: r.nama || '-',
+        kamar: r.kamar || '-',
+        hadir: r.hadir ?? 0,
+        izin: r.izin_abs ?? 0,
+        sakit: r.sakit_abs ?? 0,
+        alpa: r.alpa_abs ?? 0,
+        pct: (r.pct_hadir ?? 0) + '%',
+        izinTelat: `${r.total_izin ?? 0} (${r.total_terlambat ?? 0})`,
+        poin: r.total_poin ?? 0,
+        uks: r.total_sakit ?? 0,
+        mtb: r.total_mutabaah ?? 0,
+        pgh: r.total_penghargaan ?? 0
+      };
+      cols.forEach((c, i) => {
+        const cx = xs[i].x;
+        const cy = yTop + 13.2;
+        if (c.key === 'sp') {
+          const sp = r.sp_status || 'Aman';
+          const palette = sp === 'SP 3' ? ['#ffecef', '#fbd0d8', '#be123c'] : sp === 'SP 2' ? ['#fff0e2', '#fbd5b5', '#c2410c'] : sp === 'SP 1' ? ['#fdf3df', '#f7e0b5', '#b45309'] : ['#e8f8ef', '#bfe9d3', '#047857'];
+          const tw = pdfTextWidth(sp, 6.8, true);
+          const pw = Math.min(c.w - 6, tw + 12);
+          const px = cx + (c.w - pw) / 2;
+          doc.roundRect(px, yTop + 4, pw, 12, 6, { fill: palette[0], stroke: palette[1], lineWidth: 0.6 });
+          doc.text(sp, cx + c.w / 2, yTop + 12.4, { size: 6.8, bold: true, color: palette[2], align: 'center' });
+        } else if (c.align === 'left') {
+          const isName = c.key === 'nama';
+          doc.text(String(vals[c.key]), cx + 7, cy, { size: isName ? 8.2 : 7.6, bold: isName, color: isName ? '#0b1f17' : '#33493f', maxWidth: c.w - 12 });
+        } else {
+          let color = '#33493f';
+          if (c.key === 'hadir') color = '#047857';
+          else if (c.key === 'izin') color = '#0369a1';
+          else if (c.key === 'sakit') color = '#b45309';
+          else if (c.key === 'alpa' && Number(vals.alpa) > 0) color = '#be123c';
+          else if (c.key === 'poin' && Number(vals.poin) > 0) color = '#be123c';
+          else if (c.key === 'pct') color = (r.pct_hadir ?? 0) >= 90 ? '#047857' : (r.pct_hadir ?? 0) >= 75 ? '#b45309' : '#be123c';
+          doc.text(String(vals[c.key]), cx + c.w / 2, cy, { size: 7.8, bold: ['hadir', 'pct', 'poin'].includes(c.key), color, align: 'center', maxWidth: c.w - 4 });
+        }
+      });
+      return yTop + rowH;
+    };
+
+    const drawTotalsRow = yTop => {
+      const rowH = 22;
+      doc.rect(M, yTop, contentW, rowH, { fill: '#eaf6f0' });
+      doc.line(M, yTop, W - M, yTop, { color: '#cfe6da', width: 0.8 });
+      doc.line(M, yTop + rowH, W - M, yTop + rowH, { color: '#cfe6da', width: 0.8 });
+      const vals = {
+        nama: `TOTAL (${rowsSafe.length} santri)`,
+        hadir: t.hadir, izin: t.izin, sakit: t.sakit, alpa: t.alpa,
+        pct: pctOverall + '%', izinTelat: `${t.totalIzin} (${t.terlambat})`,
+        poin: t.poin, uks: t.uks, mtb: t.mtb, pgh: t.pgh
+      };
+      cols.forEach((c, i) => {
+        if (['no', 'sp', 'kamar'].includes(c.key)) return;
+        const cx = xs[i].x;
+        const cy = yTop + 14.4;
+        if (c.align === 'left') doc.text(String(vals[c.key]), cx + 7, cy, { size: 8, bold: true, color: '#084a38', maxWidth: c.w - 12 });
+        else doc.text(String(vals[c.key]), cx + c.w / 2, cy, { size: 7.8, bold: true, color: '#084a38', align: 'center' });
+      });
+      return yTop + rowH;
+    };
+
+    doc.addPage();
+    drawFullHeader();
+    let y = drawSummary(108) + 14;
+    y = drawTableHeader(y);
+    const footerLimit = H - 44;
+
+    const addContinuation = () => {
+      doc.addPage();
+      doc.rect(0, 0, W, 40, { fill: '#063a2c' });
+      doc.rect(0, 0, W, 2.5, { fill: '#10b981' });
+      doc.roundRect(M, 9, 22, 22, 6, { fill: '#12a878' });
+      doc.line(M + 6, 20, M + 10, 24, { color: '#ffffff', width: 2 });
+      doc.line(M + 10, 24, M + 16, 15, { color: '#ffffff', width: 2 });
+      doc.text(namaPesantren, M + 32, 18, { size: 9, bold: true, color: '#ffffff', maxWidth: 420 });
+      doc.text(`Rekap Kepengasuhan Santri  •  ${period}  •  ${roomLabel}`, M + 32, 29, { size: 7.4, color: '#bfe8da', maxWidth: 560 });
+      doc.text('SIM Musyrif Terpadu', W - M, 25, { size: 7.5, color: '#9fd7c2', align: 'right' });
+      return drawTableHeader(52);
+    };
+
+    if (!rowsSafe.length) {
+      doc.roundRect(M, y + 8, contentW, 54, 8, { fill: '#f7faf9', stroke: '#e2ece7', lineWidth: 0.8 });
+      doc.text('Belum ada data rekap pada periode dan filter ini.', W / 2, y + 32, { size: 10, bold: true, color: '#6b7f76', align: 'center' });
+      doc.text('Ubah rentang tanggal atau pilih kamar lain, lalu muat ulang laporan.', W / 2, y + 46, { size: 8, color: '#849b90', align: 'center' });
+      y += 70;
+    } else {
+      rowsSafe.forEach((r, idx) => {
+        if (y + 20 > footerLimit) y = addContinuation();
+        y = drawRow(r, idx, y);
+      });
+      if (y + 24 > footerLimit) y = addContinuation();
+      y = drawTotalsRow(y);
+    }
+
+    const legend = "Keterangan: H = Hadir, I = Izin, S = Sakit, A = Alpa, SP = Surat Peringatan, UKS = Rekam Kesehatan, Mtb = Mutaba'ah, Pgh = Penghargaan.";
+    let noteY = y + 16;
+    if (noteY > H - 52) {
+      doc.addPage();
+      doc.rect(0, 0, W, 40, { fill: '#063a2c' });
+      doc.text(namaPesantren, M, 25, { size: 9, bold: true, color: '#ffffff', maxWidth: 500 });
+      noteY = 64;
+    }
+    doc.text(legend, M, noteY, { size: 7.2, color: '#6b7f76', maxWidth: contentW });
+    doc.text('Dokumen ini dihasilkan otomatis oleh SIM Musyrif Terpadu dan tidak memerlukan tanda tangan basah.', M, noteY + 12, { size: 7, color: '#8ba398', maxWidth: contentW });
+
+    const totalPages = doc.pages.length;
+    doc.pages.forEach((ops, idx) => {
+      doc.ops = ops;
+      const fy = H - 22;
+      doc.line(M, H - 36, W - M, H - 36, { color: '#e2ece7', width: 0.7 });
+      doc.text(`${namaPesantren} • SIM Musyrif Terpadu`, M, fy, { size: 7.2, color: '#6b7f76', maxWidth: 300 });
+      doc.text(`Dicetak ${printDate} oleh ${userName}`, W / 2, fy, { size: 7.2, color: '#6b7f76', align: 'center', maxWidth: 280 });
+      doc.text(`Halaman ${idx + 1} dari ${totalPages}`, W - M, fy, { size: 7.2, bold: true, color: '#0a5c45', align: 'right' });
+    });
+    return doc.build();
+  }
+
+  async function downloadRekapPDF(opts) {
+    const pdfText = buildRekapPdf(opts);
+    const blob = new Blob([pdfText], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safe = s => String(s || '').replace(/[^0-9A-Za-z_-]/g, '-');
+    a.href = url;
+    a.download = `Rekap_Santri_${safe(opts.tglMulai)}_${safe(opts.tglSelesai)}${opts.kamar ? '_' + safe(opts.kamar) : ''}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
   }
 
   /* ==================== BOOT ==================== */
