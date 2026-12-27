@@ -3284,7 +3284,6 @@
         <div class="toolbar-actions" style="grid-column:span 2;justify-content:flex-end">
           <button id="rkPdf" class="btn btn-dark">${ICONS.pdf}<span>Download PDF</span></button>
           <button id="rkCsv" class="btn btn-ghost">Export CSV</button>
-          <button id="rkLoad" class="btn btn-primary">Muat Rekap</button>
         </div>
       </div>
       <div id="rkTableWrap">${loadingCard()}</div>
@@ -3345,7 +3344,9 @@
       </div>`;
     };
 
-    $('rkLoad').onclick = load;
+    $('rkMulai').onchange = load;
+    $('rkSelesai').onchange = load;
+    $('rkKamar').onchange = load;
     $('rkCsv').onclick = () => {
       if (!state.cache.rekap.length) return toast('Tidak ada data untuk diekspor.', 'info');
       exportCSV(
