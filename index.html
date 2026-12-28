@@ -1082,6 +1082,8 @@
     .item-card:hover { border-color: #cfe4da; box-shadow: var(--shadow-md); }
     .item-card.urgent { border-color: #f7bcc7; background: linear-gradient(180deg, #fff8f9, #fff); }
     .item-card.accent-rose { border-left: 4px solid #f43f5e; }
+    .item-card.accent-emerald { border-left: 4px solid #10b981; }
+    .section-label { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2px 0 2px; }
     .item-card.accent-amber { border-left: 4px solid #f59e0b; }
     .item-card.accent-sky { border-left: 4px solid #0ea5e9; }
     .item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -1414,6 +1416,11 @@
     pengaturan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
     penghargaan: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 6H4v1a3 3 0 003 3m10-4h3v1a3 3 0 01-3 3"/></svg>',
     pdf: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    agenda: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v4m8-4v4M3 10h18m-9 4l2 2 4-4"/></svg>',
+    administrasi: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 10h19M6.5 15h4"/></svg>',
+    akademik: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-4 9 4-9 4-9-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V16c0 1.3 2.2 2.5 5 2.5s5-1.2 5-2.5v-4.5M21 9v5"/></svg>',
+    sikap: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8L6.6 19.7l1-6L3.2 9.4l6.1-.9L12 3z"/></svg>',
+    report: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h6M9 16h4"/></svg>',
     csv: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>',
     refresh: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg>',
     sync: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
@@ -1441,6 +1448,9 @@
     { id: 'penghargaan', label: 'Penghargaan', mobile: false },
     { id: 'kesehatan', label: 'Kesehatan', mobile: false },
     { id: 'mutabaah', label: "Mutaba'ah", mobile: false },
+    { id: 'agenda', label: 'Agenda', mobile: false },
+    { id: 'administrasi', label: 'Administrasi', mobile: false },
+    { id: 'akademik', label: 'Akademik', mobile: false },
     { id: 'rekap', label: 'Rekap', mobile: false },
     { id: 'pengaturan', label: 'Pengaturan', mobile: false }
   ];
@@ -1448,16 +1458,22 @@
   const NAV_GROUPS = [
     { label: 'Utama', ids: ['dashboard', 'absensi', 'perizinan', 'santri'] },
     { label: 'Pembinaan', ids: ['pelanggaran', 'penghargaan', 'kesehatan', 'mutabaah'] },
+    { label: 'Layanan', ids: ['agenda', 'administrasi', 'akademik'] },
     { label: 'Laporan & Sistem', ids: ['rekap', 'pengaturan'] }
   ];
 
   const WALI_NAV_ITEMS = [
     { id: 'wali', label: 'Data Anak', mobile: true },
-    { id: 'pengaturan', label: 'Pengaturan', mobile: true }
+    { id: 'sikap', label: 'Sikap Siswa', mobile: true },
+    { id: 'agenda', label: 'Agenda', mobile: true },
+    { id: 'report', label: 'Report Siswa', mobile: true },
+    { id: 'administrasi', label: 'Administrasi', mobile: false },
+    { id: 'pengaturan', label: 'Pengaturan', mobile: false }
   ];
 
   const WALI_NAV_GROUPS = [
-    { label: 'Wali Santri', ids: ['wali', 'pengaturan'] }
+    { label: 'Wali Santri', ids: ['wali', 'sikap', 'agenda', 'report'] },
+    { label: 'Administrasi & Akun', ids: ['administrasi', 'pengaturan'] }
   ];
 
   const PAGE_SUBS = {
@@ -1471,7 +1487,12 @@
     mutabaah: 'Capaian ibadah & tahfidz harian',
     rekap: 'Laporan periodik dan ekspor data',
     pengaturan: 'Akun, konfigurasi, dan pengguna',
-    wali: 'Pantau kehadiran, perizinan, dan perkembangan anak'
+    wali: 'Pantau kehadiran, perizinan, dan perkembangan anak',
+    sikap: 'Perkembangan karakter, poin, penghargaan & pembinaan',
+    agenda: 'Jadwal kegiatan dan agenda pesantren',
+    administrasi: 'Informasi administrasi & kewajiban pembayaran',
+    akademik: 'Nilai dan hasil belajar santri',
+    report: 'Laporan perkembangan santri secara menyeluruh'
   };
 
   /* ==================== STATE ==================== */
@@ -1546,6 +1567,10 @@
     const hj = formatDateHijriID(iso);
     return formatDateID(iso) + (hj ? ' / ' + hj : '');
   };
+  const formatRupiah = n => {
+    const num = Number(n) || 0;
+    try { return 'Rp ' + num.toLocaleString('id-ID'); } catch (e) { return 'Rp ' + num; }
+  };
   const initials = name => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
   const formatWa = raw => {
     let d = String(raw || '').replace(/\D/g, '');
@@ -1588,7 +1613,8 @@
   /* ==================== CACHE & SINKRONISASI ==================== */
   const READ_CACHE_ACTIONS = new Set([
     'getSantri', 'getDashboard', 'getAbsensi', 'getPerizinan', 'getPelanggaran',
-    'getPenghargaan', 'getKesehatan', 'getMutabaah', 'getRekap', 'getUsers', 'getSantriProfile'
+    'getPenghargaan', 'getKesehatan', 'getMutabaah', 'getRekap', 'getUsers', 'getSantriProfile',
+    'getAgenda', 'getAdministrasi', 'getAkademik'
   ]);
   const READ_ACTION_VIEW = {
     getDashboard: 'dashboard',
@@ -1599,12 +1625,17 @@
     getKesehatan: 'kesehatan',
     getMutabaah: 'mutabaah',
     getRekap: 'rekap',
-    getUsers: 'pengaturan'
+    getUsers: 'pengaturan',
+    getAgenda: 'agenda',
+    getAdministrasi: 'administrasi',
+    getAkademik: 'akademik'
   };
   const CACHE_INVALIDATING_ACTIONS = new Set([
     'saveSantri', 'deleteSantri', 'saveAbsensiBatch', 'savePerizinan', 'updatePerizinan',
     'savePelanggaran', 'updatePelanggaran', 'savePenghargaan', 'saveKesehatan', 'updateKesehatan',
-    'saveMutabaah', 'saveUser', 'deleteUser', 'saveConfig', 'refreshAll'
+    'saveMutabaah', 'saveUser', 'deleteUser', 'saveConfig', 'refreshAll',
+    'saveAgenda', 'deleteAgenda', 'saveAdministrasi', 'updateAdministrasi', 'deleteAdministrasi',
+    'saveAkademik', 'deleteAkademik'
   ]);
   const inflightReads = new Map();
 
@@ -1752,10 +1783,15 @@
       return;
     }
     if (action === 'getSantriProfile') {
-      if (state.view === 'wali') {
+      if (['wali', 'sikap', 'report'].includes(state.view)) {
         state.pendingRefresh = true;
         maybeRunPendingRefresh();
       }
+      return;
+    }
+    if (action === 'getAkademik' && state.view === 'report') {
+      state.pendingRefresh = true;
+      maybeRunPendingRefresh();
       return;
     }
     const view = READ_ACTION_VIEW[action];
@@ -1890,6 +1926,8 @@
       Terbuka: 'bd-rose',
       Dibina: 'bd-amber',
       Selesai: 'bd-emerald',
+      Lunas: 'bd-emerald',
+      'Belum Lunas': 'bd-amber',
       Dirawat: 'bd-rose',
       Observasi: 'bd-amber',
       'Rujuk RS': 'bd-purple',
@@ -2067,12 +2105,17 @@
     santri: renderSantri,
     rekap: renderRekap,
     pengaturan: renderPengaturan,
-    wali: renderWaliAnak
+    wali: renderWaliAnak,
+    sikap: renderSikapSiswa,
+    agenda: renderAgenda,
+    administrasi: renderAdministrasi,
+    akademik: renderAkademik,
+    report: renderReportSiswa
   };
 
   function navigate(view) {
     const isWali = !!(state.user && state.user.role === 'wali');
-    if (isWali && !['wali', 'pengaturan'].includes(view)) view = 'wali';
+    if (isWali && !['wali', 'sikap', 'agenda', 'administrasi', 'report', 'pengaturan'].includes(view)) view = 'wali';
     state.view = view;
     state.navId = (state.navId || 0) + 1;
     if (view !== 'absensi') state.absensiDirty = false;
@@ -3854,6 +3897,613 @@
     });
   }
 
+  /* ==================== VIEW: SIKAP SISWA (WALI) ==================== */
+  async function renderSikapSiswa() {
+    const main = $('mainContent');
+    const idSantri = state.user && state.user.id_santri;
+    if (!idSantri) { main.innerHTML = emptyState('Akun wali ini belum terhubung ke data santri.'); return; }
+    const navId = state.navId;
+    main.innerHTML = loadingCard('Memuat perkembangan karakter...');
+    const res = await api('getSantriProfile', { id_santri: idSantri });
+    if (navId !== state.navId) return;
+    if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat data.'); return; }
+    const s = res.santri || {};
+    const sum = res.summary || {};
+    const pel = res.pelanggaran || [];
+    const pgh = res.penghargaan || [];
+    const dibina = pel.filter(p => p.status === 'Selesai' || p.status === 'Dibina').length;
+    main.innerHTML = `<div class="space-y-4">
+      <div class="profile-hero">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="avatar avatar-gold" style="width:46px;height:46px;font-size:14px">${esc(initials(s.nama))}</div>
+          <div class="min-w-0">
+            <div class="hero-eyebrow" style="color:var(--brand-700)">Sikap & Perkembangan Karakter</div>
+            <h4>${esc(s.nama)}</h4>
+            <p>NIS ${esc(s.nis || '-')} • ${esc(s.kamar || '-')} • ${esc(s.kelas || '-')}</p>
+          </div>
+        </div>
+        <div class="flex items-center flex-wrap gap-2">
+          <span class="badge ${badgeClass(sum.sp_status || 'Aman')}">${esc(sum.sp_status || 'Aman')}</span>
+          <span class="reward-pill" style="background:#ffecef;border-color:#fbd0d8;color:#be123c">${esc(sum.total_poin ?? 0)} poin</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-tile st-rose"><div class="val">${esc(sum.total_pelanggaran ?? pel.length)}</div><div class="lbl">Kasus Pelanggaran</div></div>
+        <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin ?? 0)}</div><div class="lbl">Total Poin</div></div>
+        <div class="stat-tile st-amber"><div class="val">${esc(sum.total_penghargaan ?? pgh.length)}</div><div class="lbl">Penghargaan</div></div>
+        <div class="stat-tile st-emerald"><div class="val">${esc(dibina)}</div><div class="lbl">Sudah Dibina</div></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head" style="padding:0 0 12px">
+          <div class="card-title-group">
+            <span class="card-ico" style="background:#ffecef;color:#be123c">${ICONS.pelanggaran}</span>
+            <div><h3 class="card-title">Pelanggaran & Hasil Pembinaan</h3><p class="card-desc">${pel.length} catatan kedisiplinan</p></div>
+          </div>
+        </div>
+        ${pel.length ? `<div class="timeline">${pel.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori || '-')}: ${esc(p.deskripsi)}
+            <div class="item-sub">Status: ${esc(p.status || '-')}${p.tindak_lanjut ? ' • Tindak lanjut: ' + esc(p.tindak_lanjut) : ''}</div>
+          </div>
+          <span class="poin-text">${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Tidak ada catatan pelanggaran. Alhamdulillah.</p>'}
+      </div>
+      <div class="card card-pad">
+        <div class="card-head" style="padding:0 0 12px">
+          <div class="card-title-group">
+            <span class="card-ico" style="background:#fdf3df;color:#b45309">${ICONS.penghargaan}</span>
+            <div><h3 class="card-title">Penghargaan & Prestasi</h3><p class="card-desc">${pgh.length} prestasi tercatat</p></div>
+          </div>
+        </div>
+        ${pgh.length ? `<div class="timeline">${pgh.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori || '-')}${p.tingkat ? ' (' + esc(p.tingkat) + ')' : ''}: ${esc(p.deskripsi)}</div>
+          <span class="reward-pill">+${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan penghargaan.</p>'}
+      </div>
+    </div>`;
+  }
+
+  /* ==================== VIEW: AGENDA (STAF & WALI) ==================== */
+  async function renderAgenda() {
+    const main = $('mainContent');
+    const isWali = !!(state.user && state.user.role === 'wali');
+    const navId = state.navId;
+    main.innerHTML = `<div class="space-y-4">
+      ${isWali ? '' : `<div class="view-head"><div><p class="text-xs text-muted font-semibold">Agenda & kegiatan Pondok Pesantren</p></div><button id="btnAddAgenda" class="btn btn-primary">+ Tambah Agenda</button></div>`}
+      <div id="agendaList">${loadingCard()}</div>
+    </div>`;
+    const load = async () => {
+      if (state.view !== 'agenda' || !$('agendaList')) return;
+      const localNav = state.navId;
+      const res = await api('getAgenda', {});
+      if (localNav !== state.navId) return;
+      if (!res.ok) { $('agendaList').innerHTML = emptyState(res.error || 'Gagal memuat agenda.'); return; }
+      const list = res.data || [];
+      if (!list.length) { $('agendaList').innerHTML = emptyState('Belum ada agenda kegiatan.'); return; }
+      const today = todayISO();
+      const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const upcoming = list.filter(a => String(a.tanggal || '') >= today);
+      const past = list.filter(a => String(a.tanggal || '') < today).slice().reverse();
+      const card = (a, dim) => {
+        const tgl = String(a.tanggal || '').slice(0, 10).split('-');
+        return `<div class="item-card ${dim ? '' : 'accent-sky'}"${dim ? ' style="opacity:.75"' : ''}>
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar ${dim ? '' : 'avatar-sky'}" style="width:44px;height:44px;flex-direction:column;line-height:1.05;font-size:10px">
+                <span style="font-size:15px;font-weight:800">${esc(tgl[2] || '-')}</span><span style="font-size:8px;font-weight:700;text-transform:uppercase">${esc(bln[Number(tgl[1]) - 1] || '')}</span>
+              </div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(a.judul || '-')}</div>
+                <div class="item-sub">${formatDateID(a.tanggal)}${a.waktu ? ' • ' + esc(a.waktu) + ' WIB' : ''}${a.lokasi ? ' • ' + esc(a.lokasi) : ''}</div>
+              </div>
+            </div>
+            <div class="item-badges"><span class="badge bd-sky">${esc(a.kategori || 'Kegiatan')}</span></div>
+          </div>
+          ${a.deskripsi ? `<p class="desc-text">${esc(a.deskripsi)}</p>` : ''}
+          ${isWali ? '' : `<div class="item-actions">
+            <button data-agenda-edit="${esc(a.id_agenda)}" class="btn btn-xs btn-ghost">Edit</button>
+            <button data-agenda-del="${esc(a.id_agenda)}" class="btn btn-xs btn-danger-soft">Hapus</button>
+          </div>`}
+        </div>`;
+      };
+      $('agendaList').innerHTML = `<div class="space-y-4">
+        <div class="space-y-2"><div class="section-label">Akan Datang</div>${upcoming.length ? `<div class="list-stack">${upcoming.map(a => card(a, false)).join('')}</div>` : emptyState('Belum ada agenda mendatang.')}</div>
+        ${past.length ? `<div class="space-y-2"><div class="section-label">Sudah Lewat</div><div class="list-stack">${past.map(a => card(a, true)).join('')}</div></div>` : ''}
+      </div>`;
+      if (isWali) return;
+      $('agendaList').querySelectorAll('[data-agenda-edit]').forEach(b => b.onclick = () => {
+        const item = list.find(x => x.id_agenda === b.dataset.agendaEdit);
+        if (item) openAgendaModal(item, load);
+      });
+      $('agendaList').querySelectorAll('[data-agenda-del]').forEach(b => b.onclick = async () => {
+        if (!confirm('Hapus agenda ini?')) return;
+        const r = await api('deleteAgenda', { id_agenda: b.dataset.agendaDel });
+        if (r.ok) { toast('Agenda dihapus.', 'success'); load(); } else toast(r.error || 'Gagal menghapus agenda.', 'error');
+      });
+    };
+    if (!isWali) {
+      const addBtn = $('btnAddAgenda');
+      if (addBtn) addBtn.onclick = () => openAgendaModal(null, load);
+    }
+    load();
+  }
+
+  function openAgendaModal(existing, onSaved) {
+    const kategoriList = ['Kegiatan', 'Ujian', 'Libur', 'Rapat', 'Kunjungan', 'Lainnya'];
+    openModal(existing ? 'Edit Agenda' : 'Tambah Agenda', `
+      <form id="fAgenda" class="form-stack">
+        <div class="field">
+          <label class="label">Judul Agenda *</label>
+          <input name="judul" required value="${esc(existing?.judul || '')}" placeholder="Contoh: Haflah Akhirussanah" class="input">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tanggal *</label>
+            <input name="tanggal" type="date" required value="${esc(existing?.tanggal || todayISO())}" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Waktu</label>
+            <input name="waktu" type="time" value="${esc(existing?.waktu || '')}" class="input">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Kategori</label>
+            <select name="kategori" class="select">
+              ${kategoriList.map(k => `<option ${((existing?.kategori) || 'Kegiatan') === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Lokasi</label>
+            <input name="lokasi" value="${esc(existing?.lokasi || '')}" placeholder="Contoh: Aula Pesantren" class="input">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">Deskripsi</label>
+          <textarea name="deskripsi" rows="3" class="textarea">${esc(existing?.deskripsi || '')}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Agenda</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fAgenda');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          const fd = new FormData(f);
+          const payload = Object.fromEntries(fd.entries());
+          if (existing) payload.id_agenda = existing.id_agenda;
+          const r = await api('saveAgenda', payload);
+          setLoadingBtn(btn, false);
+          if (r.ok) { closeModal(); toast('Agenda tersimpan.', 'success'); onSaved(); }
+          else toast(r.error || 'Gagal menyimpan agenda.', 'error');
+        };
+      }
+    });
+  }
+
+  /* ==================== VIEW: ADMINISTRASI ==================== */
+  function admStatusInfo(a) {
+    if (a.status === 'Lunas') return { label: 'Lunas', cls: 'bd-emerald' };
+    if (a.jatuh_tempo && a.jatuh_tempo < todayISO()) return { label: 'Terlambat', cls: 'bd-rose' };
+    return { label: a.status || 'Belum Lunas', cls: badgeClass(a.status || 'Belum Lunas') };
+  }
+
+  async function renderAdministrasi() {
+    const main = $('mainContent');
+    const isWali = !!(state.user && state.user.role === 'wali');
+    const navId = state.navId;
+    if (isWali) {
+      main.innerHTML = loadingCard('Memuat administrasi...');
+      const res = await api('getAdministrasi', {});
+      if (navId !== state.navId) return;
+      if (!res.ok) { main.innerHTML = emptyState(res.error || 'Gagal memuat administrasi.'); return; }
+      const list = res.data || [];
+      const belum = list.filter(x => x.status !== 'Lunas');
+      const lunas = list.filter(x => x.status === 'Lunas');
+      const total = list.reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+      const totalBelum = belum.reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+      const totalLunas = lunas.reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+      const child = state.santri.find(x => x.id_santri === state.user.id_santri);
+      main.innerHTML = `<div class="space-y-4">
+        <div class="profile-hero">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="avatar" style="width:46px;height:46px;font-size:14px">${ICONS.administrasi}</div>
+            <div class="min-w-0">
+              <div class="hero-eyebrow" style="color:var(--brand-700)">Administrasi & Kewajiban Pembayaran</div>
+              <h4>${esc(child ? child.nama : 'Wali Santri')}</h4>
+              <p>Informasi tagihan dan status pembayaran</p>
+            </div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile st-sky"><div class="val" style="font-size:15px">${esc(formatRupiah(total))}</div><div class="lbl">Total Tagihan (${list.length})</div></div>
+          <div class="stat-tile st-amber"><div class="val" style="font-size:15px">${esc(formatRupiah(totalBelum))}</div><div class="lbl">Belum Lunas (${belum.length})</div></div>
+          <div class="stat-tile st-emerald"><div class="val" style="font-size:15px">${esc(formatRupiah(totalLunas))}</div><div class="lbl">Sudah Lunas (${lunas.length})</div></div>
+          <div class="stat-tile st-rose"><div class="val">${esc(belum.filter(x => x.jatuh_tempo && x.jatuh_tempo < todayISO()).length)}</div><div class="lbl">Lewat Jatuh Tempo</div></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head" style="padding:0 0 12px"><div class="card-title-group"><span class="card-ico">${ICONS.administrasi}</span><div><h3 class="card-title">Daftar Tagihan</h3><p class="card-desc">${list.length} tagihan</p></div></div></div>
+          ${list.length ? `<div class="list-stack">${list.map(a => {
+            const st = admStatusInfo(a);
+            return `<div class="item-card">
+              <div class="item-head">
+                <div class="min-w-0">
+                  <div class="item-name">${esc(a.deskripsi || a.jenis || 'Tagihan')} <span class="tag-jenis">${esc(a.jenis || 'Tagihan')}</span></div>
+                  <div class="item-sub">Jatuh tempo: ${formatDateID(a.jatuh_tempo)}${a.tgl_bayar ? ' • Dibayar: ' + formatDateID(a.tgl_bayar) : ''}</div>
+                  ${a.catatan ? `<div class="item-sub">${esc(a.catatan)}</div>` : ''}
+                </div>
+                <div class="flex flex-col items-end gap-1-5">
+                  <span class="font-extrabold text-sm">${esc(formatRupiah(a.nominal))}</span>
+                  <span class="badge ${st.cls}">${esc(st.label)}</span>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}</div>` : '<p class="timeline-empty">Belum ada tagihan administrasi.</p>'}
+        </div>
+      </div>`;
+      return;
+    }
+
+    // Staff view
+    let curStatus = '';
+    main.innerHTML = `<div class="space-y-4">
+      <div class="view-head">
+        <div id="admChips" class="chips-row">
+          ${['', 'Belum Lunas', 'Lunas'].map(s => `<button data-adm-st="${s}" class="chip ${s === '' ? 'active' : ''}">${s || 'Semua'}</button>`).join('')}
+        </div>
+        <button id="btnAddAdm" class="btn btn-primary">+ Tambah Tagihan</button>
+      </div>
+      <div class="card filter-card" style="grid-template-columns:1fr">
+        <select id="admKamar" class="select">${roomOptions(true)}</select>
+      </div>
+      <div id="admList">${loadingCard()}</div>
+    </div>`;
+    const load = async () => {
+      if (state.view !== 'administrasi' || !$('admList')) return;
+      const localNav = state.navId;
+      $('admList').innerHTML = loadingCard();
+      const res = await api('getAdministrasi', { status: curStatus, kamar: $('admKamar').value });
+      if (localNav !== state.navId) return;
+      if (!res.ok) { $('admList').innerHTML = emptyState(res.error || 'Gagal memuat administrasi.'); return; }
+      const list = res.data || [];
+      if (!list.length) { $('admList').innerHTML = emptyState('Belum ada data tagihan.'); return; }
+      $('admList').innerHTML = `<div class="list-stack">${list.map(a => {
+        const st = admStatusInfo(a);
+        return `<div class="item-card ${a.status === 'Lunas' ? 'accent-emerald' : 'accent-amber'}">
+          <div class="item-head">
+            <div class="item-head-main">
+              <div class="avatar">${esc(initials(a.nama_santri))}</div>
+              <div class="min-w-0">
+                <div class="item-name">${esc(a.nama_santri || '-')} <span class="item-muted">(${esc(a.kamar || '-')})</span></div>
+                <div class="item-sub"><span class="tag-jenis">${esc(a.jenis || 'Tagihan')}</span> ${esc(a.deskripsi || '-')}</div>
+                <div class="item-sub">Jatuh tempo ${formatDateID(a.jatuh_tempo)}${a.tgl_bayar ? ' • Dibayar ' + formatDateID(a.tgl_bayar) : ''}${a.catatan ? ' • ' + esc(a.catatan) : ''}</div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1-5">
+              <span class="font-extrabold text-sm">${esc(formatRupiah(a.nominal))}</span>
+              <span class="badge ${st.cls}">${esc(st.label)}</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            ${a.status !== 'Lunas' ? `<button data-adm-lunas="${esc(a.id_tagihan)}" class="btn btn-sm btn-primary">Tandai Lunas</button>` : `<button data-adm-batal="${esc(a.id_tagihan)}" class="btn btn-sm btn-ghost">Batalkan Lunas</button>`}
+            <button data-adm-del="${esc(a.id_tagihan)}" class="btn btn-sm btn-danger-soft">Hapus</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+      $('admList').querySelectorAll('[data-adm-lunas]').forEach(b => b.onclick = async () => {
+        setLoadingBtn(b, true, '...');
+        const r = await api('updateAdministrasi', { id_tagihan: b.dataset.admLunas, status: 'Lunas' });
+        if (r.ok) { toast('Tagihan ditandai Lunas.', 'success'); load(); } else { toast(r.error || 'Gagal.', 'error'); setLoadingBtn(b, false); }
+      });
+      $('admList').querySelectorAll('[data-adm-batal]').forEach(b => b.onclick = async () => {
+        setLoadingBtn(b, true, '...');
+        const r = await api('updateAdministrasi', { id_tagihan: b.dataset.admBatal, status: 'Belum Lunas', tgl_bayar: '' });
+        if (r.ok) { toast('Status dikembalikan ke Belum Lunas.', 'success'); load(); } else { toast(r.error || 'Gagal.', 'error'); setLoadingBtn(b, false); }
+      });
+      $('admList').querySelectorAll('[data-adm-del]').forEach(b => b.onclick = async () => {
+        if (!confirm('Hapus tagihan ini?')) return;
+        const r = await api('deleteAdministrasi', { id_tagihan: b.dataset.admDel });
+        if (r.ok) { toast('Tagihan dihapus.', 'success'); load(); } else toast(r.error || 'Gagal menghapus tagihan.', 'error');
+      });
+    };
+    $('admChips').querySelectorAll('[data-adm-st]').forEach(b => {
+      b.onclick = () => {
+        curStatus = b.dataset.admSt;
+        $('admChips').querySelectorAll('button').forEach(x => { x.className = `chip ${x === b ? 'active' : ''}`; });
+        load();
+      };
+    });
+    $('admKamar').onchange = load;
+    $('btnAddAdm').onclick = () => openTagihanModal(load);
+    load();
+  }
+
+  function openTagihanModal(onSaved) {
+    const jenisList = ['SPP', 'Daftar Ulang', 'Seragam', 'Kitab', 'Kegiatan', 'Lainnya'];
+    openModal('Tambah Tagihan Administrasi', `
+      <form id="fAdm" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Jenis Tagihan</label>
+            <select name="jenis" class="select">${jenisList.map(j => `<option>${esc(j)}</option>`).join('')}</select>
+          </div>
+          <div class="field">
+            <label class="label">Nominal (Rp) *</label>
+            <input name="nominal" type="number" required min="1" placeholder="Contoh: 500000" class="input">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label">Deskripsi *</label>
+          <input name="deskripsi" required placeholder="Contoh: SPP Bulan Januari 2027" class="input">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tanggal Tagihan</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Jatuh Tempo</label>
+            <input name="jatuh_tempo" type="date" value="${todayISO()}" class="input">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Status</label>
+            <select name="status" class="select"><option>Belum Lunas</option><option>Lunas</option></select>
+          </div>
+          <div class="field">
+            <label class="label">Catatan</label>
+            <input name="catatan" placeholder="Opsional" class="input">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Tagihan</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fAdm');
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          const fd = new FormData(f);
+          const r = await api('saveAdministrasi', Object.fromEntries(fd.entries()));
+          setLoadingBtn(btn, false);
+          if (r.ok) { closeModal(); toast('Tagihan tersimpan.', 'success'); onSaved(); }
+          else toast(r.error || 'Gagal menyimpan tagihan.', 'error');
+        };
+      }
+    });
+  }
+
+  /* ==================== VIEW: AKADEMIK (STAF) ==================== */
+  const predikatDariNilai = n => {
+    const v = Number(n) || 0;
+    return v >= 90 ? 'A' : v >= 80 ? 'B' : v >= 70 ? 'C' : v >= 60 ? 'D' : 'E';
+  };
+
+  async function renderAkademik() {
+    const main = $('mainContent');
+    main.innerHTML = `<div class="space-y-4">
+      <div class="view-head">
+        <div><p class="text-xs text-muted font-semibold">Nilai & hasil belajar santri</p></div>
+        <button id="btnAddNilai" class="btn btn-primary">+ Input Nilai</button>
+      </div>
+      <div class="card filter-card" style="grid-template-columns:1fr">
+        <select id="akKamar" class="select">${roomOptions(true)}</select>
+      </div>
+      <div id="akList">${loadingCard()}</div>
+    </div>`;
+    const load = async () => {
+      if (state.view !== 'akademik' || !$('akList')) return;
+      const localNav = state.navId;
+      $('akList').innerHTML = loadingCard();
+      const res = await api('getAkademik', { kamar: $('akKamar').value });
+      if (localNav !== state.navId) return;
+      if (!res.ok) { $('akList').innerHTML = emptyState(res.error || 'Gagal memuat nilai.'); return; }
+      const list = res.data || [];
+      if (!list.length) { $('akList').innerHTML = emptyState('Belum ada data nilai akademik.'); return; }
+      $('akList').innerHTML = `<div class="list-stack">${list.map(n => `<div class="item-card accent-emerald">
+        <div class="item-head">
+          <div class="item-head-main">
+            <div class="avatar">${esc(initials(n.nama_santri))}</div>
+            <div class="min-w-0">
+              <div class="item-name">${esc(n.nama_santri || '-')} <span class="item-muted">(${esc(n.kamar || '-')})</span></div>
+              <div class="item-sub">${formatDateID(n.tanggal)} • ${esc(n.jenis || 'Penilaian')}</div>
+            </div>
+          </div>
+          <div class="item-badges">
+            <span class="badge bd-slate">${esc(n.mapel || '-')}</span>
+            <span class="badge ${n.predikat === 'A' ? 'bd-emerald' : n.predikat === 'B' ? 'bd-sky' : n.predikat === 'C' ? 'bd-amber' : 'bd-rose'}">${esc(n.nilai)} • ${esc(n.predikat || '-')}</span>
+          </div>
+        </div>
+        ${n.catatan ? `<p class="desc-text">${esc(n.catatan)}</p>` : ''}
+        <div class="item-actions">
+          <button data-ak-del="${esc(n.id_nilai)}" class="btn btn-xs btn-danger-soft">Hapus</button>
+        </div>
+      </div>`).join('')}</div>`;
+      $('akList').querySelectorAll('[data-ak-del]').forEach(b => b.onclick = async () => {
+        if (!confirm('Hapus nilai ini?')) return;
+        const r = await api('deleteAkademik', { id_nilai: b.dataset.akDel });
+        if (r.ok) { toast('Nilai dihapus.', 'success'); load(); } else toast(r.error || 'Gagal menghapus nilai.', 'error');
+      });
+    };
+    $('akKamar').onchange = load;
+    $('btnAddNilai').onclick = () => openNilaiModal(load);
+    load();
+  }
+
+  function openNilaiModal(onSaved) {
+    const jenisList = ['UH', 'UTS', 'UAS', 'Tugas', 'Praktik', 'Rapor'];
+    openModal('Input Nilai Akademik', `
+      <form id="fNilai" class="form-stack">
+        <div class="field">
+          <label class="label">Santri *</label>
+          <select name="id_santri" required class="select">${santriOptions()}</select>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Mata Pelajaran *</label>
+            <input name="mapel" required placeholder="Contoh: Matematika" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Jenis Penilaian</label>
+            <select name="jenis" class="select">${jenisList.map(j => `<option>${esc(j)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Tanggal</label>
+            <input name="tanggal" type="date" value="${todayISO()}" class="input">
+          </div>
+          <div class="field">
+            <label class="label">Nilai (0-100) *</label>
+            <input name="nilai" id="fNilaiAngka" type="number" required min="0" max="100" class="input">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="label">Predikat</label>
+            <select name="predikat" id="fPredikat" class="select">${['A','B','C','D','E'].map(p => `<option>${p}</option>`).join('')}</select>
+          </div>
+          <div class="field">
+            <label class="label">Catatan</label>
+            <input name="catatan" placeholder="Opsional" class="input">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Nilai</button>
+      </form>`, {
+      onMount: body => {
+        const f = body.querySelector('#fNilai');
+        const inp = body.querySelector('#fNilaiAngka');
+        const pred = body.querySelector('#fPredikat');
+        inp.oninput = () => { if (inp.value !== '') pred.value = predikatDariNilai(inp.value); };
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const btn = f.querySelector('button[type="submit"]');
+          setLoadingBtn(btn, true, 'Menyimpan...');
+          const fd = new FormData(f);
+          const r = await api('saveAkademik', Object.fromEntries(fd.entries()));
+          setLoadingBtn(btn, false);
+          if (r.ok) { closeModal(); toast('Nilai akademik tersimpan.', 'success'); onSaved(); }
+          else toast(r.error || 'Gagal menyimpan nilai.', 'error');
+        };
+      }
+    });
+  }
+
+  /* ==================== VIEW: REPORT SISWA (WALI) ==================== */
+  async function renderReportSiswa() {
+    const main = $('mainContent');
+    const idSantri = state.user && state.user.id_santri;
+    if (!idSantri) { main.innerHTML = emptyState('Akun wali ini belum terhubung ke data santri.'); return; }
+    const navId = state.navId;
+    main.innerHTML = loadingCard('Menyusun laporan perkembangan...');
+    const [profRes, akRes] = await Promise.all([
+      api('getSantriProfile', { id_santri: idSantri }),
+      api('getAkademik', { id_santri: idSantri })
+    ]);
+    if (navId !== state.navId) return;
+    if (!profRes.ok) { main.innerHTML = emptyState(profRes.error || 'Gagal memuat laporan.'); return; }
+    const s = profRes.santri || {};
+    const sum = profRes.summary || {};
+    const rAbsensi = profRes.absensi || [];
+    const rPerizinan = profRes.perizinan || [];
+    const rPelanggaran = profRes.pelanggaran || [];
+    const rPenghargaan = profRes.penghargaan || [];
+    const rKesehatan = profRes.kesehatan || [];
+    const rMutabaah = profRes.mutabaah || [];
+    const rAkademik = akRes.ok ? (akRes.data || []) : [];
+    const keh = hitungKehadiran(sum, rAbsensi);
+    const nilaiList = rAkademik.map(a => Number(a.nilai)).filter(v => !isNaN(v));
+    const rataNilai = nilaiList.length ? Math.round(nilaiList.reduce((a, b) => a + b, 0) / nilaiList.length) : 0;
+
+    main.innerHTML = `<div class="space-y-4">
+      <div class="profile-hero">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="avatar avatar-gold" style="width:50px;height:50px;font-size:15px">${esc(initials(s.nama))}</div>
+          <div class="min-w-0">
+            <div class="hero-eyebrow" style="color:var(--brand-700)">Laporan Perkembangan Santri</div>
+            <h4>${esc(s.nama)}</h4>
+            <p>NIS ${esc(s.nis || '-')} • ${esc(s.kamar || '-')} • ${esc(s.kelas || '-')} • Wali: ${esc(s.nama_wali || '-')}</p>
+          </div>
+        </div>
+        <div class="flex items-center flex-wrap gap-2">
+          <button id="rpPdf" class="btn btn-dark">${ICONS.pdf}<span>PDF</span></button>
+        </div>
+      </div>
+      <div class="stat-grid stat-grid-6">
+        <div class="stat-tile st-emerald"><div class="val">${esc(sum.pct_hadir ?? 0)}%</div><div class="lbl">Kehadiran</div></div>
+        <div class="stat-tile st-sky"><div class="val">${rAkademik.length ? esc(rataNilai) : '-'}</div><div class="lbl">Rata-rata Nilai</div></div>
+        <div class="stat-tile st-rose"><div class="val">${esc(sum.total_poin ?? 0)}</div><div class="lbl">Poin (${esc(sum.total_pelanggaran ?? rPelanggaran.length)} kasus)</div></div>
+        <div class="stat-tile st-amber"><div class="val">${esc(sum.total_penghargaan ?? rPenghargaan.length)}</div><div class="lbl">Penghargaan</div></div>
+        <div class="stat-tile st-amber"><div class="val">${esc(sum.total_sakit ?? rKesehatan.length)}</div><div class="lbl">Rekam UKS</div></div>
+        <div class="stat-tile st-sky"><div class="val">${esc(sum.total_mutabaah ?? rMutabaah.length)}</div><div class="lbl">Mutaba'ah</div></div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="card-title" style="margin-bottom:4px">1. Target & Capaian Pembelajaran</h3>
+        <p class="card-desc" style="margin-bottom:12px">${rMutabaah.length} catatan target & capaian (tahfidz, tilawah, ibadah, adab)</p>
+        ${rMutabaah.length ? `<div class="timeline">${rMutabaah.map(m => `<div class="timeline-item">
+          <div><strong>${formatDateID(m.tanggal)}</strong> • ${esc(m.jenis)} — Target: ${esc(m.target || '-')} → Capaian: <strong>${esc(m.capaian || '-')}</strong>${m.catatan ? '<div class="item-sub">' + esc(m.catatan) + '</div>' : ''}</div>
+          <span class="font-bold text-brand">${esc(m.nilai || '-')}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada target & capaian pembelajaran.</p>'}
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="card-title" style="margin-bottom:4px">2. Laporan Kehadiran</h3>
+        <p class="card-desc" style="margin-bottom:12px">Hadir ${keh.Hadir} • Izin ${keh.Izin} • Sakit ${keh.Sakit} • Alpa ${keh.Alpa} • ${esc(sum.pct_hadir ?? 0)}% hadir</p>
+        ${rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
+          <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)}${a.keterangan ? ' <span class="text-muted">(' + esc(a.keterangan) + ')</span>' : ''}</div>
+          <span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada catatan absensi.</p>'}
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="card-title" style="margin-bottom:4px">3. Laporan Sikap & Perkembangan Karakter</h3>
+        <p class="card-desc" style="margin-bottom:12px">Poin ${esc(sum.total_poin ?? 0)} (${esc(sum.sp_status || 'Aman')}) • ${rPelanggaran.length} pelanggaran • ${rPenghargaan.length} penghargaan</p>
+        ${rPelanggaran.length ? `<div class="timeline">${rPelanggaran.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}: ${esc(p.deskripsi)}${p.tindak_lanjut ? '<div class="item-sub">Tindak lanjut: ' + esc(p.tindak_lanjut) + '</div>' : ''}</div>
+          <span class="poin-text">${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Tidak ada catatan pelanggaran.</p>'}
+        ${rPenghargaan.length ? `<div class="timeline" style="margin-top:8px">${rPenghargaan.map(p => `<div class="timeline-item">
+          <div><strong>${formatDateID(p.tanggal)}</strong> • ${esc(p.kategori)}${p.tingkat ? ' (' + esc(p.tingkat) + ')' : ''}: ${esc(p.deskripsi)}</div>
+          <span class="reward-pill">+${esc(p.poin)} poin</span>
+        </div>`).join('')}</div>` : ''}
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="card-title" style="margin-bottom:4px">4. Laporan Akademik & Hasil Belajar</h3>
+        <p class="card-desc" style="margin-bottom:12px">${rAkademik.length ? `Rata-rata nilai: ${esc(rataNilai)} • ${rAkademik.length} nilai tercatat` : 'Belum ada nilai akademik'}</p>
+        ${rAkademik.length ? `<div class="timeline">${rAkademik.map(n => `<div class="timeline-item">
+          <div><strong>${esc(n.mapel)}</strong> • ${esc(n.jenis || 'Penilaian')} • ${formatDateID(n.tanggal)}${n.catatan ? '<div class="item-sub">' + esc(n.catatan) + '</div>' : ''}</div>
+          <span class="badge ${n.predikat === 'A' ? 'bd-emerald' : n.predikat === 'B' ? 'bd-sky' : n.predikat === 'C' ? 'bd-amber' : 'bd-rose'}">${esc(n.nilai)} • ${esc(n.predikat || '-')}</span>
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada data nilai akademik.</p>'}
+      </div>
+    </div>`;
+
+    const btn = $('rpPdf');
+    if (btn) btn.onclick = async () => {
+      if (btn.disabled) return;
+      const orig = btn.innerHTML;
+      btn.disabled = true; btn.classList.add('is-loading');
+      btn.innerHTML = `<span class="btn-spinner"></span><span>Menyiapkan PDF...</span>`;
+      try {
+        await downloadReportSiswaPDF({
+          santri: s, summary: sum, kehadiran: keh, absensi: rAbsensi, perizinan: rPerizinan,
+          pelanggaran: rPelanggaran, penghargaan: rPenghargaan, kesehatan: rKesehatan,
+          mutabaah: rMutabaah, akademik: rAkademik, rataNilai,
+          namaPesantren: state.config.nama_pesantren || 'Pondok Pesantren Islam El-Baar',
+          userName: state.user ? state.user.nama : '-'
+        });
+        toast('Laporan PDF berhasil diunduh.', 'success');
+      } catch (err) { toast('Gagal membuat PDF: ' + (err.message || err), 'error'); }
+      finally { btn.disabled = false; btn.classList.remove('is-loading'); btn.innerHTML = orig; }
+    };
+  }
+
   /* ==================== PDF REPORT ==================== */
   const PDF_HELV = {
     ' ':278,'!':278,'"':355,'#':556,'$':556,'%':889,'&':667,"'":191,'(':333,')':333,'*':389,'+':584,',':278,'-':333,'.':278,'/':278,
@@ -4254,6 +4904,166 @@
     const safe = s => String(s || '').replace(/[^0-9A-Za-z_-]/g, '-');
     a.href = url;
     a.download = `Rekap_Santri_${safe(opts.tglMulai)}_${safe(opts.tglSelesai)}${opts.kamar ? '_' + safe(opts.kamar) : ''}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+  }
+
+  function buildReportSiswaPdf(opts) {
+    const doc = new PdfDoc();
+    const W = doc.W, H = doc.H, M = 30;
+    const contentW = W - M * 2;
+    const printDate = formatDateTimeID(new Date());
+    const s = opts.santri || {};
+    const sum = opts.summary || {};
+    const keh = opts.kehadiran || { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+    const namaPesantren = opts.namaPesantren || 'Pondok Pesantren Islam El-Baar';
+    const userName = opts.userName || '-';
+    const rAbsensi = opts.absensi || [];
+    const rPelanggaran = opts.pelanggaran || [];
+    const rPenghargaan = opts.penghargaan || [];
+    const rMutabaah = opts.mutabaah || [];
+    const rAkademik = opts.akademik || [];
+    const rataNilai = opts.rataNilai || 0;
+
+    // Header halaman pertama
+    doc.addPage();
+    doc.rect(0, 0, W, 94, { fill: '#063a2c' });
+    doc.rect(0, 0, W, 4, { fill: '#10b981' });
+    doc.circle(W - 74, 8, 54, { stroke: '#0a4a38', lineWidth: 14 });
+    doc.circle(W - 74, 8, 72, { stroke: '#0b5642', lineWidth: 1 });
+    doc.circle(W - 206, 64, 24, { stroke: '#0a4a38', lineWidth: 1 });
+    doc.roundRect(M, 26, 42, 42, 12, { fill: '#12a878' });
+    doc.line(M + 12, 47, M + 19, 54, { color: '#ffffff', width: 3 });
+    doc.line(M + 19, 54, M + 31, 39, { color: '#ffffff', width: 3 });
+    doc.text(namaPesantren.toUpperCase(), M + 58, 34, { size: 8.5, bold: true, color: '#a7f3d0', maxWidth: 440 });
+    doc.text('Laporan Perkembangan Santri', M + 58, 58, { size: 20, bold: true, color: '#ffffff', maxWidth: 520 });
+    doc.text(`${s.nama || '-'}  •  NIS ${s.nis || '-'}  •  ${s.kamar || '-'}  •  Kelas ${s.kelas || '-'}`, M + 58, 77, { size: 9, color: '#c7ecdf', maxWidth: 520 });
+    doc.text(`Dicetak: ${printDate}`, W - M, 42, { size: 8.2, color: '#bfe8da', align: 'right', maxWidth: 210 });
+    doc.text(`Oleh: ${userName}`, W - M, 56, { size: 8.2, color: '#bfe8da', align: 'right', maxWidth: 210 });
+    doc.text('Wali Santri', W - M, 70, { size: 7.6, color: '#8fd0b8', align: 'right', maxWidth: 210 });
+
+    // Kartu ringkasan
+    const gap = 10;
+    const cardW = (contentW - gap * 4) / 5;
+    const cardH = 52;
+    const cards = [
+      { label: 'Kehadiran', value: `${sum.pct_hadir ?? 0}%`, sub: `${keh.Hadir} hadir dari ${keh.Hadir + keh.Izin + keh.Sakit + keh.Alpa}`, color: '#047857' },
+      { label: 'Rata-rata Nilai', value: rAkademik.length ? String(rataNilai) : '-', sub: `${rAkademik.length} nilai`, color: '#0369a1' },
+      { label: 'Poin Pelanggaran', value: String(sum.total_poin ?? 0), sub: `${sum.total_pelanggaran ?? rPelanggaran.length} kasus • ${sum.sp_status || 'Aman'}`, color: (sum.total_poin ?? 0) > 0 ? '#be123c' : '#047857' },
+      { label: 'Penghargaan', value: String(sum.total_penghargaan ?? rPenghargaan.length), sub: 'prestasi tercatat', color: '#b45309' },
+      { label: "Mutaba'ah", value: String(sum.total_mutabaah ?? rMutabaah.length), sub: 'catatan ibadah & tahfidz', color: '#0b6e52' }
+    ];
+    cards.forEach((c, i) => {
+      const x = M + i * (cardW + gap);
+      doc.roundRect(x, 108, cardW, cardH, 8, { fill: '#f4faf7', stroke: '#dbeee5', lineWidth: 0.8 });
+      doc.text(c.label.toUpperCase(), x + 10, 123, { size: 6.5, bold: true, color: '#6b7f76', maxWidth: cardW - 20 });
+      doc.text(c.value, x + 10, 142, { size: 16, bold: true, color: c.color, maxWidth: cardW - 20 });
+      doc.text(c.sub, x + 10, 153, { size: 6.5, color: '#6b7f76', maxWidth: cardW - 20 });
+    });
+
+    let y = 176;
+    const bottomLimit = H - 46;
+    const addContinuation = () => {
+      doc.addPage();
+      doc.rect(0, 0, W, 38, { fill: '#063a2c' });
+      doc.rect(0, 0, W, 2.5, { fill: '#10b981' });
+      doc.text(namaPesantren, M, 17, { size: 9, bold: true, color: '#ffffff', maxWidth: 420 });
+      doc.text(`Laporan Perkembangan Santri  •  ${s.nama || '-'}  •  ${s.kamar || '-'}`, M, 28, { size: 7.2, color: '#bfe8da', maxWidth: 600 });
+      doc.text('Wali Santri', W - M, 23, { size: 7.5, color: '#9fd7c2', align: 'right' });
+      y = 54;
+    };
+    const ensure = need => { if (y + need > bottomLimit) addContinuation(); };
+    const sectionTitle = (title, subtitle) => {
+      ensure(36);
+      doc.rect(M, y + 1, 3.5, 14, { fill: '#0b6e52' });
+      doc.text(title, M + 10, y + 11, { size: 11.5, bold: true, color: '#0b1f17', maxWidth: contentW - 10 });
+      if (subtitle) doc.text(subtitle, M + 10, y + 22, { size: 7.4, color: '#6b7f76', maxWidth: contentW - 10 });
+      y += subtitle ? 31 : 22;
+    };
+    const empty = text => { ensure(14); doc.text(text, M + 10, y + 8, { size: 7.6, color: '#8ba398' }); y += 16; };
+    const row = (left, right, rightColor, extra) => {
+      ensure(extra ? 24 : 15.5);
+      doc.line(M + 6, y + 14.5, W - M, y + 14.5, { color: '#eef3f0', width: 0.5 });
+      if (right) doc.text(right, W - M - 2, y + 10, { size: 7.8, bold: true, color: rightColor || '#33493f', align: 'right', maxWidth: 150 });
+      doc.text(left, M + 6, y + 10, { size: 7.8, color: '#33493f', maxWidth: contentW - 166 });
+      if (extra) doc.text(extra, M + 14, y + 20, { size: 6.9, color: '#6b7f76', maxWidth: contentW - 24 });
+      y += extra ? 24 : 15.5;
+    };
+
+    // 1) Target & Capaian
+    sectionTitle('1. Target dan Capaian Pembelajaran', `${rMutabaah.length} catatan target & capaian`);
+    if (!rMutabaah.length) empty('Belum ada catatan target & capaian pembelajaran.');
+    else rMutabaah.forEach(m => row(`${formatDateID(m.tanggal)} • ${m.jenis || '-'} — Target: ${m.target || '-'} → Capaian: ${m.capaian || '-'}`, m.nilai || '-', '#0b6e52', m.catatan ? `Catatan: ${m.catatan}` : ''));
+
+    // 2) Kehadiran
+    ensure(10);
+    y += 4;
+    sectionTitle('2. Laporan Kehadiran', `Hadir ${keh.Hadir}  •  Izin ${keh.Izin}  •  Sakit ${keh.Sakit}  •  Alpa ${keh.Alpa}  •  ${sum.pct_hadir ?? 0}% hadir`);
+    if (!rAbsensi.length) empty('Belum ada catatan kehadiran.');
+    else rAbsensi.forEach(a => row(`${formatDateID(a.tanggal)} • ${a.kegiatan || '-'}${a.keterangan ? ' (' + a.keterangan + ')' : ''}`, a.status || '-', a.status === 'Hadir' ? '#047857' : a.status === 'Izin' ? '#0369a1' : a.status === 'Sakit' ? '#b45309' : '#be123c'));
+
+    // 3) Sikap & Karakter
+    ensure(10);
+    y += 4;
+    sectionTitle('3. Laporan Sikap dan Perkembangan Karakter', `Poin ${sum.total_poin ?? 0} (${sum.sp_status || 'Aman'})  •  ${rPelanggaran.length} pelanggaran  •  ${rPenghargaan.length} penghargaan`);
+    if (!rPelanggaran.length && !rPenghargaan.length) empty('Tidak ada catatan pelanggaran maupun penghargaan.');
+    rPelanggaran.forEach(p => row(`${formatDateID(p.tanggal)} • ${p.kategori || '-'}: ${p.deskripsi || '-'}`, `${p.poin ?? 0} poin`, '#be123c', p.tindak_lanjut ? `Tindak lanjut: ${p.tindak_lanjut}` : ''));
+    rPenghargaan.forEach(p => row(`${formatDateID(p.tanggal)} • ${p.kategori || '-'}${p.tingkat ? ' (' + p.tingkat + ')' : ''}: ${p.deskripsi || '-'}`, `+${p.poin ?? 0} poin`, '#b45309'));
+
+    // 4) Akademik
+    ensure(10);
+    y += 4;
+    sectionTitle('4. Laporan Akademik dan Hasil Belajar', rAkademik.length ? `Rata-rata nilai: ${rataNilai}  •  ${rAkademik.length} nilai tercatat` : 'Belum ada nilai akademik');
+    if (!rAkademik.length) empty('Belum ada data nilai akademik.');
+    else {
+      ensure(20);
+      doc.rect(M + 4, y, contentW - 8, 16, { fill: '#e8f4ee' });
+      doc.text('MATA PELAJARAN', M + 10, y + 10.5, { size: 6.4, bold: true, color: '#0a5c45' });
+      doc.text('JENIS', M + 240, y + 10.5, { size: 6.4, bold: true, color: '#0a5c45' });
+      doc.text('TANGGAL', M + 330, y + 10.5, { size: 6.4, bold: true, color: '#0a5c45' });
+      doc.text('NILAI', M + 470, y + 10.5, { size: 6.4, bold: true, color: '#0a5c45', align: 'center' });
+      doc.text('PREDIKAT', M + 540, y + 10.5, { size: 6.4, bold: true, color: '#0a5c45', align: 'center' });
+      y += 16;
+      rAkademik.forEach(n => {
+        ensure(16);
+        doc.line(M + 6, y + 15, W - M, y + 15, { color: '#eef3f0', width: 0.5 });
+        doc.text(n.mapel || '-', M + 10, y + 10.5, { size: 7.8, bold: true, color: '#0b1f17', maxWidth: 220 });
+        doc.text(n.jenis || '-', M + 240, y + 10.5, { size: 7.4, color: '#33493f', maxWidth: 80 });
+        doc.text(formatDateID(n.tanggal), M + 330, y + 10.5, { size: 7.4, color: '#33493f', maxWidth: 120 });
+        doc.text(String(n.nilai ?? '-'), M + 470, y + 10.5, { size: 7.8, bold: true, color: '#0b6e52', align: 'center' });
+        doc.text(String(n.predikat || '-'), M + 540, y + 10.5, { size: 7.8, bold: true, color: '#33493f', align: 'center' });
+        y += 15;
+        if (n.catatan) {
+          ensure(11);
+          doc.text(`Catatan: ${n.catatan}`, M + 14, y + 8, { size: 6.8, color: '#6b7f76', maxWidth: contentW - 24 });
+          y += 11;
+        }
+      });
+    }
+
+    // Footer semua halaman
+    const totalPages = doc.pages.length;
+    doc.pages.forEach((ops, idx) => {
+      doc.ops = ops;
+      const fy = H - 22;
+      doc.line(M, H - 36, W - M, H - 36, { color: '#e2ece7', width: 0.7 });
+      doc.text(`${namaPesantren} • Laporan Perkembangan Santri`, M, fy, { size: 7.2, color: '#6b7f76', maxWidth: 360 });
+      doc.text(`Dicetak ${printDate} oleh ${userName}`, W / 2, fy, { size: 7.2, color: '#6b7f76', align: 'center', maxWidth: 260 });
+      doc.text(`Halaman ${idx + 1} dari ${totalPages}`, W - M, fy, { size: 7.2, bold: true, color: '#0a5c45', align: 'right' });
+    });
+    return doc.build();
+  }
+
+  async function downloadReportSiswaPDF(opts) {
+    const pdfText = buildReportSiswaPdf(opts);
+    const blob = new Blob([pdfText], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safe = v => String(v || '').replace(/[^0-9A-Za-z_-]/g, '-');
+    a.href = url;
+    a.download = `Laporan_Perkembangan_${safe((opts.santri && opts.santri.nama) || 'Santri')}.pdf`;
     document.body.appendChild(a);
     a.click();
     a.remove();
