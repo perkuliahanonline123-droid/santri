@@ -3466,12 +3466,12 @@
         </div>
         <div class="stat-grid stat-grid-6">${cardHtml}</div>
         ${detailHtml}
-        <div class="card card-pad">
+        ${openCard ? '' : `<div class="card card-pad" id="waliTabCard">
           <div class="tabs" style="margin-bottom:14px">
             ${tabs.map(([id, lbl]) => `<button data-wtab="${id}" class="tab ${activeTab === id ? 'active' : ''}">${lbl}</button>`).join('')}
           </div>
           ${listRenderers[activeTab]()}
-        </div>
+        </div>`}
         <p class="muted-note" style="text-align:center">Data ini hanya menampilkan catatan anak Anda dan diperbarui otomatis.</p>
       </div>`;
 
