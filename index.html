@@ -3238,11 +3238,10 @@
     const drawTabs = activeTab => {
       let content = '';
       if (activeTab === 'absensi') {
-        const keh = hitungKehadiran(sum, rAbsensi);
-        content = `${attGridHtml(keh)}<div style="height:12px"></div>` + (rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
+        content = rAbsensi.length ? `<div class="timeline">${rAbsensi.map(a => `<div class="timeline-item">
           <div><strong>${formatDateID(a.tanggal)}</strong> • ${esc(a.kegiatan)} ${a.keterangan ? '<span class="text-muted">(' + esc(a.keterangan) + ')</span>' : ''}</div>
           <span class="badge ${badgeClass(a.status)}">${esc(a.status)}</span>
-        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada absensi.</p>');
+        </div>`).join('')}</div>` : '<p class="timeline-empty">Belum ada absensi.</p>';
       } else if (activeTab === 'perizinan') {
         content = rPerizinan.length ? `<div class="timeline">${rPerizinan.map(p => {
           const st = p.is_terlambat ? 'Terlambat' : p.status;
@@ -3336,15 +3335,6 @@
     return c;
   }
 
-  function attGridHtml(c) {
-    return `<div class="att-grid">
-      <div class="att-item att-hadir"><span class="att-val">${c.Hadir}</span><span class="att-lbl">Hadir</span></div>
-      <div class="att-item att-izin"><span class="att-val">${c.Izin}</span><span class="att-lbl">Izin</span></div>
-      <div class="att-item att-sakit"><span class="att-val">${c.Sakit}</span><span class="att-lbl">Sakit</span></div>
-      <div class="att-item att-alpa"><span class="att-val">${c.Alpa}</span><span class="att-lbl">Alpa</span></div>
-    </div>`;
-  }
-
   /* ==================== VIEW: WALI SANTRI ==================== */
   async function renderWaliAnak() {
     const main = $('mainContent');
@@ -3403,13 +3393,8 @@
     };
 
     const cards = [
-      { key: 'kehadiran', tab: 'absensi', cls: 'st-emerald', val: `${sum.pct_hadir ?? 0}%`, lbl: 'Kehadiran', title: 'Detail Kehadiran', desc: `${keh.total} catatan absensi`, badge: `${sum.pct_hadir ?? 0}% hadir`, extra: attGridHtml(keh) },
+      { key: 'kehadiran', tab: 'absensi', cls: 'st-emerald', val: `${sum.pct_hadir ?? 0}%`, lbl: 'Kehadiran', title: 'Detail Kehadiran', desc: `${keh.total} catatan absensi`, badge: `${sum.pct_hadir ?? 0}% hadir` },
       { key: 'izin', tab: 'perizinan', cls: 'st-sky', val: sum.total_izin ?? 0, lbl: `Izin (${sum.total_terlambat ?? 0} telat)`, title: 'Detail Perizinan', desc: `${rPerizinan.length} catatan izin`, badge: `${sum.total_terlambat ?? 0} terlambat` },
-      { key: 'poin', tab: 'pelanggaran', cls: 'st-rose', val: sum.total_poin ?? 0, lbl: `Poin (${sum.total_pelanggaran ?? 0} kasus)`, title: 'Detail Pelanggaran', desc: `${rPelanggaran.length} catatan kasus`, badge: sum.sp_status || 'Aman' },
-      { key: 'penghargaan', tab: 'penghargaan', cls: 'st-amber', val: sum.total_penghargaan ?? rPenghargaan.length, lbl: 'Penghargaan', title: 'Detail Penghargaan', desc: `${rPenghargaan.length} prestasi tercatat`, badge: 'Prestasi' },
-      { key: 'uks', tab: 'kesehatan', cls: 'st-amber', val: sum.total_sakit ?? rKesehatan.length, lbl: 'Rekam UKS', title: 'Detail Kesehatan (UKS)', desc: `${rKesehatan.length} rekam UKS`, badge: 'UKS' },
-      { key: 'mutabaah', tab: 'mutabaah', cls: 'st-sky', val: sum.total_mutabaah ?? rMutabaah.length, lbl: "Mutaba'ah", title: "Detail Mutaba'ah", desc: `${rMutabaah.length} catatan`, badge: "Mutaba'ah" }
-    ];
 
     const draw = () => {
       const openCard = cards.find(c => c.key === state.waliStatOpen);
@@ -3426,7 +3411,6 @@
             </div>
             <span class="badge bd-emerald">${esc(openCard.badge)}</span>
           </div>
-          ${openCard.extra ? openCard.extra + '<div style="height:14px"></div>' : ''}
           ${listRenderers[openCard.tab]()}
         </div>` : '';
 
