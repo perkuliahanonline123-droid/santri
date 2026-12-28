@@ -2,7 +2,7 @@
   "name": "Pondok Pesantren Islam El-Baar",
   "short_name": "El-Baar",
   "description": "Panel Operasional Kepengasuhan Pesantren",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f2f6f4",
   "theme_color": "#063a2c",
@@ -14,5 +14,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "./"
 }
