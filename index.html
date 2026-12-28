@@ -1312,7 +1312,6 @@
           </div>
         </div>
         <div class="side-actions">
-          <button data-global="refresh" class="side-action"><span class="w-4 h-4" id="icoRefreshSide"></span> Refresh Data Semua Perangkat</button>
           <button data-global="logout" class="side-action danger"><span class="w-4 h-4" id="icoLogoutSide"></span> Keluar</button>
         </div>
       </div>
@@ -1360,7 +1359,6 @@
       </div>
       <div id="drawerLinks" class="drawer-links"></div>
       <div class="drawer-foot">
-        <button data-global="refresh" class="btn btn-ghost btn-block">Refresh Data Semua Perangkat</button>
         <button data-global="logout" class="btn btn-danger-soft btn-block">Keluar</button>
       </div>
     </aside>
@@ -1971,7 +1969,6 @@
       : `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
     $('roleBadge').textContent = state.user.role;
     $('icoLogoutSide').innerHTML = ICONS.logout;
-    if ($('icoRefreshSide')) $('icoRefreshSide').innerHTML = ICONS.refresh;
     if ($('icoRefreshTop')) $('icoRefreshTop').innerHTML = ICONS.refresh;
     if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[state.view] || '';
