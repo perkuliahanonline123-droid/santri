@@ -480,7 +480,8 @@
       border: 1px solid var(--line);
       font-size: 11.5px; font-weight: 600; color: var(--ink-2);
     }
-    .date-pill svg { width: 15px; height: 15px; color: var(--brand-600); }
+    .date-pill svg { width: 15px; height: 15px; color: var(--brand-600); flex-shrink: 0; }
+    .date-pill span { white-space: nowrap; }
     .role-badge { text-transform: capitalize; }
     .topbar-menu { display: inline-grid; }
     .topbar-refresh { height: 38px; padding: 0 11px; gap: 6px; }
@@ -1523,6 +1524,25 @@
     const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     return `${dt.getDate()} ${bln[dt.getMonth()]} ${dt.getFullYear()}, ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
   };
+  const HIJRI_MONTHS_ID = ['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan','Syawal','Zulkaidah','Zulhijjah'];
+  const formatDateHijriID = iso => {
+    const p = String(iso || '').slice(0, 10).split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return '';
+    const d = new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+    try {
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+      const get = t => (parts.find(x => x.type === t) || {}).value || '';
+      const day = Number(String(get('day')).replace(/[^0-9]/g, ''));
+      const monthIdx = Number(String(get('month')).replace(/[^0-9]/g, '')) - 1;
+      const year = String(get('year')).replace(/[^0-9]/g, '');
+      if (day && monthIdx >= 0 && monthIdx < 12 && year) return `${day} ${HIJRI_MONTHS_ID[monthIdx]} ${year}`;
+    } catch (e) {}
+    return '';
+  };
+  const formatTopbarDate = (iso = todayISO()) => {
+    const hj = formatDateHijriID(iso);
+    return formatDateID(iso) + (hj ? ' / ' + hj : '');
+  };
   const initials = name => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
   const formatWa = raw => {
     let d = String(raw || '').replace(/\D/g, '');
@@ -1981,7 +2001,7 @@
     $('roleBadge').textContent = state.user.role;
     $('icoLogoutSide').innerHTML = ICONS.logout;
     if ($('icoRefreshTop')) $('icoRefreshTop').innerHTML = ICONS.refresh;
-    if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
+    if ($('topbarDate')) $('topbarDate').textContent = formatTopbarDate();
     if ($('topbarSub')) $('topbarSub').textContent = PAGE_SUBS[state.view] || '';
 
     $('desktopNav').innerHTML = navGroups.map(group => `
@@ -4242,7 +4262,7 @@
   /* ==================== BOOT ==================== */
   document.addEventListener('DOMContentLoaded', async () => {
     if ($('loginYear')) $('loginYear').textContent = new Date().getFullYear();
-    if ($('topbarDate')) $('topbarDate').textContent = formatDateID(todayISO());
+    if ($('topbarDate')) $('topbarDate').textContent = formatTopbarDate();
 
     const togglePass = $('togglePassBtn');
     if (togglePass) {
