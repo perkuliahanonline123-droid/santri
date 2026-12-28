@@ -52,6 +52,17 @@
     .hidden { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Sembunyikan garis scrollbar di semua area gulir internal (tetap bisa digulir) */
+    .side-nav, .drawer-links, .chips-row, .tabs, .table-scroll, .modal-body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .side-nav::-webkit-scrollbar, .drawer-links::-webkit-scrollbar, .chips-row::-webkit-scrollbar,
+    .tabs::-webkit-scrollbar, .table-scroll::-webkit-scrollbar, .modal-body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
     body.modal-open { overflow: hidden; }
     :focus-visible { outline: 2px solid rgba(11, 110, 82, .45); outline-offset: 2px; }
 
