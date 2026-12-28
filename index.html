@@ -141,6 +141,14 @@
     .btn-lg { padding: 13px 18px; font-size: 14px; border-radius: 14px; }
     .btn-block { width: 100%; }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-spinner {
+      width: 14px; height: 14px; flex-shrink: 0;
+      display: inline-block;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
     .btn-xs svg { width: 13px; height: 13px; }
 
     .icon-btn {
@@ -1533,14 +1541,15 @@
   function setLoadingBtn(btn, loading, text) {
     if (!btn) return;
     if (loading) {
-      btn.dataset.origText = btn.textContent;
+      if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.classList.add('is-loading');
-      btn.textContent = text || 'Memproses...';
+      btn.innerHTML = `<span class="btn-spinner"></span><span>${esc(text || 'Memproses...')}</span>`;
     } else {
       btn.disabled = false;
       btn.classList.remove('is-loading');
-      btn.textContent = btn.dataset.origText || text || 'Simpan';
+      btn.innerHTML = btn.dataset.origHtml || esc(text || 'Simpan');
+      delete btn.dataset.origHtml;
     }
   }
 
@@ -4242,10 +4251,15 @@
     $('loginForm').onsubmit = async e => {
       e.preventDefault();
       const btn = $('loginBtn');
-      setLoadingBtn(btn, true, 'Masuk...');
+      if (btn.disabled) return;
+      setLoadingBtn(btn, true, 'Memeriksa akun...');
       const res = await api('login', { username: $('loginUser').value.trim(), password: $('loginPass').value });
-      setLoadingBtn(btn, false);
-      if (!res.ok) { toast(res.error || 'Login gagal.', 'error'); return; }
+      if (!res.ok) {
+        setLoadingBtn(btn, false);
+        toast(res.error || 'Login gagal.', 'error');
+        return;
+      }
+      setLoadingBtn(btn, true, 'Menyiapkan data...');
       state.token = res.token;
       state.user = res.user;
       state.config = res.config || {};
@@ -4255,6 +4269,7 @@
       saveSession();
       await syncSantri(true, true);
       showApp();
+      setLoadingBtn(btn, false);
     };
 
     document.querySelectorAll('[data-close-modal]').forEach(el => { el.onclick = closeModal; });
