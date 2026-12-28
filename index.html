@@ -3386,6 +3386,11 @@
     const cards = [
       { key: 'kehadiran', tab: 'absensi', cls: 'st-emerald', val: `${sum.pct_hadir ?? 0}%`, lbl: 'Kehadiran', title: 'Detail Kehadiran', desc: `${keh.total} catatan absensi`, badge: `${sum.pct_hadir ?? 0}% hadir` },
       { key: 'izin', tab: 'perizinan', cls: 'st-sky', val: sum.total_izin ?? 0, lbl: `Izin (${sum.total_terlambat ?? 0} telat)`, title: 'Detail Perizinan', desc: `${rPerizinan.length} catatan izin`, badge: `${sum.total_terlambat ?? 0} terlambat` },
+      { key: 'poin', tab: 'pelanggaran', cls: 'st-rose', val: sum.total_poin ?? 0, lbl: `Poin (${sum.total_pelanggaran ?? 0} kasus)`, title: 'Detail Pelanggaran', desc: `${rPelanggaran.length} catatan kasus`, badge: sum.sp_status || 'Aman' },
+      { key: 'penghargaan', tab: 'penghargaan', cls: 'st-amber', val: sum.total_penghargaan ?? rPenghargaan.length, lbl: 'Penghargaan', title: 'Detail Penghargaan', desc: `${rPenghargaan.length} prestasi tercatat`, badge: 'Prestasi' },
+      { key: 'uks', tab: 'kesehatan', cls: 'st-amber', val: sum.total_sakit ?? rKesehatan.length, lbl: 'Rekam UKS', title: 'Detail Kesehatan (UKS)', desc: `${rKesehatan.length} rekam UKS`, badge: 'UKS' },
+      { key: 'mutabaah', tab: 'mutabaah', cls: 'st-sky', val: sum.total_mutabaah ?? rMutabaah.length, lbl: "Mutaba'ah", title: "Detail Mutaba'ah", desc: `${rMutabaah.length} catatan`, badge: "Mutaba'ah" }
+    ];
 
     const draw = () => {
       const openCard = cards.find(c => c.key === state.waliStatOpen);
