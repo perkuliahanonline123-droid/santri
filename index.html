@@ -64,6 +64,9 @@
       height: 0;
     }
     body.modal-open { overflow: hidden; }
+    /* Hilangkan semua garis geser (scrollbar) di seluruh halaman & elemen, tetap bisa digulir */
+    html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     :focus-visible { outline: 2px solid rgba(11, 110, 82, .45); outline-offset: 2px; }
 
     /* ---------- Utility helpers ---------- */
@@ -1347,7 +1350,6 @@
             <span id="topbarDate"></span>
           </div>
           <button data-global="refresh" title="Refresh data di semua perangkat" class="btn btn-ghost btn-sm topbar-refresh"><span class="w-4 h-4" id="icoRefreshTop"></span><span class="lbl">Refresh</span></button>
-          <span id="roleBadge" class="badge bd-emerald role-badge"></span>
         </div>
       </header>
 
@@ -1998,7 +2000,6 @@
     $('drawerMeta').textContent = isWali
       ? `WALI SANTRI • ${waliChild ? waliChild.nama : 'Belum terhubung'}`
       : `${String(state.user.role).toUpperCase()} • Kamar: ${state.user.kamar_binaan || '*'}`;
-    $('roleBadge').textContent = state.user.role;
     $('icoLogoutSide').innerHTML = ICONS.logout;
     if ($('icoRefreshTop')) $('icoRefreshTop').innerHTML = ICONS.refresh;
     if ($('topbarDate')) $('topbarDate').textContent = formatTopbarDate();
@@ -2036,7 +2037,6 @@
     });
     const mm = $('mobMoreBtn');
     if (mm) mm.onclick = () => $('moreDrawer').classList.remove('hidden');
-    if (state.user && state.user.role) $('roleBadge').className = `badge ${isWali ? 'bd-amber' : 'bd-emerald'} role-badge`;
   }
 
   function showLogin() {
